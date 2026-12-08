@@ -5,7 +5,7 @@ A browser game that teaches and tests a semester of UIC Math 310 (Linear Algebra
 ## Status
 - Phase 1 (content extraction): all 30 lectures done (2026-12-08), every `content/verify/*.py` passes. Approved by the user; committed on branch `phase-1-content`. Errors found in the notes are summarized in `content/index.md`.
 - Phase 2 (question bank): 13-1 done (`questions/13-1.json`, `orthodiag` generator, engine in `src/engine/`). Other lectures' banks come after the 13-1 MVP dungeon is playable.
-- Phase 3 (game): not started. A one-dungeon MVP (13-1) comes before building the rest.
+- Phase 3 (game): 13-1 MVP dungeon playable (`npm run dev`): walk, monster encounters, review queue, multistep boss with generated retries, practice altar, journal (mastery, weak spots, codex), localStorage save. Not built yet: region map, cram mode, other dungeons.
 
 ## Layout
 - `MATH218 Optional Lecture Notes/`: source PDFs (the user's spec calls this `notes/`). Filenames say "218" but the notes are Math 310. 31 lectures, 430 pages.
@@ -28,10 +28,10 @@ A browser game that teaches and tests a semester of UIC Math 310 (Linear Algebra
 - **Never cite the textbooks from memory.** Only what the notes say or what code can check goes in content files.
 - **Content lives in data files**, not code. Adding a lecture = adding `content/<id>.md` + `questions/<id>.json`. Only a new kind of computation needs code (an engine op or generator).
 - **Answers are checked by properties** (any nonzero multiple of an eigenvector, any orthonormal basis of the eigenspace, eigenvalues in any order), never by string match. Exact numbers are stored as strings (`"-1/2"`, `"sqrt(5)/5"`).
-- **Art is original**: drawn in code or CC0. Nothing from real games.
+- **Art is original**: drawn in code (`src/game/art.ts`, 16×16 palette grids) or CC0. Nothing from real games. UI font is the system monospace (no font files).
 - Skip lectures that already have `content/<id>.md` (Phase 1 is resumable).
 
 ## Environment
 - Python venv for verification and PDF rendering: `python -m venv .venv && .venv/Scripts/python -m pip install sympy pymupdf`.
-- Node 22. `npm test` (Vitest), `npm run validate` (recomputes every stored answer; runs `.ts` directly via Node's type stripping, so imports use `.ts` extensions), `npm run typecheck`. Planned for Phase 3: Vite + Phaser 3, KaTeX overlay, `npm run dev`.
+- Node 22. `npm test` (Vitest), `npm run validate` (recomputes every stored answer; runs `.ts` directly via Node's type stripping, so imports use `.ts` extensions), `npm run typecheck`. `npm run dev` / `npm run build` (Vite; static `dist/` for Vercel). Game code in `src/game/`: Phaser draws the map, the DOM overlay (`#ui`) does questions and KaTeX.
 - Engine numbers: exact rationals (`Q`) for computation, floats with relative tolerance for grading. `eigenvalues` handles rational eigenvalues only; extend it when a lecture needs irrational ones.
