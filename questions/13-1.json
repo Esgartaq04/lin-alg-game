@@ -1,0 +1,281 @@
+{
+  "lecture": "13-1",
+  "boss": "13-1-boss",
+  "generators": [
+    { "id": "orthodiag", "topic": "orthogonal-diagonalization", "difficulty": 3, "params": { "repeated": true } },
+    { "id": "orthodiag", "topic": "orthogonal-diagonalization", "difficulty": 3, "params": { "repeated": false } }
+  ],
+  "questions": [
+    {
+      "id": "13-1-q001", "lecture": "13-1", "topic": "spectral-theorem", "difficulty": 1, "type": "tf",
+      "prompt": "If $A$ is any $n\\times n$ matrix, eigenvectors of $A$ for distinct eigenvalues are always orthogonal.",
+      "answer": false,
+      "why": "Only when $A$ is symmetric (spectral theorem, part b). For a general matrix they are only linearly independent.",
+      "explanation": "Margin of p. 5: if $A$ isn't symmetric, we can only say \"L.I.\", not \"orthogonal\".",
+      "source": { "page": 5 }, "mistakes": ["assume-orthogonal-eigvecs-nonsymmetric"]
+    },
+    {
+      "id": "13-1-q002", "lecture": "13-1", "topic": "symmetric-matrices", "difficulty": 1, "type": "tf",
+      "prompt": "A $2\\times 3$ matrix can be symmetric.",
+      "answer": false,
+      "why": "$A^T$ would be $3\\times 2$, so $A$ and $A^T$ aren't even the same size.",
+      "explanation": "Symmetric means $A=A^T$, which forces $A$ to be square.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "13-1-q003", "lecture": "13-1", "topic": "symmetric-matrices", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1&4&-5\\\\4&2&6\\\\-5&6&3\\end{bmatrix}$ is symmetric.",
+      "answer": true,
+      "task": { "op": "is-symmetric", "A": [["1", "4", "-5"], ["4", "2", "6"], ["-5", "6", "3"]] },
+      "why": "The entries match in pairs across the diagonal: $a_{12}=a_{21}=4$, $a_{13}=a_{31}=-5$, $a_{23}=a_{32}=6$.",
+      "explanation": "Quick test: check $a_{ij}=a_{ji}$ above and below the diagonal. The diagonal can be anything.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "13-1-q004", "lecture": "13-1", "topic": "symmetric-matrices", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}0&2&-3&7\\\\2&1&6&-2\\\\-3&6&0&8\\\\7&-4&8&1\\end{bmatrix}$ is symmetric.",
+      "answer": false,
+      "task": { "op": "is-symmetric", "A": [["0", "2", "-3", "7"], ["2", "1", "6", "-2"], ["-3", "6", "0", "8"], ["7", "-4", "8", "1"]] },
+      "why": "$a_{24}=-2$ but $a_{42}=-4$. One mismatched pair is enough.",
+      "explanation": "Check every pair $a_{ij}, a_{ji}$; all the others match here, which is what makes it easy to miss.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "13-1-q005", "lecture": "13-1", "topic": "symmetric-matrices", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}2&3\\\\2&1\\end{bmatrix}$ is symmetric.",
+      "answer": false,
+      "task": { "op": "is-symmetric", "A": [["2", "3"], ["2", "1"]] },
+      "why": "Its transpose is $\\begin{bmatrix}2&2\\\\3&1\\end{bmatrix}$: $a_{12}=3\\neq a_{21}=2$.",
+      "explanation": "Square isn't enough; the off-diagonal entries must match in pairs.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "13-1-q006", "lecture": "13-1", "topic": "symmetric-matrices", "difficulty": 1, "type": "mc",
+      "prompt": "In a symmetric matrix, which entries have no restriction at all?",
+      "choices": [
+        { "text": "The diagonal entries" },
+        { "text": "The entries above the diagonal" },
+        { "text": "None: every entry must equal another entry" }
+      ],
+      "answer": 0,
+      "explanation": "$A$ and $A^T$ have the same diagonal, so diagonal entries can be anything. Off-diagonal entries come in matching pairs $a_{ij}=a_{ji}$.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "13-1-q007", "lecture": "13-1", "topic": "symmetric-matrices", "difficulty": 1, "type": "tf",
+      "prompt": "If $A$ is any $m\\times n$ matrix (not necessarily square), then $A^TA$ is symmetric.",
+      "answer": true,
+      "why": "$(A^TA)^T=A^T(A^T)^T=A^TA$, using $(AB)^T=B^TA^T$.",
+      "explanation": "Same argument for $AA^T$. These matrices showed up in least squares and keep coming back.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "13-1-q008", "lecture": "13-1", "topic": "symmetric-matrices", "difficulty": 1, "type": "mc",
+      "prompt": "$A$ is $5\\times 3$. What size is the symmetric matrix $A^TA$?",
+      "choices": [
+        { "text": "$3\\times 3$" },
+        { "text": "$5\\times 5$" },
+        { "text": "$5\\times 3$" },
+        { "text": "Not defined, because $A$ isn't square" }
+      ],
+      "answer": 0,
+      "explanation": "$A^T$ is $3\\times 5$, so $A^TA$ is $(3\\times 5)(5\\times 3)=3\\times 3$. ($AA^T$ is $5\\times 5$, and also symmetric.)",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "13-1-q009", "lecture": "13-1", "topic": "spectral-theorem", "difficulty": 1, "type": "tf",
+      "prompt": "Every symmetric matrix is diagonalizable.",
+      "answer": true,
+      "why": "Spectral theorem (c): automatically, and in fact orthogonally: $A=PDP^T$.",
+      "explanation": "Symmetric matrices avoid the usual annoyances: no complex eigenvalues, no deficient eigenspaces.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "13-1-q010", "lecture": "13-1", "topic": "spectral-theorem", "difficulty": 2, "type": "tf",
+      "prompt": "A symmetric matrix with a repeated eigenvalue might not be diagonalizable.",
+      "answer": false,
+      "why": "Spectral theorem (c) has no exceptions: every symmetric matrix is diagonalizable, repeated eigenvalues or not.",
+      "explanation": "For a general matrix a repeated eigenvalue is a warning sign. For a symmetric one it never is.",
+      "source": { "page": 5 }, "mistakes": ["repeated-eigenvalue-means-not-diagonalizable"]
+    },
+    {
+      "id": "13-1-q011", "lecture": "13-1", "topic": "spectral-theorem", "difficulty": 1, "type": "tf",
+      "prompt": "A symmetric matrix can have complex (non-real) eigenvalues.",
+      "answer": false,
+      "why": "Spectral theorem (a): all $n$ eigenvalues, counted with repeats, are real.",
+      "explanation": "This is one of the annoyances symmetric matrices avoid.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "13-1-q012", "lecture": "13-1", "topic": "spectral-theorem", "difficulty": 1, "type": "mc",
+      "prompt": "$P$ is an orthogonal matrix. Then $P^{-1}=$",
+      "choices": [
+        { "text": "$P^T$" },
+        { "text": "$P$" },
+        { "text": "$-P$" },
+        { "text": "whatever row reducing $[P\\,|\\,I]$ gives; there is no shortcut" }
+      ],
+      "answer": 0,
+      "explanation": "Orthonormal columns give $P^TP=I$, so $P^{-1}=P^T$. That's why $A=PDP^T$ needs no inverse calculation (p. 11).",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "13-1-q013", "lecture": "13-1", "topic": "spectral-theorem", "difficulty": 1, "type": "mc",
+      "prompt": "An orthogonal matrix is",
+      "choices": [
+        { "text": "a square matrix with orthonormal columns" },
+        { "text": "a square matrix with orthogonal columns", "mistake": "orthogonal-means-orthogonal-columns-only" },
+        { "text": "any matrix whose columns are orthogonal", "mistake": "orthogonal-means-orthogonal-columns-only" }
+      ],
+      "answer": 0,
+      "explanation": "Yes, really: an *orthogonal* matrix must have *orthonormal* columns (unit length too), and be square.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "13-1-q014", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 1, "type": "tf",
+      "prompt": "For a symmetric matrix, an eigenvector for a non-repeated eigenvalue is automatically orthogonal to all the other eigenvectors.",
+      "answer": true,
+      "why": "Spectral theorem (b): eigenvectors for distinct eigenvalues are orthogonal. It still has to be normalized.",
+      "explanation": "Step 3 for a non-repeated eigenvalue: just normalize.",
+      "source": { "page": 6 }, "mistakes": ["forget-normalize"]
+    },
+    {
+      "id": "13-1-q015", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 2, "type": "tf",
+      "prompt": "For a repeated eigenvalue, any basis of its eigenspace can go into $P$ once each vector is normalized.",
+      "answer": false,
+      "why": "The vectors must also be orthogonal to each other, and row reduction usually doesn't give that. Run Gram–Schmidt first, then normalize.",
+      "explanation": "In the lecture example the two $7$-eigenvectors have dot product $-\\tfrac12$, so Gram–Schmidt is necessary.",
+      "source": { "page": 6 }, "mistakes": ["skip-gram-schmidt-repeated"]
+    },
+    {
+      "id": "13-1-q016", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 2, "type": "mc",
+      "prompt": "$\\vec v=\\begin{bmatrix}-1\\\\-\\tfrac12\\\\1\\end{bmatrix}$ spans the $(-2)$-eigenspace of a symmetric $A$, and $-2$ is not repeated. Which vector goes in $P$?",
+      "choices": [
+        { "value": ["-2/3", "-1/3", "2/3"] },
+        { "value": ["-1", "-1/2", "1"], "mistake": "forget-normalize" },
+        { "value": ["-2/3", "1/3", "2/3"], "mistake": "sign-slip" }
+      ],
+      "answer": 0,
+      "task": { "op": "normalize", "v": ["-1", "-1/2", "1"] },
+      "check": { "kind": "unit-multiple" },
+      "explanation": "$\\|\\vec v\\|=\\sqrt{1+\\tfrac14+1}=\\tfrac32$, so $\\vec u=\\tfrac23\\vec v$. (The final $P$ in the notes, p. 12, has $+\\tfrac13$ in this spot: a sign slip. p. 10 has it right.)",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "13-1-q017", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 2, "type": "vector",
+      "prompt": "Normalize $\\vec v_2=\\begin{bmatrix}-\\tfrac12\\\\1\\\\0\\end{bmatrix}$.",
+      "answer": ["-1/sqrt(5)", "2/sqrt(5)", "0"],
+      "task": { "op": "normalize", "v": ["-1/2", "1", "0"] },
+      "check": { "kind": "unit-multiple" },
+      "explanation": "$\\|\\vec v_2\\|=\\sqrt{\\tfrac14+1}=\\tfrac{\\sqrt5}{2}$, so $\\vec u_2=\\tfrac{2}{\\sqrt5}\\vec v_2$.",
+      "source": { "page": 10 }, "mistakes": ["forget-normalize"]
+    },
+    {
+      "id": "13-1-q018", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 1, "type": "numeric",
+      "prompt": "Two eigenvectors for the repeated eigenvalue $7$ are $\\vec v_2=\\begin{bmatrix}-\\tfrac12\\\\1\\\\0\\end{bmatrix}$ and $\\vec v_3=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$. Compute $\\vec v_2\\cdot\\vec v_3$.",
+      "answer": "-1/2",
+      "task": { "op": "dot", "u": ["-1/2", "1", "0"], "v": ["1", "0", "1"] },
+      "explanation": "$-\\tfrac12+0+0=-\\tfrac12\\neq 0$: the basis from row reduction isn't orthogonal, so Gram–Schmidt is needed.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "13-1-q019", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 2, "type": "numeric",
+      "prompt": "Gram–Schmidt on $\\vec v_2=\\begin{bmatrix}-\\tfrac12\\\\1\\\\0\\end{bmatrix}$, $\\vec v_3=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$: what is the coefficient $\\dfrac{\\vec v_3\\cdot\\vec v_2}{\\vec v_2\\cdot\\vec v_2}$?",
+      "answer": "-2/5",
+      "task": { "op": "proj-coeff", "v": ["1", "0", "1"], "onto": ["-1/2", "1", "0"] },
+      "explanation": "$\\dfrac{-1/2}{5/4}=-\\tfrac25$.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "13-1-q020", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 2, "type": "vector",
+      "prompt": "Keep $\\vec v_2=\\begin{bmatrix}-\\tfrac12\\\\1\\\\0\\end{bmatrix}$ and replace $\\vec v_3=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$ by $\\vec v_3-\\dfrac{\\vec v_3\\cdot\\vec v_2}{\\vec v_2\\cdot\\vec v_2}\\vec v_2$. What is the new vector? (Any nonzero multiple is accepted.)",
+      "answer": ["4/5", "2/5", "1"],
+      "task": { "op": "perp", "v": ["1", "0", "1"], "from": [["-1/2", "1", "0"]] },
+      "check": { "kind": "scalar-multiple" },
+      "explanation": "$\\vec v_3+\\tfrac25\\vec v_2=\\begin{bmatrix}4/5\\\\2/5\\\\1\\end{bmatrix}$. Check: its dot product with $\\vec v_2$ is $0$.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "13-1-q021", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 1, "type": "tf",
+      "prompt": "In $A=PDP^T$, the eigenvalues on the diagonal of $D$ must be in the same order as their eigenvectors in the columns of $P$.",
+      "answer": true,
+      "why": "Column $i$ of $P$ must be an eigenvector for the $i$-th diagonal entry of $D$. Any order works, as long as it's the same in both.",
+      "explanation": "Implied by the assembly on p. 11 rather than stated there.",
+      "source": { "page": 11 }, "mistakes": ["p-d-order-mismatch"], "extra": true
+    },
+    {
+      "id": "13-1-q022", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 2, "type": "multiset",
+      "prompt": "Find the eigenvalues of the symmetric matrix $\\begin{bmatrix}2&3\\\\3&2\\end{bmatrix}$.",
+      "answer": ["-1", "5"],
+      "task": { "op": "eigenvalues", "A": [["2", "3"], ["3", "2"]] },
+      "explanation": "$\\det\\begin{bmatrix}2-\\lambda&3\\\\3&2-\\lambda\\end{bmatrix}=(2-\\lambda)^2-9=(\\lambda-5)(\\lambda+1)$.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "13-1-q023", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 3, "type": "matrices",
+      "prompt": "Orthogonally diagonalize $A=\\begin{bmatrix}2&3\\\\3&2\\end{bmatrix}$: find an orthogonal $P$ and a diagonal $D$ with $A=PDP^T$.",
+      "given": { "A": [["2", "3"], ["3", "2"]] },
+      "answer": { "P": [["1/sqrt(2)", "1/sqrt(2)"], ["-1/sqrt(2)", "1/sqrt(2)"]], "D": [["-1", "0"], ["0", "5"]] },
+      "check": { "kind": "orthogonal-diagonalization", "A": "$A" },
+      "explanation": "Eigenvalues $-1, 5$ with eigenvectors $(1,-1)$ and $(1,1)$. They're already orthogonal (distinct eigenvalues), so just normalize: divide by $\\sqrt2$. Put them in $P$ in the same order as $-1, 5$ in $D$.",
+      "source": { "page": 6 }, "exam_style": true
+    },
+    {
+      "id": "13-1-boss", "lecture": "13-1", "topic": "orthogonal-diagonalization", "difficulty": 3, "type": "multistep",
+      "prompt": "Orthogonally diagonalize $A=\\begin{bmatrix}3&-2&4\\\\-2&6&2\\\\4&2&3\\end{bmatrix}$.",
+      "given": { "A": [["3", "-2", "4"], ["-2", "6", "2"], ["4", "2", "3"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "Step 1: the eigenvalues of $A$ (with repeats).", "type": "multiset",
+          "answer": ["-2", "7", "7"], "task": { "op": "eigenvalues", "A": "$A" },
+          "explanation": "$\\det(A-\\lambda I)=-(\\lambda+2)(\\lambda-7)^2$, so $-2$ once and $7$ twice. (The notes write $(2+\\lambda)(7-\\lambda)^2$, missing a minus sign; the eigenvalues are the same.)",
+          "source": { "page": 8 }
+        },
+        {
+          "prompt": "Step 2: a basis for the $(-2)$-eigenspace.", "type": "vectors",
+          "answer": [["-1", "-1/2", "1"]], "check": { "kind": "basis-of", "space": { "op": "eigenspace", "A": "$A", "lambda": "-2" } },
+          "explanation": "$A+2I=\\begin{bmatrix}5&-2&4\\\\-2&8&2\\\\4&2&5\\end{bmatrix}\\sim\\begin{bmatrix}1&0&1\\\\0&1&\\tfrac12\\\\0&0&0\\end{bmatrix}$; $x_3$ is free.",
+          "source": { "page": 8 }
+        },
+        {
+          "prompt": "Step 2: a basis for the $7$-eigenspace.", "type": "vectors",
+          "answer": [["-1/2", "1", "0"], ["1", "0", "1"]], "check": { "kind": "basis-of", "space": { "op": "eigenspace", "A": "$A", "lambda": "7" } },
+          "explanation": "$A-7I\\sim\\begin{bmatrix}1&\\tfrac12&-1\\\\0&0&0\\\\0&0&0\\end{bmatrix}$; $x_2$ and $x_3$ are free.",
+          "source": { "page": 9 }
+        },
+        {
+          "prompt": "Step 3: $-2$ isn't repeated, so $\\vec v_1=\\begin{bmatrix}-1\\\\-\\tfrac12\\\\1\\end{bmatrix}$ only needs normalizing. Find $\\vec u_1$.", "type": "vector",
+          "answer": ["-2/3", "-1/3", "2/3"], "task": { "op": "normalize", "v": ["-1", "-1/2", "1"] }, "check": { "kind": "unit-multiple" },
+          "explanation": "$\\|\\vec v_1\\|=\\tfrac32$, so $\\vec u_1=\\tfrac23\\vec v_1$. It's already orthogonal to the $7$-eigenvectors (spectral theorem).",
+          "source": { "page": 10 }
+        },
+        {
+          "prompt": "Step 3: $\\vec v_2=\\begin{bmatrix}-\\tfrac12\\\\1\\\\0\\end{bmatrix}$ and $\\vec v_3=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$ have $\\vec v_2\\cdot\\vec v_3=-\\tfrac12\\neq0$. Gram–Schmidt: keep $\\vec v_2$; what replaces $\\vec v_3$? (Any nonzero multiple is accepted.)", "type": "vector",
+          "answer": ["4/5", "2/5", "1"], "task": { "op": "perp", "v": ["1", "0", "1"], "from": [["-1/2", "1", "0"]] }, "check": { "kind": "scalar-multiple" },
+          "explanation": "$\\vec v_3-\\dfrac{-1/2}{5/4}\\vec v_2=\\vec v_3+\\tfrac25\\vec v_2=\\begin{bmatrix}4/5\\\\2/5\\\\1\\end{bmatrix}$.",
+          "source": { "page": 10 }
+        },
+        {
+          "prompt": "Step 3: an orthonormal basis for the $7$-eigenspace.", "type": "vectors",
+          "answer": [["-1/sqrt(5)", "2/sqrt(5)", "0"], ["4/(3*sqrt(5))", "2/(3*sqrt(5))", "5/(3*sqrt(5))"]],
+          "check": { "kind": "orthonormal-basis-of", "space": { "op": "eigenspace", "A": "$A", "lambda": "7" } },
+          "explanation": "Normalize both: $\\|\\vec v_2\\|=\\tfrac{\\sqrt5}{2}$ and $\\left\\|\\begin{bmatrix}4/5\\\\2/5\\\\1\\end{bmatrix}\\right\\|=\\tfrac{3\\sqrt5}{5}$.",
+          "source": { "page": 10 }
+        },
+        {
+          "prompt": "Step 4: assemble $P$ and $D$ with $A=PDP^T$.", "type": "matrices",
+          "answer": {
+            "P": [["-2/3", "-1/sqrt(5)", "4/(3*sqrt(5))"], ["-1/3", "2/sqrt(5)", "2/(3*sqrt(5))"], ["2/3", "0", "5/(3*sqrt(5))"]],
+            "D": [["-2", "0", "0"], ["0", "7", "0"], ["0", "0", "7"]]
+          },
+          "check": { "kind": "orthogonal-diagonalization", "A": "$A" },
+          "explanation": "Columns $\\vec u_1,\\vec u_2,\\vec u_3$ in the same order as $-2, 7, 7$ in $D$. (The notes' $P$ on p. 12 has $\\tfrac13$ where $-\\tfrac13$ belongs; with that sign $P$ isn't orthogonal.)",
+          "source": { "page": 12 }
+        }
+      ],
+      "explanation": "The full procedure from pp. 6–8 on the lecture's example: eigenvalues, eigenspace bases, orthonormal bases (normalize, or Gram–Schmidt then normalize), then $P$ and $D$.",
+      "source": { "page": 8 }, "exam_style": true
+    }
+  ]
+}

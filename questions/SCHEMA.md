@@ -1,4 +1,6 @@
-# Question bank schema (draft for review)
+# Question bank schema
+
+Types: `src/engine/types.ts`. Checks and ops: `src/engine/check.ts`, `src/engine/linalg.ts`. Working example: `questions/13-1.json`.
 
 One file per lecture: `questions/<lecture-id>.json`. The game discovers files by glob, so adding a lecture means adding this file plus `content/<id>.md`; no code changes, unless the lecture needs a brand-new generator.
 
@@ -34,17 +36,18 @@ interface Question {
 }
 ```
 
-Numbers in answers are **strings** so they stay exact: `"-1/2"`, `"7"`, `"sqrt(5)/5"`, `"4/(3*sqrt(5))"`. Player input accepts fractions, decimals (within 10⁻³ relative), and `sqrt(…)`.
+Numbers in answers are **strings** so they stay exact: `"-1/2"`, `"7"`, `"sqrt(5)/5"`, `"4/(3*sqrt(5))"`. Player input accepts fractions, decimals (within 10⁻³ relative), `sqrt(…)` or `√`, and implicit products (`3sqrt(5)`). Validate grades stored answers at 10⁻⁹ and mc distractors at the player tolerance (a distractor must fail even for a lenient grader). Multistep questions put their data in `given` and refer to it as `"$A"`.
 
 ### By type
 
 | type | `answer` | default check | notes |
 |---|---|---|---|
-| `mc` | index into `choices` | exact | `choices: {text, mistake?}[]`; each distractor names the mistake it models |
+| `mc` | index into `choices` | exact | `choices: {text?, value?, mistake?}[]`; a `value` is rendered as math. With a `task`, every choice needs a `value` |
 | `tf` | `true \| false` | exact | `why` (required): the reason, shown after answering |
 | `numeric` | `"7/2"` | value-equal | |
 | `vector` | `["-1","-1/2","1"]` | exact | |
 | `matrix` | `[["1","0"],["0","1"]]` | exact | |
+| `matrices` | `{ "P": [[…]], "D": [[…]] }` | exact | named matrices, e.g. for `orthogonal-diagonalization` |
 | `vectors` | list of vectors | exact | for bases; usually paired with `basis-of` |
 | `multiset` | `["-2","7","7"]` | multiset | order-free list (eigenvalues) |
 | `multistep` | n/a | per step | `given` + `steps: Step[]` |

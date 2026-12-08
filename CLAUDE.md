@@ -3,8 +3,9 @@
 A browser game that teaches and tests a semester of UIC Math 310 (Linear Algebra; textbooks Lay and Kuttler/Lyryx), built from the user's lecture notes.
 
 ## Status
-- Phase 1 (content extraction): all 30 lectures done (2026-12-08), every `content/verify/*.py` passes. **Waiting for the user's review of the content before Phase 2.** Errors found in the notes are summarized in `content/index.md`.
-- Phase 2 (question bank) and Phase 3 (game): not started. Order is Phase 1 → user review → Phase 2 → Phase 3, with a one-dungeon MVP (13-1) playable before building the rest.
+- Phase 1 (content extraction): all 30 lectures done (2026-12-08), every `content/verify/*.py` passes. Approved by the user; committed on branch `phase-1-content`. Errors found in the notes are summarized in `content/index.md`.
+- Phase 2 (question bank): 13-1 done (`questions/13-1.json`, `orthodiag` generator, engine in `src/engine/`). Other lectures' banks come after the 13-1 MVP dungeon is playable.
+- Phase 3 (game): not started. A one-dungeon MVP (13-1) comes before building the rest.
 
 ## Layout
 - `MATH218 Optional Lecture Notes/`: source PDFs (the user's spec calls this `notes/`). Filenames say "218" but the notes are Math 310. 31 lectures, 430 pages.
@@ -32,4 +33,5 @@ A browser game that teaches and tests a semester of UIC Math 310 (Linear Algebra
 
 ## Environment
 - Python venv for verification and PDF rendering: `python -m venv .venv && .venv/Scripts/python -m pip install sympy pymupdf`.
-- Node 22. Planned stack: Vite + TypeScript + Phaser 3, KaTeX overlay, Vitest. Planned commands: `npm run dev`, `npm test`, `npm run validate`.
+- Node 22. `npm test` (Vitest), `npm run validate` (recomputes every stored answer; runs `.ts` directly via Node's type stripping, so imports use `.ts` extensions), `npm run typecheck`. Planned for Phase 3: Vite + Phaser 3, KaTeX overlay, `npm run dev`.
+- Engine numbers: exact rationals (`Q`) for computation, floats with relative tolerance for grading. `eigenvalues` handles rational eigenvalues only; extend it when a lecture needs irrational ones.
