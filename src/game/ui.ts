@@ -220,8 +220,36 @@ export function journal(o: {
   });
 }
 
+/** How to play the game (never how to solve the math). */
+export const TIPS = [
+  "A monster needs 2 right answers. A miss lets it heal, so guessing costs you.",
+  "Missed questions come back until you get them right twice, then again after 1, 2, 4, 8 and 16 days.",
+  "“Due” counts questions waiting for review. Clear them first: spacing is what makes it stick.",
+  "Type fractions as -1/2 and roots as sqrt(5). Separate list entries with commas.",
+  "Any correct form counts: eigenvalues in any order, any nonzero multiple of an eigenvector, any valid basis.",
+  "After every answer, read the reasoning and the notes page it cites, even when you were right.",
+  "Bosses fight in phases, one per step. Get 60% of the steps to win; lose and the boss returns as a fresh problem.",
+  "Beat a dungeon's boss to unlock its codex pages in the journal (J), or turn on study mode to open them all.",
+  "A cleared dungeon's boss room becomes an altar: walk onto it for endless boss practice.",
+  "Clear every dungeon in a region to unlock its region boss: 3 exam-style problems.",
+  "Before a quiz, run a Cram sprint over just the lectures it covers.",
+  "The journal lists your weakest topics across the course and the mistakes you repeat most.",
+  "Progress saves in this browser only. Clearing site data or switching browsers starts over.",
+  "Add ?lecture=13-1 to the URL to jump straight into a dungeon.",
+];
+
+/** Instructions screen. */
+export const howToPlay = () =>
+  say(`<b>How to play</b><br><br>
+Each dungeon is one lecture, grouped into regions by unit on the world map.<br><br>
+<span class="key">Move</span> arrows / WASD (on touch screens, the on-screen pad)<br>
+<span class="key">Journal</span> J · <span class="key">Map</span> M · <span class="key">Submit / continue</span> Enter<br><br>
+Walk into a monster to fight: answer its questions. Defeat every monster to open the boss door, then beat the boss to clear the dungeon.
+Clear a region's dungeons to face its region boss. <b>Cram sprint</b> drills the lectures you pick; the <b>Journal</b> shows mastery, weak spots and the codex.<br><br>
+<b>Tips</b><ul class="tips">${TIPS.map((t) => `<li>${t}</li>`).join("")}</ul>`, "Got it");
+
 export interface MapLecture { id: string; title: string; unit: string; cleared: boolean; due: number }
-export type MapAction = { kind: "dungeon" | "region"; id: string } | { kind: "cram" | "journal" };
+export type MapAction = { kind: "dungeon" | "region"; id: string } | { kind: "cram" | "journal" | "help" };
 
 /** World map: one region per unit, lectures in course order. */
 export function worldMap(units: { unit: string; lectures: MapLecture[]; bossBeaten: boolean }[], dueTotal: number) {
@@ -229,8 +257,9 @@ export function worldMap(units: { unit: string; lectures: MapLecture[]; bossBeat
     p.classList.add("journal");
     p.append(h("div", "header", "World map"));
     p.append(h("div", "text dim", `${dueTotal} question(s) due for review today.`));
+    p.append(h("div", "text dim", `Tip: ${TIPS[Math.floor(Math.random() * TIPS.length)]}`));
     const top = h("div", "row");
-    top.append(button("⚡ Cram sprint", () => done({ kind: "cram" })), button("📖 Journal", () => done({ kind: "journal" })));
+    top.append(button("⚡ Cram sprint", () => done({ kind: "cram" })), button("📖 Journal", () => done({ kind: "journal" })), button("❓ How to play", () => done({ kind: "help" })));
     p.append(top);
     for (const u of units) {
       p.append(h("h3", "", `${u.unit.replace(/-/g, " ")}${u.bossBeaten ? " ★" : ""}`));
