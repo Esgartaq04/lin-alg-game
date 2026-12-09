@@ -1,0 +1,6 @@
+.git
+.venv
+node_modules
+dist
+MATH218 Optional Lecture Notes
+**/__pycache__
