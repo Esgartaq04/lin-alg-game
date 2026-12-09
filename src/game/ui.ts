@@ -57,11 +57,15 @@ function textInput(placeholder = "", list = false): [HTMLInputElement, () => str
   }];
 }
 
-/** Grid of boxes, rows×cols, inside big brackets. */
-function gridInput(rows: number, cols: number): [HTMLElement, () => string[][]] {
+/** Grid of boxes, rows×cols, inside big brackets. `prefill` puts a value in a box (still editable). */
+function gridInput(rows: number, cols: number, prefill?: (i: number, j: number) => string | undefined): [HTMLElement, () => string[][]] {
   const g = h("div", "grid");
   g.style.gridTemplateColumns = `repeat(${cols}, 7.5em)`;
-  const cells = Array.from({ length: rows }, () => Array.from({ length: cols }, () => textInput()));
+  const cells = Array.from({ length: rows }, (_, i) => Array.from({ length: cols }, (_, j) => {
+    const c = textInput(), v = prefill?.(i, j);
+    if (v !== undefined) { c[0].value = v; c[0].classList.add("pre"); }
+    return c;
+  }));
   cells.flat().forEach(([i]) => g.append(i));
   return [g, () => cells.map((r) => r.map(([, read]) => read()))];
 }
@@ -79,8 +83,9 @@ function inputFor(q: Question | Step, form: HTMLElement): Reader {
     case "matrix": { const [g, read] = gridInput(a.length, a[0].length); form.append(g); return read; }
     case "matrices": {
       const reads = Object.entries(a as Record<string, string[][]>).map(([k, m]) => {
-        const [g, read] = gridInput(m.length, m[0].length);
-        const wrap = h("div", "named", math(`${k}=`));
+        // D and Σ are diagonal by definition: pre-fill the off-diagonal zeros so only the diagonal needs typing
+        const [g, read] = gridInput(m.length, m[0].length, k === "D" || k === "S" ? (i, j) => (i === j ? undefined : "0") : undefined);
+        const wrap = h("div", "named", math(`${k === "S" ? "\\Sigma" : k === "Vt" ? "V^T" : k}=`));
         wrap.append(g);
         form.append(wrap);
         return [k, read] as const;
@@ -173,34 +178,101 @@ export function ask(q: Question | Step, o: { header: string; context?: string; g
   });
 }
 
+const meter = (label: string, v: number) => {
+  const m = Math.round(v * 100);
+  return h("div", "meter", `<span>${label}</span><span class="bar"><span style="width:${m}%"></span></span><span>${m}%</span>`);
+};
+
+/** Journal: this lecture's mastery, the weakest topics across the course, repeated mistakes, the codex. Resolves "study" if study mode was toggled. */
 export function journal(o: {
-  topics: string[]; mastery: Record<string, number>; mistakes: [name: string, description: string, source: string, count: number][];
-  review: number; codex: CodexEntry[][]; locked: boolean;
+  title: string; topics: string[]; mastery: Record<string, number>; weakest: [topic: string, m: number][];
+  mistakes: [name: string, description: string, source: string, count: number][];
+  review: number; codex: CodexEntry[][]; locked: boolean; study: boolean;
 }) {
-  return panel<void>((p, done) => {
+  return panel<"close" | "study">((p, done) => {
     p.classList.add("journal");
     p.append(h("div", "header", "Journal"));
-    p.append(h("h3", "", "Mastery"));
-    for (const t of o.topics) {
-      const m = Math.round((o.mastery[t] ?? 0) * 100);
-      p.append(h("div", "meter", `<span>${t.replace(/-/g, " ")}</span><span class="bar"><span style="width:${m}%"></span></span><span>${m}%</span>`));
+    if (o.topics.length) {
+      p.append(h("h3", "", `Mastery: ${o.title}`));
+      for (const t of o.topics) p.append(meter(t.replace(/-/g, " "), o.mastery[t] ?? 0));
     }
+    p.append(h("h3", "", "Weakest topics across the course"));
+    if (!o.weakest.length) p.append(h("div", "text dim", "Answer some questions first."));
+    for (const [t, m] of o.weakest) p.append(meter(t.replace(/-/g, " "), m));
     p.append(h("h3", "", "Weak spots"));
-    p.append(h("div", "text dim", `${o.review} question(s) waiting in your review queue.`));
+    p.append(h("div", "text dim", `${o.review} question(s) due for review here.`));
     if (!o.mistakes.length) p.append(h("div", "text dim", "No repeated mistakes yet."));
     for (const [name, desc, src, n] of o.mistakes) p.append(h("div", "text", `<b>${name}</b> ×${n} <span class="source">${src}</span><br>${md(desc)}`));
     p.append(h("h3", "", "Codex"));
-    if (o.locked) p.append(h("div", "text dim", "Beat a dungeon's boss to unlock its codex pages."));
+    p.append(button(o.study ? "Study mode is ON: every page open (turn off)" : "Study mode: open every codex page", () => done("study"), "small"));
+    if (o.locked) p.append(h("div", "text dim", "Beat a dungeon's boss to unlock its codex pages, or turn on study mode."));
     for (const group of o.codex) {
       const e = h("details", "codex");
       e.append(h("summary", "", `<span class="kind">${group[0].kind}</span> ${md(group[0].name)}`));
       for (const c of group) e.append(h("div", "text", `<span class="source">${c.lecture}</span> ${md(c.body)}`));
       p.append(e);
     }
-    const b = button("Close (J)", () => done());
+    const b = button("Close (J)", () => done("close"));
     p.append(b);
-    p.onkeydown = (e) => { if (e.key === "j" || e.key === "J" || e.key === "Escape") done(); };
+    // stopPropagation: otherwise Phaser's window listener sees the same J and reopens the journal
+    p.onkeydown = (e) => { if (e.key === "j" || e.key === "J" || e.key === "Escape") { e.stopPropagation(); done("close"); } };
     b.focus();
+  });
+}
+
+export interface MapLecture { id: string; title: string; unit: string; cleared: boolean; due: number }
+export type MapAction = { kind: "dungeon" | "region"; id: string } | { kind: "cram" | "journal" };
+
+/** World map: one region per unit, lectures in course order. */
+export function worldMap(units: { unit: string; lectures: MapLecture[]; bossBeaten: boolean }[], dueTotal: number) {
+  return panel<MapAction>((p, done) => {
+    p.classList.add("journal");
+    p.append(h("div", "header", "World map"));
+    p.append(h("div", "text dim", `${dueTotal} question(s) due for review today.`));
+    const top = h("div", "row");
+    top.append(button("⚡ Cram sprint", () => done({ kind: "cram" })), button("📖 Journal", () => done({ kind: "journal" })));
+    p.append(top);
+    for (const u of units) {
+      p.append(h("h3", "", `${u.unit.replace(/-/g, " ")}${u.bossBeaten ? " ★" : ""}`));
+      const row = h("div", "row");
+      for (const l of u.lectures) {
+        const b = button(`${l.cleared ? "★ " : ""}<b>${l.id}</b> ${l.title}${l.due ? ` <span class="key">(${l.due} due)</span>` : ""}`, () => done({ kind: "dungeon", id: l.id }), "small");
+        b.title = l.title;
+        row.append(b);
+      }
+      const left = u.lectures.filter((l) => !l.cleared).length;
+      const boss = button(left ? `☠ Region boss (clear ${left} more)` : `☠ Region boss${u.bossBeaten ? " (again)" : ""}`, () => done({ kind: "region", id: u.unit }), "small");
+      if (left) boss.disabled = true;
+      row.append(boss);
+      p.append(row);
+    }
+    (p.querySelector("button") as HTMLButtonElement).focus();
+  });
+}
+
+/** Pick lectures for a cram sprint. Resolves the chosen ids (empty = cancel). */
+export function pickLectures(units: { unit: string; lectures: MapLecture[] }[]) {
+  return panel<string[]>((p, done) => {
+    p.classList.add("journal");
+    p.append(h("div", "header", "Cram sprint: choose lectures"));
+    p.append(h("div", "text dim", "12 questions, weakest and overdue first, plus fresh generated problems."));
+    const boxes: [HTMLInputElement, string][] = [];
+    for (const u of units) {
+      p.append(h("h3", "", u.unit.replace(/-/g, " ")));
+      const row = h("div", "row");
+      for (const l of u.lectures) {
+        const lab = h("label", "pick") as HTMLLabelElement, c = h("input") as HTMLInputElement;
+        c.type = "checkbox";
+        lab.append(c, ` ${l.id}`);
+        lab.title = l.title;
+        boxes.push([c, l.id]);
+        row.append(lab);
+      }
+      p.append(row);
+    }
+    const row = h("div", "row");
+    row.append(button("Start ⏎", () => done(boxes.filter(([c]) => c.checked).map(([, id]) => id))), button("Back", () => done([])));
+    p.append(row);
   });
 }
 

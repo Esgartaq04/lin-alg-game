@@ -7,8 +7,9 @@
     {
       "id": "1-2-q001", "lecture": "1-2", "topic": "matrix-arithmetic", "difficulty": 1, "type": "mc",
       "prompt": "What size is $\\begin{bmatrix}11\\\\12\\\\13\\end{bmatrix}$?",
-      "choices": [{ "text": "$3\\times1$" }, { "text": "$1\\times3$" }, { "text": "$3\\times3$" }],
+      "choices": [{ "text": "$3\\times1$", "value": ["3", "1"] }, { "text": "$1\\times3$", "value": ["1", "3"] }, { "text": "$3\\times3$", "value": ["3", "3"] }],
       "answer": 0,
+      "task": { "op": "size", "A": [["11"], ["12"], ["13"]] },
       "explanation": "Rows first, then columns: three rows, one column.",
       "source": { "page": 2 }
     },
@@ -24,6 +25,7 @@
       "id": "1-2-q003", "lecture": "1-2", "topic": "augmented-matrix", "difficulty": 2, "type": "matrix",
       "prompt": "Write the augmented matrix of $3x+2y+3z-2w=1,\\ x+y+z=3,\\ x+2y+z-w=2$ (columns $x,y,z,w$, then the right side).",
       "answer": [["3", "2", "3", "-2", "1"], ["1", "1", "1", "0", "3"], ["1", "2", "1", "-1", "2"]],
+      "task": {"op": "augment", "A": [["3", "2", "3", "-2"], ["1", "1", "1", "0"], ["1", "2", "1", "-1"]], "b": ["1", "3", "2"]},
       "explanation": "There is no $w$ in the 2nd equation, so a $0$ goes in that spot: the column stays, it's not skipped.",
       "source": { "page": 4 }, "mistakes": ["missing-variable-zero"]
     },

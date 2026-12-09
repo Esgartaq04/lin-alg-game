@@ -1,14 +1,15 @@
-// One lecture = one dungeon. Walk with arrows/WASD; bumping a monster starts an encounter (2 right answers beat it);
-// beating every monster opens the boss door; the boss is the lecture's multistep problem.
+// One lecture = one dungeon. Walk with arrows/WASD (or the on-screen pad); bumping a monster starts an encounter;
+// beating every monster opens the boss door; the boss is the lecture's multistep problem. M returns to the map.
 import Phaser from "phaser";
 import type { Question, QuestionFile } from "../engine/types.ts";
 import { generators } from "../engine/generators.ts";
 import { makeTextures } from "./art.ts";
-import { persist, pick, record, type Save } from "./progress.ts";
-import { ask, choose, hud, journal, say } from "./ui.ts";
+import { due, hasFresh, persist, pick, type Save } from "./progress.ts";
+import { answer, BOSS_PASS, fightSteps, genStep } from "./modes.ts";
+import { choose, hud, say } from "./ui.ts";
 import type { CodexEntry } from "./render.ts";
 
-// shortcut: every lecture uses this layout; give lectures their own maps when there's more than one dungeon to walk.
+// shortcut: every lecture uses this layout; give lectures their own maps if the shared one gets boring.
 const MAP = [
   "##########################",
   "#@....#.........#........#",
@@ -22,16 +23,24 @@ const MAP = [
   "#.................#......#",
   "##########################",
 ];
-const T = 16, HITS = 2, BOSS_PASS = 0.6;
-const TINTS = [0x7ee07e, 0x62b8f0, 0xf0a05a, 0xd77ef0, 0xf0e05a, 0x5af0c8];
-const NAMES = ["Transpose Slime", "Eigen Blob", "Orthogonal Ooze", "Gram–Schmidt Gloop", "Unit Jelly", "Diagonal Drip"];
+const T = 16, HITS = 2, GEN_SHARE = 0.3;
+// Each region (unit) gets its own monsters, so the names match what's being tested.
+const BESTIARY: Record<string, { names: string[]; tints: number[] }> = {
+  "linear-systems": { names: ["Pivot Imp", "Echelon Bat", "Free-Variable Wisp", "Augmented Slime", "Back-Sub Beetle"], tints: [0x7ee07e, 0x9ad65a, 0x5ac88a] },
+  "matrix-algebra": { names: ["Row-Column Crab", "Inverse Imp", "Elementary Eel", "Composite Cobra", "Triangular Toad"], tints: [0x62b8f0, 0x5a8af0, 0x7ad0e0] },
+  determinants: { names: ["Cofactor Crawler", "Minor Mite", "Sign-Flip Sprite", "Vandermonde Viper", "Zero-Row Rat"], tints: [0xf0a05a, 0xe0805a, 0xf0c05a] },
+  subspaces: { names: ["Span Spider", "Null Newt", "Column Kobold", "Basis Bat", "Kernel Crawler"], tints: [0xd77ef0, 0xb07ef0, 0xe07ec0] },
+  eigenvalues: { names: ["Eigen Blob", "Lambda Leech", "Markov Moth", "Diagonal Drip", "Charpoly Chimera"], tints: [0xf0e05a, 0xe0f05a, 0xf0d07a] },
+  orthogonality: { names: ["Orthogonal Ooze", "Projection Phantom", "Gram–Schmidt Gloop", "Unit Jelly", "Residual Rat"], tints: [0x5af0c8, 0x5ae0f0, 0x7af0b0] },
+  "symmetric-svd": { names: ["Transpose Slime", "Spectral Sprite", "Singular Slug", "Rank-One Wraith", "Sigma Snake"], tints: [0xf07070, 0xf0909a, 0xe07090] },
+};
 
-export interface Lecture { id: string; title: string; topics: string[]; file: QuestionFile; codex: CodexEntry[] }
+export interface Lecture { id: string; title: string; unit: string; topics: string[]; file: QuestionFile; codex: CodexEntry[] }
 export interface World {
   lecture: Lecture;
   save: Save;
-  mistakeInfo: Map<string, { name: string; description: string; source: { lecture: string; page: number } }>;
-  codexFor: (cleared: string[]) => CodexEntry[][];
+  exit: () => void; // back to the map
+  openJournal: (lecture: Lecture) => Promise<void>;
 }
 
 export class Dungeon extends Phaser.Scene {
@@ -45,11 +54,16 @@ export class Dungeon extends Phaser.Scene {
   keys!: Record<string, Phaser.Input.Keyboard.Key>;
 
   constructor() { super("dungeon"); }
-  init(w: World) { this.w = w; }
+  init(w: World) { // the scene object is reused across dungeons: reset its state
+    this.w = w;
+    this.monsters = new Map();
+    this.door = this.boss = undefined;
+    this.busy = false;
+  }
 
   create() {
-    makeTextures(this);
-    const { lecture, save } = this.w, beaten = (save.defeated[lecture.id] ??= []);
+    if (!this.textures.exists("hero")) makeTextures(this);
+    const { lecture, save } = this.w, beaten = (save.defeated[lecture.id] ??= []), beasts = BESTIARY[lecture.unit] ?? BESTIARY["linear-systems"];
     let n = 0, door = { x: 0, y: 0 };
     MAP.forEach((row, y) => [...row].forEach((ch, x) => {
       this.add.image(x * T, y * T, ch === "#" ? "wall" : "floor").setOrigin(0);
@@ -57,7 +71,7 @@ export class Dungeon extends Phaser.Scene {
       if (ch === "@") this.pos = { x, y };
       if (ch === "m") {
         const i = n++;
-        if (!beaten.includes(id)) this.monsters.set(id, this.add.image(x * T, y * T, "slime").setOrigin(0).setTint(TINTS[i % TINTS.length]).setName(NAMES[i % NAMES.length]));
+        if (!beaten.includes(id)) this.monsters.set(id, this.add.image(x * T, y * T, "slime").setOrigin(0).setTint(beasts.tints[i % beasts.tints.length]).setName(beasts.names[i % beasts.names.length]));
       }
       if (ch === "D") door = { x, y };
       if (ch === "B") this.boss = this.add.image(x * T, y * T, this.cleared() ? "altar" : "boss").setOrigin(0);
@@ -66,10 +80,19 @@ export class Dungeon extends Phaser.Scene {
     this.hero = this.add.image(this.pos.x * T, this.pos.y * T, "hero").setOrigin(0);
     this.monsters.forEach((m) => this.tweens.add({ targets: m, y: m.y - 2, duration: 500 + Math.random() * 300, yoyo: true, repeat: -1 }));
     // enableCapture false: let typing in the answer boxes through
-    this.keys = this.input.keyboard!.addKeys("UP,DOWN,LEFT,RIGHT,W,A,S,D,J", false) as any;
-    this.keys.J.on("down", () => this.openJournal());
+    this.keys = this.input.keyboard!.addKeys("UP,DOWN,LEFT,RIGHT,W,A,S,D,J,M", false) as any;
+    this.keys.J.on("down", () => this.journal());
+    this.keys.M.on("down", () => this.leave());
+    // on-screen pad (shown on touch screens by CSS)
+    const dirs: Record<string, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+    document.querySelectorAll<HTMLButtonElement>("#pad button").forEach((b) => {
+      const d = dirs[b.dataset.dir!];
+      b.onpointerdown = (e) => { e.preventDefault(); if (d) { if (!this.busy) this.step(this.pos.x + d[0], this.pos.y + d[1]); } else if (b.dataset.dir === "journal") this.journal(); else this.leave(); };
+    });
     this.updateHud();
-    if (!save.tick) void this.run(() => say(`<b>${lecture.id}: ${lecture.title}</b><br><br>Beat the monsters (${HITS} right answers each) to open the boss door. Missed questions come back later until you get them right twice.<br><br>Move: arrows/WASD · Journal: J`, "Start"));
+    if (!beaten.length && !this.pool().some((q) => save.stats[q.id])) { // first visit
+      void this.run(() => say(`<b>${lecture.id}: ${lecture.title}</b><br><br>Beat the monsters (${HITS} right answers each; a miss lets them heal) to open the boss door. Missed questions come back until you get them right twice, and again on later days.<br><br>Move: arrows/WASD · Journal: J · Map: M`, "Start"));
+    }
   }
 
   cleared() { return this.w.save.cleared.includes(this.w.lecture.id); }
@@ -77,7 +100,7 @@ export class Dungeon extends Phaser.Scene {
 
   updateHud() {
     const { lecture, save } = this.w, total = MAP.join("").split("m").length - 1;
-    hud(`<b>${lecture.id}</b> ${lecture.title} · Monsters ${total - this.monsters.size}/${total} · Review queue ${Object.keys(save.review).length}${this.cleared() ? " · ★ Cleared" : ""} · <span class="dim">J: journal</span>`);
+    hud(`<b>${lecture.id}</b> ${lecture.title} · Monsters ${total - this.monsters.size}/${total} · Due ${due(save, this.pool()).length}${this.cleared() ? " · ★ Cleared" : ""} · <span class="dim">J: journal · M: map</span>`);
   }
 
   /** Run a UI flow with movement paused, then save. */
@@ -113,18 +136,18 @@ export class Dungeon extends Phaser.Scene {
     this.tweens.add({ targets: this.hero, x: x * T, y: y * T, duration: 110, onComplete: () => (this.busy = false) });
   }
 
-  async answer(q: Question, header: string) {
-    const r = await ask(q, { header, lecture: this.w.lecture.id, given: q.given });
-    record(this.w.save, q, r.ok, r.mistakes);
-    return r.ok;
+  /** Bank questions while there are missed/due/unseen ones; otherwise (and sometimes anyway) a step of a fresh generated problem. */
+  next(): Question {
+    const pool = this.pool(), g = genStep(this.w.lecture.file);
+    return g && (!hasFresh(this.w.save, pool) || Math.random() < GEN_SHARE) ? g : pick(this.w.save, pool);
   }
 
   async encounter(id: string, m: Phaser.GameObjects.Image) {
     let hits = 0;
     while (hits < HITS) {
-      const ok = await this.answer(pick(this.w.save, this.pool()), `⚔ ${m.name} · ${"♥".repeat(HITS - hits)}`);
-      if (ok) hits++;
-      persist(this.w.save);
+      const ok = await answer(this.w.save, this.next(), `⚔ ${m.name} · ${"♥".repeat(HITS - hits)}`);
+      // a miss lets the monster heal, so guessing doesn't pay
+      hits = ok ? hits + 1 : Math.max(0, hits - 1);
     }
     this.monsters.delete(id);
     this.w.save.defeated[this.w.lecture.id].push(id);
@@ -137,7 +160,7 @@ export class Dungeon extends Phaser.Scene {
     } else await say(`${m.name} is defeated!`);
   }
 
-  /** Multistep boss: each step is graded on its own; beat it by getting enough steps right, otherwise it returns with a fresh generated problem. */
+  /** Multistep boss: beat it by getting enough steps right, otherwise it returns with a fresh generated problem. */
   async bossFight() {
     const { lecture, save } = this.w;
     if (this.cleared()) {
@@ -170,26 +193,12 @@ export class Dungeon extends Phaser.Scene {
   }
 
   async fight(q: Question, name: string): Promise<boolean> {
-    const steps = q.steps!;
-    let right = 0;
-    for (const [i, s] of steps.entries()) {
-      const r = await ask(s, { header: `${name} · phase ${i + 1}/${steps.length} · hits ${right}`, context: q.prompt, given: q.given, lecture: q.lecture });
-      record(this.w.save, { id: `${q.id}#${i}`, topic: q.topic }, r.ok, r.mistakes, false);
-      if (r.ok) right++;
-      persist(this.w.save);
-    }
-    const won = right >= Math.ceil(BOSS_PASS * steps.length);
-    await say(`${right}/${steps.length} phases right. ${won ? "Victory!" : `You needed ${Math.ceil(BOSS_PASS * steps.length)}.`}`);
+    const [right, total] = await fightSteps(this.w.save, q, name);
+    const won = right >= Math.ceil(BOSS_PASS * total);
+    await say(`${right}/${total} phases right. ${won ? "Victory!" : `You needed ${Math.ceil(BOSS_PASS * total)}.`}`);
     return won;
   }
 
-  async openJournal() {
-    if (this.busy) return;
-    const { save, lecture, mistakeInfo, codexFor } = this.w;
-    const top = Object.entries(save.mistakes).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id, n]) => {
-      const m = mistakeInfo.get(id);
-      return [m?.name ?? id, m?.description ?? "", m ? `${m.source.lecture}, p.${m.source.page}` : "", n] as [string, string, string, number];
-    });
-    await this.run(() => journal({ topics: lecture.topics, mastery: save.mastery, mistakes: top, review: Object.keys(save.review).length, codex: codexFor(save.cleared), locked: !save.cleared.length }));
-  }
+  journal() { if (!this.busy) void this.run(() => this.w.openJournal(this.w.lecture)); }
+  leave() { if (!this.busy) { this.busy = true; persist(this.w.save); this.scene.stop(); this.w.exit(); } }
 }

@@ -212,6 +212,8 @@ export const ops: Record<string, (a: any) => unknown> = {
   form: ({ A }) => form(mat(A)),
   "pivot-cols": ({ A }) => pivotCols(mat(A)),
   rank: ({ A }) => rank(mat(A)),
+  size: ({ A }) => [A.length, A[0].length],
+  "in-rn": ({ v, n }) => v.length === n,
   // vectors given as a list; they become the columns of the coefficient matrix
   "in-span": ({ vs, w }) => vs[0].length === w.length && classify(transpose(mat(vs)), vec(w)) !== "none",
   // basis of the column space: the pivot columns of A itself (8-1 p. 5)

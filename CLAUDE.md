@@ -5,7 +5,7 @@ A browser game that teaches and tests a semester of UIC Math 310 (Linear Algebra
 ## Status
 - Phase 1 (content extraction): all 31 lectures done (2026-12-08), every `content/verify/*.py` passes. Approved by the user; committed on branch `phase-1-content`. Errors found in the notes are summarized in `content/index.md`.
 - Phase 2 (question bank): all 31 lectures have `questions/<id>.json` (411 questions, a multistep boss each, 25 generators in `src/engine/generators.ts`). `npm run validate` recomputes every stored answer and 200 instances of each generator.
-- Phase 3 (game): 13-1 MVP dungeon playable (`npm run dev`): walk, monster encounters, review queue, multistep boss with generated retries, practice altar, journal (mastery, weak spots, codex), localStorage save. Any lecture plays via `?lecture=<id>` (all share one map layout). Not built yet: region map, cram mode.
+- Phase 3 (game): playable (`npm run dev`). World map by unit (lectures in course order) → dungeons (monsters ask bank questions plus single steps of generated problems; a miss heals the monster), multistep bosses with generated retries, practice altar, region bosses (3 `exam_style` problems, unlocked when the unit is cleared), cram sprints, review by session and by day (boxes 1/2/4/8/16 days), journal (lecture mastery, weakest topics course-wide, mistakes, codex with study mode), touch pad, localStorage save. All dungeons share one map layout.
 
 ## Layout
 - `MATH218 Optional Lecture Notes/`: source PDFs (the user's spec calls this `notes/`). Filenames say "218" but the notes are Math 310. 31 lectures, 430 pages.
@@ -33,5 +33,6 @@ A browser game that teaches and tests a semester of UIC Math 310 (Linear Algebra
 
 ## Environment
 - Python venv for verification and PDF rendering: `python -m venv .venv && .venv/Scripts/python -m pip install sympy pymupdf`.
+- CI: `.github/workflows/ci.yml` runs typecheck, tests, validate, every `content/verify/*.py` and the build on each push. Python deps: `requirements.txt`.
 - Node 22. `npm test` (Vitest), `npm run validate` (recomputes every stored answer; runs `.ts` directly via Node's type stripping, so imports use `.ts` extensions), `npm run typecheck`. `npm run dev` / `npm run build` (Vite; static `dist/` for Vercel). Game code in `src/game/`: Phaser draws the map, the DOM overlay (`#ui`) does questions and KaTeX.
 - Engine numbers: exact rationals (`Q`) for computation, floats with relative tolerance for grading. `eigenvalues` handles rational eigenvalues only; extend it when a lecture needs irrational ones.
