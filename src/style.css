@@ -32,3 +32,14 @@ input:focus { border-color: var(--gold); outline: none; }
 h3 { color: var(--gold); margin: 14px 0 4px; font-size: 16px; }
 details.codex { border-top: 1px solid #3a3256; padding: 4px 0; } summary { cursor: pointer; }
 .kind { color: var(--gold); text-transform: uppercase; font-size: 12px; margin-right: 6px; }
+input.pre { color: var(--dim); }
+label.pick { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; padding: 2px 6px; border: 1px solid #3a3256; }
+label.pick input { width: auto; }
+button:disabled { opacity: 0.45; cursor: default; outline: none; }
+/* touch pad: only on touch screens, only while walking a dungeon */
+#pad { display: none; position: fixed; right: 12px; bottom: 12px; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); gap: 6px; z-index: 1; }
+#pad button { font-size: 20px; text-align: center; padding: 0; touch-action: manipulation; }
+#pad [data-dir="up"] { grid-area: 1 / 2; } #pad [data-dir="left"] { grid-area: 2 / 1; } #pad [data-dir="right"] { grid-area: 2 / 3; }
+#pad [data-dir="down"] { grid-area: 3 / 2; } #pad [data-dir="journal"] { grid-area: 1 / 1; font-size: 16px; } #pad [data-dir="map"] { grid-area: 1 / 3; font-size: 16px; }
+@media (pointer: coarse) { body.in-dungeon #pad { display: grid; } #ui { z-index: 2; } }
+@media (max-width: 600px) { .meter { grid-template-columns: 9em 1fr 3em; } body { font-size: 15px; } }

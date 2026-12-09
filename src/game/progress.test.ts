@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fresh, load, pick, record } from "./progress.ts";
+import { due, fresh, load, pick, prune, record } from "./progress.ts";
 import type { Question } from "../engine/types.ts";
 
 const q = (id: string, difficulty: 1 | 2 | 3 = 1) =>
@@ -37,4 +37,24 @@ describe("review queue", () => {
     expect(s.mistakes["forget-normalize"]).toBe(1);
   });
   it("a corrupt save starts fresh", () => expect(load({ getItem: () => "{oops" })).toEqual(fresh()));
+});
+
+describe("spaced review by day", () => {
+  it("right answers push a question out 1, 2, 4... days; a miss brings it back today", () => {
+    const s = fresh();
+    record(s, pool[0], true, [], true, 100);
+    expect(s.boxes.a).toEqual({ box: 1, due: 101 });
+    record(s, pool[0], true, [], true, 101);
+    expect(s.boxes.a).toEqual({ box: 2, due: 103 });
+    record(s, pool[0], false, [], true, 103);
+    expect(s.boxes.a).toEqual({ box: 0, due: 103 });
+    expect(due(s, pool, 103).map((q) => q.id)).toEqual(["a"]);
+  });
+  it("prune drops ids that no longer exist", () => {
+    const s = fresh();
+    record(s, q("gone"), false);
+    prune(s, new Set(["a"]));
+    expect(s.review).toEqual({});
+    expect(s.boxes).toEqual({});
+  });
 });

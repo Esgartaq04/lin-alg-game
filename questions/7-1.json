@@ -41,6 +41,7 @@
       "id": "7-1-q005", "lecture": "7-1", "topic": "span", "difficulty": 1, "type": "tf",
       "prompt": "$\\begin{bmatrix}4\\\\-8\\end{bmatrix}\\in\\operatorname{Span}\\left\\{\\begin{bmatrix}2\\\\1\\\\-1\\end{bmatrix},\\begin{bmatrix}-1\\\\3\\\\0\\end{bmatrix}\\right\\}$.",
       "answer": false,
+      "task": {"op": "in-span", "vs": [["2", "1", "-1"], ["-1", "3", "0"]], "w": ["4", "-8"]},
       "why": "It's not even the right size: the span lives in $\\mathbb R^3$.",
       "explanation": "Check sizes before row reducing.",
       "source": { "page": 6 }, "mistakes": ["span-wrong-size"]

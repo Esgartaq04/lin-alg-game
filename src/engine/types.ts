@@ -26,6 +26,7 @@ export interface Question extends Step {
   exam_style?: boolean;
   extra?: boolean;
   seed?: number; // generated instances
+  context?: string; // generated single steps: the problem statement they belong to
 }
 
 export interface QuestionFile {

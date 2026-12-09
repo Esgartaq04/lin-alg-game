@@ -26,6 +26,7 @@
       "id": "8-2-q003", "lecture": "8-2", "topic": "null-space", "difficulty": 1, "type": "tf",
       "prompt": "$\\begin{bmatrix}9\\\\5\\end{bmatrix}\\in\\operatorname{null}\\begin{bmatrix}1&-3&-2\\\\-5&9&1\\end{bmatrix}$.",
       "answer": false,
+      "task": {"op": "in-null", "A": [["1", "-3", "-2"], ["-5", "9", "1"]], "x": ["9", "5"]},
       "why": "Trick question: $A$ is $2\\times3$, so its null space lives in $\\mathbb R^3$. $A\\vec w$ isn't even defined.",
       "explanation": "Always do the sanity check that your vectors are the right size.",
       "source": { "page": 4 }, "mistakes": ["wrong-vector-size"]
