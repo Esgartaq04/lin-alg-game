@@ -7,7 +7,7 @@ import { Dungeon, type Lecture, type World } from "./game/dungeon.ts";
 import { parseCodex, type CodexEntry } from "./game/render.ts";
 import { due, load, persist, prune } from "./game/progress.ts";
 import { cram, regionBoss } from "./game/modes.ts";
-import { hud, journal, pickLectures, worldMap, type MapLecture } from "./game/ui.ts";
+import { howToPlay, hud, journal, pickLectures, worldMap, type MapLecture } from "./game/ui.ts";
 
 // Content is data: every questions/<id>.json with a content/<id>.md is a dungeon.
 const banks = import.meta.glob<QuestionFile>("/questions/[0-9]*.json", { eager: true, import: "default" });
@@ -81,6 +81,7 @@ const play = (lecture: Lecture) => new Promise<void>((exit) => {
 });
 
 async function hub() {
+  if (save.tick === 0) await howToPlay(); // first visit
   const start = lectures.find((l) => l.id === new URLSearchParams(location.search).get("lecture"));
   if (start) await play(start);
   for (;;) {
@@ -89,6 +90,7 @@ async function hub() {
     const a = await worldMap(ms, ms.reduce((s, u) => s + u.lectures.reduce((t, l) => t + l.due, 0), 0));
     if (a.kind === "dungeon") await play(lectures.find((l) => l.id === a.id)!);
     else if (a.kind === "journal") await openJournal();
+    else if (a.kind === "help") await howToPlay();
     else if (a.kind === "cram") {
       const ids = await pickLectures(ms);
       if (ids.length) await cram(save, lectures.filter((l) => ids.includes(l.id)).map((l) => l.file));
