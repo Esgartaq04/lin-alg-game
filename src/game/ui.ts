@@ -87,18 +87,37 @@ function inputFor(q: Question | Step, form: HTMLElement): Reader {
       });
       return () => Object.fromEntries(reads.map(([k, read]) => [k, read()]));
     }
-    case "vectors": {
-      // Start with one vector; the player decides how many (the count is part of the answer).
-      const n = a[0].length, list = h("div", "row"), vs: (() => string[][])[] = [];
-      const add = () => { const [g, read] = gridInput(n, 1); list.append(g); vs.push(read); (g.firstChild as HTMLElement).focus(); };
-      add();
-      const ctl = h("div", "row");
-      ctl.append(button("+ vector", add, "small"), button("− vector", () => { if (vs.length > 1) { vs.pop(); list.lastChild!.remove(); } }, "small"));
-      form.append(list, ctl);
-      return () => vs.map((read) => read().map((r) => r[0]));
+    case "vectors": return vectorList(a[0].length, form, 1);
+    case "param": {
+      // x = p + s·v1 + t·v2 ...: the player decides how many parameters (zero for a unique solution)
+      const [g, readP] = gridInput(a.p.length, 1), row = h("div", "row");
+      row.append(h("span", "", math("\\vec x=")), g);
+      form.append(row);
+      const dirs = vectorList(a.p.length, form, 0, ["s", "t", "u", "v", "w"]); // start at 0: the count is part of the answer
+      return () => ({ p: readP().map((r) => r[0]), dirs: dirs() });
     }
     default: throw new Error(`no input for type ${q.type}`);
   }
+}
+
+/** A growable list of column vectors; `names` labels them as parameters ("+ s", "+ t"). */
+function vectorList(n: number, form: HTMLElement, start: number, names?: string[]): () => string[][] {
+  const list = h("div", "row"), vs: (() => string[][])[] = [];
+  const add = () => {
+    if (names && vs.length >= names.length) return;
+    const [g, read] = gridInput(n, 1), item = h("span", "named");
+    if (names) item.append(h("span", "", math(`+\\,${names[vs.length]}`)));
+    item.append(g);
+    list.append(item);
+    vs.push(read);
+    (g.firstChild as HTMLElement).focus();
+  };
+  for (let i = 0; i < start; i++) add();
+  const ctl = h("div", "row");
+  ctl.append(button(names ? "+ parameter" : "+ vector", add, "small"),
+    button(names ? "− parameter" : "− vector", () => { if (vs.length > (names ? 0 : 1)) { vs.pop(); list.lastChild!.remove(); } }, "small"));
+  form.append(list, ctl);
+  return () => vs.map((read) => read().map((r) => r[0]));
 }
 
 export interface Result { ok: boolean; mistakes: string[] }

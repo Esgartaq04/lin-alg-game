@@ -141,24 +141,30 @@ export class Dungeon extends Phaser.Scene {
   async bossFight() {
     const { lecture, save } = this.w;
     if (this.cleared()) {
-      const i = await choose("The altar hums. Practice a freshly generated boss problem?", ["Practice", "Leave"]);
+      const i = await choose("The altar hums. Practice a boss problem again?", ["Practice", "Leave"]);
       if (i === 0) await this.fight(this.generated(), "Practice altar");
       return;
     }
-    let q = lecture.file.questions.find((x) => x.id === lecture.file.boss)!;
-    await say(`<b>The Spectral Golem</b> rises! It attacks in phases: one per step of the procedure. Each right step lands a hit; a missed step shows you the right answer and the fight goes on.`, "Fight");
+    let q = this.bossQuestion();
+    const name = lecture.file.boss_name ?? "Dungeon Guardian";
+    await say(`<b>The ${name}</b> rises! It attacks in phases: one per step of the procedure. Each right step lands a hit; a missed step shows you the right answer and the fight goes on.`, "Fight");
     for (;;) {
-      if (await this.fight(q, "☠ Spectral Golem")) break;
-      await say("The Golem staggers but recovers, and reshapes itself into a new matrix. Try again!");
+      if (await this.fight(q, `☠ ${name}`)) break;
+      await say(`The ${name} staggers but recovers${this.gens().length ? ", and reshapes itself into a new problem" : ""}. Try again!`);
       q = this.generated();
     }
     save.cleared.push(lecture.id);
     this.boss?.setTexture("altar");
-    await say(`<b>Dungeon cleared!</b> The ${lecture.id} pages of the codex are unlocked (J). The altar here gives endless generated boss problems for practice.`);
+    await say(`<b>Dungeon cleared!</b> The ${lecture.id} pages of the codex are unlocked (J). The altar here gives boss problems for practice.`);
   }
 
+  bossQuestion() { return this.w.lecture.file.questions.find((x) => x.id === this.w.lecture.file.boss)!; }
+  gens() { return (this.w.lecture.file.generators ?? []).filter((g) => g.difficulty === 3); }
+
+  /** A fresh generated boss problem, or the lecture's own boss again if it has no difficulty-3 generator. */
   generated(): Question {
-    const g = this.w.lecture.file.generators!.filter((g) => g.difficulty === 3);
+    const g = this.gens();
+    if (!g.length) return this.bossQuestion();
     const ref = g[Math.floor(Math.random() * g.length)];
     return generators[ref.id](Math.floor(Math.random() * 1e9), { ...ref.params, lecture: this.w.lecture.id });
   }

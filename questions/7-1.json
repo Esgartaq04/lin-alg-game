@@ -1,0 +1,159 @@
+{
+  "lecture": "7-1",
+  "boss": "7-1-boss",
+  "boss_name": "Redundant Revenant",
+  "generators": [{ "id": "indep", "topic": "linear-independence", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "7-1-q001", "lecture": "7-1", "topic": "span", "difficulty": 1, "type": "tf",
+      "prompt": "$\\vec 0$ is in $\\operatorname{Span}\\{\\vec v_1,\\dots,\\vec v_p\\}$ for any vectors $\\vec v_1,\\dots,\\vec v_p\\in\\mathbb R^n$.",
+      "answer": true,
+      "why": "Take every coefficient to be $0$: $\\vec 0=0\\vec v_1+\\cdots+0\\vec v_p$.",
+      "explanation": "Related to the fact that a homogeneous system always has the trivial solution.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "7-1-q002", "lecture": "7-1", "topic": "span", "difficulty": 1, "type": "tf",
+      "prompt": "The span of two nonzero vectors in $\\mathbb R^3$ contains infinitely many vectors.",
+      "answer": true,
+      "why": "There are infinitely many choices of the coefficients $a_1,a_2$.",
+      "explanation": "A span is infinite unless all the vectors are $\\vec 0$. But it still needn't be all of $\\mathbb R^3$.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "7-1-q003", "lecture": "7-1", "topic": "span", "difficulty": 2, "type": "vector",
+      "prompt": "$\\vec v_1=\\begin{bmatrix}2\\\\1\\\\-1\\end{bmatrix}$, $\\vec v_2=\\begin{bmatrix}-1\\\\3\\\\0\\end{bmatrix}$, $\\vec w=\\begin{bmatrix}7\\\\-7\\\\-2\\end{bmatrix}$. Find $(a_1,a_2)$ with $a_1\\vec v_1+a_2\\vec v_2=\\vec w$.",
+      "answer": ["2", "-3"],
+      "task": { "op": "span-coeffs", "vs": [["2", "1", "-1"], ["-1", "3", "0"]], "w": ["7", "-7", "-2"] },
+      "explanation": "$[\\vec v_1\\ \\vec v_2\\mid\\vec w]$ row reduces to $\\left[\\begin{array}{cc|c}1&0&2\\\\0&1&-3\\\\0&0&0\\end{array}\\right]$: no pivot in the last column, so $\\vec w$ is in the span.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "7-1-q004", "lecture": "7-1", "topic": "span", "difficulty": 2, "type": "tf",
+      "prompt": "$\\begin{bmatrix}4\\\\5\\\\1\\end{bmatrix}\\in\\operatorname{Span}\\left\\{\\begin{bmatrix}2\\\\1\\\\-1\\end{bmatrix},\\begin{bmatrix}-1\\\\3\\\\0\\end{bmatrix}\\right\\}$.",
+      "answer": false,
+      "task": { "op": "in-span", "vs": [["2", "1", "-1"], ["-1", "3", "0"]], "w": ["4", "5", "1"] },
+      "why": "The augmented matrix row reduces to have a pivot in its last column ($0=1$): no coefficients work.",
+      "explanation": "Span membership = consistency of $[\\vec v_1\\ \\cdots\\ \\vec v_p\\mid\\vec w]$.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "7-1-q005", "lecture": "7-1", "topic": "span", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}4\\\\-8\\end{bmatrix}\\in\\operatorname{Span}\\left\\{\\begin{bmatrix}2\\\\1\\\\-1\\end{bmatrix},\\begin{bmatrix}-1\\\\3\\\\0\\end{bmatrix}\\right\\}$.",
+      "answer": false,
+      "why": "It's not even the right size: the span lives in $\\mathbb R^3$.",
+      "explanation": "Check sizes before row reducing.",
+      "source": { "page": 6 }, "mistakes": ["span-wrong-size"]
+    },
+    {
+      "id": "7-1-q006", "lecture": "7-1", "topic": "linear-independence", "difficulty": 1, "type": "mc",
+      "prompt": "$\\vec v_1,\\dots,\\vec v_p$ are linearly independent exactly when $[\\vec v_1\\ \\cdots\\ \\vec v_p]$ has",
+      "choices": [
+        { "text": "a pivot in every column" },
+        { "text": "a pivot in every row" },
+        { "text": "no zero entries" }
+      ],
+      "answer": 0,
+      "explanation": "A non-pivot column is a free variable, which gives a nontrivial solution of $a_1\\vec v_1+\\cdots+a_p\\vec v_p=\\vec 0$.",
+      "source": { "page": 11 }
+    },
+    {
+      "id": "7-1-q007", "lecture": "7-1", "topic": "linear-independence", "difficulty": 2, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix},\\begin{bmatrix}-1\\\\1\\\\2\\end{bmatrix},\\begin{bmatrix}-1\\\\7\\\\12\\end{bmatrix}$ are linearly independent.",
+      "answer": false,
+      "task": { "op": "is-independent", "vs": [["1", "2", "3"], ["-1", "1", "2"], ["-1", "7", "12"]] },
+      "why": "The coefficient matrix row reduces to $\\begin{bmatrix}1&0&2\\\\0&1&3\\\\0&0&0\\end{bmatrix}$: column 3 has no pivot.",
+      "explanation": "Indeed $2\\vec v_1+3\\vec v_2-\\vec v_3=\\vec 0$.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "7-1-q008", "lecture": "7-1", "topic": "dependence-relations", "difficulty": 2, "type": "vectors",
+      "prompt": "Find a nontrivial dependence relation for $\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix},\\begin{bmatrix}-1\\\\1\\\\2\\end{bmatrix},\\begin{bmatrix}-1\\\\7\\\\12\\end{bmatrix}$: enter $(a_1,a_2,a_3)$, not all zero.",
+      "answer": [["-2", "-3", "1"]],
+      "check": { "kind": "basis-of", "space": { "op": "nullspace", "A": [["1", "-1", "-1"], ["2", "1", "7"], ["3", "2", "12"]] } },
+      "explanation": "Row reduce $[\\vec v_1\\ \\vec v_2\\ \\vec v_3\\mid\\vec 0]$: $a_3=t$, $a_1=-2t$, $a_2=-3t$. Any $t\\neq0$ works, e.g. $t=-1$ gives $2\\vec v_1+3\\vec v_2-\\vec v_3=\\vec 0$.",
+      "source": { "page": 13 }, "mistakes": ["trivial-solution-as-answer"]
+    },
+    {
+      "id": "7-1-q009", "lecture": "7-1", "topic": "linear-independence", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix},\\begin{bmatrix}0\\\\2\\\\0\\end{bmatrix},\\begin{bmatrix}2\\\\3\\\\4\\end{bmatrix},\\begin{bmatrix}3\\\\-2\\\\1\\end{bmatrix}$ could be linearly independent, if you row reduce and find enough pivots.",
+      "answer": false,
+      "task": { "op": "is-independent", "vs": [["1", "0", "1"], ["0", "2", "0"], ["2", "3", "4"], ["3", "-2", "1"]] },
+      "why": "Four vectors in $\\mathbb R^3$: a $3\\times4$ matrix can't have a pivot in all four columns. Automatically dependent.",
+      "explanation": "Shortcut: more vectors than entries means dependent, no row reduction needed.",
+      "source": { "page": 18 }, "mistakes": ["more-vectors-than-entries-ld"]
+    },
+    {
+      "id": "7-1-q010", "lecture": "7-1", "topic": "linear-independence", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$ and $\\begin{bmatrix}0\\\\2\\\\0\\end{bmatrix}$ are linearly independent.",
+      "answer": true,
+      "task": { "op": "is-independent", "vs": [["1", "0", "1"], ["0", "2", "0"]] },
+      "why": "Two nonzero vectors are independent unless one is a scalar multiple of the other, and these aren't.",
+      "explanation": "Shortcut for $p=2$.",
+      "source": { "page": 19 }
+    },
+    {
+      "id": "7-1-q011", "lecture": "7-1", "topic": "dependence-relations", "difficulty": 1, "type": "mc",
+      "prompt": "If $\\vec v_1,\\dots,\\vec v_p$ are linearly dependent, then",
+      "choices": [
+        { "text": "at least one of them is in the span of the others" },
+        { "text": "each is a scalar multiple of another" },
+        { "text": "one of them must be $\\vec 0$" }
+      ],
+      "answer": 0,
+      "explanation": "Solve a dependence relation for a vector with a nonzero coefficient. That vector is redundant: removing it doesn't change the span.",
+      "source": { "page": 15 }
+    },
+    {
+      "id": "7-1-q012", "lecture": "7-1", "topic": "pivots", "difficulty": 2, "type": "mc",
+      "prompt": "$A=\\begin{bmatrix}2&4&6&2&4\\\\1&2&3&1&1\\\\2&4&8&0&0\\\\3&6&7&5&9\\end{bmatrix}$ has RREF $\\begin{bmatrix}1&2&0&4&0\\\\0&0&1&-1&0\\\\0&0&0&0&1\\\\0&0&0&0&0\\end{bmatrix}$. Which columns of $A$ are linearly independent?",
+      "choices": [
+        { "text": "$\\vec a_1,\\vec a_3,\\vec a_5$", "value": ["1", "3", "5"] },
+        { "text": "$\\vec a_1,\\vec a_2,\\vec a_3$", "value": ["1", "2", "3"] },
+        { "text": "$\\vec a_1,\\vec a_2,\\vec a_4$", "value": ["1", "2", "4"] }
+      ],
+      "answer": 0,
+      "task": { "op": "pivot-cols", "A": [["2", "4", "6", "2", "4"], ["1", "2", "3", "1", "1"], ["2", "4", "8", "0", "0"], ["3", "6", "7", "5", "9"]] },
+      "explanation": "The pivot columns of $R$ are independent, and row reduction preserves column relations, so the same columns of $A$ are too. (The columns of $A$, not of $R$.)",
+      "source": { "page": 22 }
+    },
+    {
+      "id": "7-1-q013", "lecture": "7-1", "topic": "dependence-relations", "difficulty": 3, "type": "vector",
+      "prompt": "Same $A$: its RREF shows column 4 is $4(\\text{col }1)-(\\text{col }3)$. Write $\\vec a_4=c_1\\vec a_1+c_3\\vec a_3$: enter $(c_1,c_3)$.",
+      "answer": ["4", "-1"],
+      "task": { "op": "span-coeffs", "vs": [["2", "1", "2", "3"], ["6", "3", "8", "7"]], "w": ["2", "1", "0", "5"] },
+      "explanation": "Relations among the columns of the RREF hold for the same columns of $A$ with the same coefficients.",
+      "source": { "page": 23 }
+    },
+    {
+      "id": "7-1-boss", "lecture": "7-1", "topic": "linear-independence", "difficulty": 3, "type": "multistep",
+      "prompt": "Check $\\vec v_1=\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}$, $\\vec v_2=\\begin{bmatrix}-1\\\\1\\\\2\\end{bmatrix}$, $\\vec v_3=\\begin{bmatrix}-1\\\\7\\\\12\\end{bmatrix}$ for independence.",
+      "given": { "vs": [["1", "2", "3"], ["-1", "1", "2"], ["-1", "7", "12"]], "M": [["1", "-1", "-1"], ["2", "1", "7"], ["3", "2", "12"]], "v3": ["-1", "7", "12"], "v12": [["1", "2", "3"], ["-1", "1", "2"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "The RREF of $[\\vec v_1\\ \\vec v_2\\ \\vec v_3]$:", "type": "matrix",
+          "answer": [["1", "0", "2"], ["0", "1", "3"], ["0", "0", "0"]], "task": { "op": "rref", "A": "$M" },
+          "explanation": "No shortcut applies ($p=3=n$, no obvious multiple), so row reduce.", "source": { "page": 12 }
+        },
+        {
+          "prompt": "Are they linearly independent?", "type": "tf",
+          "answer": false, "task": { "op": "is-independent", "vs": "$vs" },
+          "explanation": "Column 3 has no pivot: dependent.", "source": { "page": 12 }
+        },
+        {
+          "prompt": "A nontrivial dependence relation $(a_1,a_2,a_3)$:", "type": "vectors",
+          "answer": [["-2", "-3", "1"]], "check": { "kind": "basis-of", "space": { "op": "nullspace", "A": "$M" } },
+          "explanation": "$a_3=t$, $a_1=-2t$, $a_2=-3t$; any $t\\neq0$.", "source": { "page": 13 }
+        },
+        {
+          "prompt": "Write $\\vec v_3=c_1\\vec v_1+c_2\\vec v_2$: enter $(c_1,c_2)$.", "type": "vector",
+          "answer": ["2", "3"], "task": { "op": "span-coeffs", "vs": "$v12", "w": "$v3" },
+          "explanation": "Rearrange $2\\vec v_1+3\\vec v_2-\\vec v_3=\\vec 0$.", "source": { "page": 14 }
+        }
+      ],
+      "explanation": "Row reduce the coefficient matrix; a free variable means dependent, and its solutions are the dependence relations.",
+      "source": { "page": 11 }, "exam_style": true
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "lecture": "2-2",
+  "boss": "2-2-boss",
+  "boss_name": "Null Knight",
+  "generators": [{ "id": "solset", "topic": "parametric-form", "difficulty": 3, "params": { "homogeneous": true } }],
+  "questions": [
+    {
+      "id": "2-2-q001", "lecture": "2-2", "topic": "homogeneous-systems", "difficulty": 1, "type": "tf",
+      "prompt": "Every homogeneous linear system has at least one solution.",
+      "answer": true,
+      "why": "Setting every variable to $0$ always works: the trivial solution.",
+      "explanation": "So a homogeneous system is consistent no matter what.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "2-2-q002", "lecture": "2-2", "topic": "trivial-solution", "difficulty": 1, "type": "tf",
+      "prompt": "$(0,0,0)$ is a solution of $x_1-2x_2+4x_3=-1,\\ x_2-5x_3=0,\\ 6x_1+x_2+x_3=3$.",
+      "answer": false,
+      "task": { "op": "is-solution", "A": [["1", "-2", "4"], ["0", "1", "-5"], ["6", "1", "1"]], "b": ["-1", "0", "3"], "x": ["0", "0", "0"] },
+      "why": "Some right-hand sides are nonzero, so the system isn't homogeneous: plugging in zeros gives $0=-1$.",
+      "explanation": "Non-homogeneous systems never have the trivial solution.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "2-2-q003", "lecture": "2-2", "topic": "homogeneous-systems", "difficulty": 1, "type": "mc",
+      "prompt": "A homogeneous system can have",
+      "choices": [
+        { "text": "only the trivial solution, or infinitely many solutions" },
+        { "text": "no solutions, exactly one, or infinitely many" },
+        { "text": "only infinitely many solutions" }
+      ],
+      "answer": 0,
+      "explanation": "The three cases shrink to two: \"no solutions\" is impossible. No free variables → only the trivial solution; free variables → infinitely many.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "2-2-q004", "lecture": "2-2", "topic": "homogeneous-systems", "difficulty": 1, "type": "tf",
+      "prompt": "Row reducing the augmented matrix of a homogeneous system can put a pivot in its last column.",
+      "answer": false,
+      "why": "The last column starts as all $0$s and row operations keep it all $0$s.",
+      "explanation": "That's another way to see a homogeneous system is always consistent.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "2-2-q005", "lecture": "2-2", "topic": "trivial-solution", "difficulty": 2, "type": "param",
+      "prompt": "Solve the homogeneous system $x_1-2x_2=0,\\ 3x_1+x_2=0,\\ 4x_1-x_2=0$. (If the solution is unique, use no parameters.)",
+      "answer": { "p": ["0", "0"], "dirs": [] },
+      "check": { "kind": "solution-set", "A": [["1", "-2"], ["3", "1"], ["4", "-1"]], "b": ["0", "0", "0"] },
+      "explanation": "The RREF has pivots in both variable columns: no free variables, so only the trivial solution.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "2-2-q006", "lecture": "2-2", "topic": "basic-solutions", "difficulty": 3, "type": "param",
+      "prompt": "Solve $3x_1+6x_2+5x_3+12x_4=0,\\ x_1+2x_2+2x_3+5x_4=0,\\ x_1+2x_2+x_3+2x_4=0$ in parametric vector form.",
+      "answer": { "p": ["0", "0", "0", "0"], "dirs": [["-2", "1", "0", "0"], ["1", "0", "-3", "1"]] },
+      "check": { "kind": "solution-set", "A": [["3", "6", "5", "12"], ["1", "2", "2", "5"], ["1", "2", "1", "2"]], "b": ["0", "0", "0"] },
+      "explanation": "RREF: $x_1+2x_2-x_4=0$, $x_3+3x_4=0$. With $x_2=s$, $x_4=t$: $x_1=-2s+t$ (note the signs), $x_3=-3t$. The two vectors are the basic solutions.",
+      "source": { "page": 9 }, "mistakes": ["sign-slip"]
+    },
+    {
+      "id": "2-2-q007", "lecture": "2-2", "topic": "parametric-form", "difficulty": 1, "type": "tf",
+      "prompt": "In parametric vector form, the solution set of a non-homogeneous system has a constant vector with no parameter in front.",
+      "answer": true,
+      "why": "The \"leftover\" constants come from the nonzero right-hand sides. For a homogeneous system that vector is $\\vec 0$.",
+      "explanation": "E.g. $\\vec x=\\begin{bmatrix}1\\\\2\\\\0\\\\3\\end{bmatrix}+t\\begin{bmatrix}-1\\\\0\\\\1\\\\0\\end{bmatrix}$ (p. 11).",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "2-2-q008", "lecture": "2-2", "topic": "rank", "difficulty": 2, "type": "numeric",
+      "prompt": "What is the rank of the coefficient matrix $\\begin{bmatrix}3&6&5&12\\\\1&2&2&5\\\\1&2&1&2\\end{bmatrix}$?",
+      "answer": "2",
+      "task": { "op": "rank", "A": [["3", "6", "5", "12"], ["1", "2", "2", "5"], ["1", "2", "1", "2"]] },
+      "explanation": "Its RREF $\\begin{bmatrix}1&2&0&-1\\\\0&0&1&3\\\\0&0&0&0\\end{bmatrix}$ has 2 pivots.",
+      "source": { "page": 13 }
+    },
+    {
+      "id": "2-2-q009", "lecture": "2-2", "topic": "rank", "difficulty": 2, "type": "numeric",
+      "prompt": "The system $2x_1-3x_2+2x_3=1,\\ 4x_1-8x_2+12x_3=1,\\ x_2-4x_3=8$ is inconsistent. What is the rank of its coefficient matrix?",
+      "answer": "2",
+      "task": { "op": "rank", "A": [["2", "-3", "2"], ["4", "-8", "12"], ["0", "1", "-4"]] },
+      "explanation": "Rank counts pivots of the coefficient matrix only. The augmented matrix has a third pivot in its last column, which is what makes the system inconsistent.",
+      "source": { "page": 13 }, "mistakes": ["rank-of-augmented-matrix"]
+    },
+    {
+      "id": "2-2-q010", "lecture": "2-2", "topic": "rank", "difficulty": 1, "type": "mc",
+      "prompt": "What ranks are possible for a $5\\times2$ matrix?",
+      "choices": [{ "text": "$0, 1, 2$" }, { "text": "$0, 1, \\dots, 5$" }, { "text": "$1, 2$ only" }, { "text": "$2$ only" }],
+      "answer": 0,
+      "explanation": "At most one pivot per row and per column, so the rank is at most $\\min(5,2)=2$. Rank $0$ means the zero matrix.",
+      "source": { "page": 14 }
+    },
+    {
+      "id": "2-2-q011", "lecture": "2-2", "topic": "rank", "difficulty": 2, "type": "numeric",
+      "prompt": "How many free variables does a system have if its coefficient matrix is $\\begin{bmatrix}3&6&5&12\\\\1&2&2&5\\\\1&2&1&2\\end{bmatrix}$?",
+      "answer": "2",
+      "task": { "op": "nullity", "A": [["3", "6", "5", "12"], ["1", "2", "2", "5"], ["1", "2", "1", "2"]] },
+      "explanation": "$n-r=4-2=2$ free variables.",
+      "source": { "page": 15 }
+    },
+    {
+      "id": "2-2-q012", "lecture": "2-2", "topic": "homogeneous-systems", "difficulty": 2, "type": "mc",
+      "prompt": "A homogeneous system has 4 equations in 6 variables. Its solutions:",
+      "choices": [
+        { "text": "infinitely many, no matter what" },
+        { "text": "only the trivial solution" },
+        { "text": "could be only the trivial one or infinitely many, depending on the coefficients" },
+        { "text": "possibly none" }
+      ],
+      "answer": 0,
+      "explanation": "The rank is at most $\\min(4,6)=4<6$, so there are at least $2$ free variables. And homogeneous means consistent.",
+      "source": { "page": 15 }
+    },
+    {
+      "id": "2-2-q013", "lecture": "2-2", "topic": "rank", "difficulty": 2, "type": "tf",
+      "prompt": "If the $m\\times n$ coefficient matrix of a system has rank $n$, the system has exactly one solution.",
+      "answer": false,
+      "why": "Only if it's consistent. Rank $n$ means no free variables, but a pivot in the augmented column still means no solutions.",
+      "explanation": "$n-r=0$ gives exactly one solution *if consistent*.",
+      "source": { "page": 15 }, "mistakes": ["ignore-consistency-with-rank"]
+    },
+    {
+      "id": "2-2-boss", "lecture": "2-2", "topic": "parametric-form", "difficulty": 3, "type": "multistep",
+      "prompt": "Find all solutions of the homogeneous system $3x_1+6x_2+5x_3+12x_4=0,\\ x_1+2x_2+2x_3+5x_4=0,\\ x_1+2x_2+x_3+2x_4=0$.",
+      "given": { "A": [["3", "6", "5", "12"], ["1", "2", "2", "5"], ["1", "2", "1", "2"]], "b": ["0", "0", "0"] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "Row reduce: the RREF of the coefficient matrix (the augmented column stays all $0$s).", "type": "matrix",
+          "answer": [["1", "2", "0", "-1"], ["0", "0", "1", "3"], ["0", "0", "0", "0"]],
+          "task": { "op": "rref", "A": "$A" },
+          "explanation": "No pivot can appear in the all-zero augmented column.", "source": { "page": 6 }
+        },
+        {
+          "prompt": "The rank of the coefficient matrix:", "type": "numeric",
+          "answer": "2", "task": { "op": "rank", "A": "$A" },
+          "explanation": "Two pivots.", "source": { "page": 13 }
+        },
+        {
+          "prompt": "How many free variables?", "type": "numeric",
+          "answer": "2", "task": { "op": "nullity", "A": "$A" },
+          "explanation": "$n-r=4-2$: $x_2$ and $x_4$ are free.", "source": { "page": 15 }
+        },
+        {
+          "prompt": "The solution set in parametric vector form.", "type": "param",
+          "answer": { "p": ["0", "0", "0", "0"], "dirs": [["-2", "1", "0", "0"], ["1", "0", "-3", "1"]] },
+          "check": { "kind": "solution-set", "A": "$A", "b": "$b" },
+          "explanation": "$x_2=s$, $x_4=t$, $x_1=-2s+t$, $x_3=-3t$; split into an $s$ part and a $t$ part and factor out the parameters.", "source": { "page": 9 }
+        }
+      ],
+      "explanation": "Row reduce, find the free variables, assign independent parameters, solve, break apart.",
+      "source": { "page": 6 }, "exam_style": true
+    }
+  ]
+}

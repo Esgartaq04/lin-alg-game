@@ -1,0 +1,130 @@
+{
+  "lecture": "3-1",
+  "boss": "3-1-boss",
+  "boss_name": "Cubic Serpent",
+  "generators": [{ "id": "interp", "topic": "interpolation", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "3-1-q001", "lecture": "3-1", "topic": "interpolation", "difficulty": 1, "type": "vector",
+      "prompt": "Find $(a_0,a_1)$ so that the line $y=a_0+a_1x$ passes through $(-1,5)$ and $(3,3)$.",
+      "answer": ["9/2", "-1/2"],
+      "task": { "op": "interpolate", "points": [["-1", "5"], ["3", "3"]] },
+      "explanation": "Each point gives an equation: $a_0-a_1=5$, $a_0+3a_1=3$. Row reduce: $a_0=\\tfrac92$, $a_1=-\\tfrac12$. Same as the slope-intercept answer $y=-\\tfrac12x+\\tfrac92$.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "3-1-q002", "lecture": "3-1", "topic": "interpolation", "difficulty": 1, "type": "mc",
+      "prompt": "Four points with distinct $x$-values always lie on a unique polynomial of degree at most",
+      "choices": [{ "text": "$3$" }, { "text": "$4$" }, { "text": "$2$" }],
+      "answer": 0,
+      "explanation": "$n$ points determine a unique polynomial of degree $\\le n-1$: $n$ equations in the $n$ unknowns $a_0,\\dots,a_{n-1}$.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "3-1-q003", "lecture": "3-1", "topic": "interpolation", "difficulty": 2, "type": "tf",
+      "prompt": "Any three points in the plane lie on a unique polynomial of degree at most $2$.",
+      "answer": false,
+      "why": "The $x$-values must be distinct. Two points with the same $x$ and different $y$ can't both be on the graph of a function.",
+      "explanation": "The interpolation theorem assumes distinct $x$-values.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "3-1-q004", "lecture": "3-1", "topic": "interpolation", "difficulty": 2, "type": "vector",
+      "prompt": "Find $(a_0,a_1,a_2)$ so that $p(x)=a_0+a_1x+a_2x^2$ passes through $(0,1)$, $(1,2)$, $(2,5)$.",
+      "answer": ["1", "0", "1"],
+      "task": { "op": "interpolate", "points": [["0", "1"], ["1", "2"], ["2", "5"]] },
+      "explanation": "Equations: $a_0=1$, $a_0+a_1+a_2=2$, $a_0+2a_1+4a_2=5$. Solution $p(x)=1+x^2$.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "3-1-q005", "lecture": "3-1", "topic": "interpolation", "difficulty": 1, "type": "mc",
+      "prompt": "Fitting a cubic $a_0+a_1x+a_2x^2+a_3x^3$, which row of the augmented matrix comes from the point $(2,36)$?",
+      "choices": [
+        { "text": "$[\\,1\\ \\ 2\\ \\ 4\\ \\ 8\\mid 36\\,]$" },
+        { "text": "$[\\,8\\ \\ 4\\ \\ 2\\ \\ 1\\mid 36\\,]$" },
+        { "text": "$[\\,1\\ \\ 2\\ \\ 4\\ \\ 8\\mid 2\\,]$" },
+        { "text": "$[\\,2\\ \\ 2\\ \\ 2\\ \\ 2\\mid 36\\,]$" }
+      ],
+      "answer": 0,
+      "explanation": "Columns are $x^0, x^1, x^2, x^3$, then $y$: the \"easy pattern\".",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "3-1-q006", "lecture": "3-1", "topic": "balancing-chemical-equations", "difficulty": 1, "type": "mc",
+      "prompt": "Balancing a chemical equation, you get one linear equation for each",
+      "choices": [{ "text": "element (kind of atom)" }, { "text": "molecule" }, { "text": "side of the reaction" }],
+      "answer": 0,
+      "explanation": "Each constraint gives an equation: the count of each atom must match on both sides. The variables are one per molecule.",
+      "source": { "page": 13 }
+    },
+    {
+      "id": "3-1-q007", "lecture": "3-1", "topic": "balancing-chemical-equations", "difficulty": 1, "type": "tf",
+      "prompt": "When balancing a chemical equation, the number of equations always equals the number of unknown coefficients.",
+      "answer": false,
+      "why": "Equations are one per element, unknowns one per molecule. They happen to match in the lecture's example, but they don't have to.",
+      "explanation": "Count atoms and molecules separately.",
+      "source": { "page": 13 }, "mistakes": ["assume-equations-equal-variables"]
+    },
+    {
+      "id": "3-1-q008", "lecture": "3-1", "topic": "homogeneous-systems", "difficulty": 1, "type": "tf",
+      "prompt": "The trivial solution $x_1=\\cdots=x_4=0$ is a valid way to balance a chemical equation.",
+      "answer": false,
+      "why": "It solves the homogeneous system, but it means no reaction happens. We need positive integers.",
+      "explanation": "Look at the parametric form and pick a positive parameter.",
+      "source": { "page": 14 }, "mistakes": ["trivial-solution-as-answer"]
+    },
+    {
+      "id": "3-1-q009", "lecture": "3-1", "topic": "balancing-chemical-equations", "difficulty": 2, "type": "mc",
+      "prompt": "The solutions of a balancing problem are $\\vec x=t\\begin{bmatrix}1/3\\\\2\\\\2/3\\\\1\\end{bmatrix}$. Which $t$ gives the balanced equation?",
+      "choices": [{ "text": "$t=3$" }, { "text": "$t=1$" }, { "text": "$t=0$" }, { "text": "$t=6$" }],
+      "answer": 0,
+      "explanation": "We need positive integers; the smallest $t$ that clears the thirds is $3$, giving $(1,6,2,3)$. $t=1$ gives fractions, $t=0$ gives no reaction, $t=6$ works but isn't the smallest.",
+      "source": { "page": 15 }, "mistakes": ["non-integer-coefficients"]
+    },
+    {
+      "id": "3-1-q010", "lecture": "3-1", "topic": "balancing-chemical-equations", "difficulty": 3, "type": "vector",
+      "prompt": "Balance $x_1\\,\\mathrm{B_2S_3}+x_2\\,\\mathrm{H_2O}\\to x_3\\,\\mathrm{H_3BO_3}+x_4\\,\\mathrm{H_2S}$ with the smallest positive integers. Enter $(x_1,x_2,x_3,x_4)$.",
+      "answer": ["1", "6", "2", "3"],
+      "task": { "op": "balance", "A": [["2", "0", "-1", "0"], ["3", "0", "0", "-1"], ["0", "2", "-3", "-2"], ["0", "1", "-3", "0"]] },
+      "explanation": "B: $2x_1=x_3$. S: $3x_1=x_4$. H: $2x_2=3x_3+2x_4$. O: $x_2=3x_3$. The solutions are $t(\\tfrac13,2,\\tfrac23,1)$; take $t=3$.",
+      "source": { "page": 15 }, "mistakes": ["non-integer-coefficients"]
+    },
+    {
+      "id": "3-1-q011", "lecture": "3-1", "topic": "balancing-chemical-equations", "difficulty": 2, "type": "vector",
+      "prompt": "Balance $x_1\\,\\mathrm{H_2}+x_2\\,\\mathrm{O_2}\\to x_3\\,\\mathrm{H_2O}$ with the smallest positive integers. Enter $(x_1,x_2,x_3)$.",
+      "answer": ["2", "1", "2"],
+      "task": { "op": "balance", "A": [["2", "0", "-2"], ["0", "2", "-1"]] },
+      "explanation": "H: $2x_1=2x_3$. O: $2x_2=x_3$. Two equations, three unknowns: $x_3$ free, $\\vec x=t(1,\\tfrac12,1)$; $t=2$.",
+      "source": { "page": 13 }
+    },
+    {
+      "id": "3-1-q012", "lecture": "3-1", "topic": "linear-systems", "difficulty": 1, "type": "tf",
+      "prompt": "In an applied problem, each constraint the unknowns must satisfy gives a separate equation.",
+      "answer": true,
+      "why": "That's how a word problem turns into a linear system: one equation per condition.",
+      "explanation": "\"True for all applications, not just this one!\" (p. 13)",
+      "source": { "page": 13 }
+    },
+    {
+      "id": "3-1-boss", "lecture": "3-1", "topic": "interpolation", "difficulty": 3, "type": "multistep",
+      "prompt": "Find the polynomial $p(x)=a_0+a_1x+a_2x^2+a_3x^3$ through $(-2,-32)$, $(-1,0)$, $(1,4)$, $(2,36)$.",
+      "given": { "points": [["-2", "-32"], ["-1", "0"], ["1", "4"], ["2", "36"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "The augmented matrix of the system for $a_0,a_1,a_2,a_3$:", "type": "matrix",
+          "answer": [["1", "-2", "4", "-8", "-32"], ["1", "-1", "1", "-1", "0"], ["1", "1", "1", "1", "4"], ["1", "2", "4", "8", "36"]],
+          "task": { "op": "interp-aug", "points": "$points" },
+          "explanation": "$p(-2)=-32$ gives $a_0-2a_1+4a_2-8a_3=-32$, and so on: columns $x^0,x^1,x^2,x^3$, then $y$.", "source": { "page": 8 }
+        },
+        {
+          "prompt": "The coefficients $(a_0,a_1,a_2,a_3)$:", "type": "vector",
+          "answer": ["2", "-3", "0", "5"], "task": { "op": "interpolate", "points": "$points" },
+          "explanation": "The RREF is $[\\,I\\mid(2,-3,0,5)\\,]$, so $p(x)=2-3x+5x^3$. Check: $p(1)=4$ and $p(2)=36$.", "source": { "page": 9 }
+        }
+      ],
+      "explanation": "Plug in each point, row reduce, read off the coefficients, check.",
+      "source": { "page": 7 }, "exam_style": true
+    }
+  ]
+}

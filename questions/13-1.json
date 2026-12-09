@@ -1,6 +1,7 @@
 {
   "lecture": "13-1",
   "boss": "13-1-boss",
+  "boss_name": "Spectral Golem",
   "generators": [
     { "id": "orthodiag", "topic": "orthogonal-diagonalization", "difficulty": 3, "params": { "repeated": true } },
     { "id": "orthodiag", "topic": "orthogonal-diagonalization", "difficulty": 3, "params": { "repeated": false } }

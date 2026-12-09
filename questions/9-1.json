@@ -1,0 +1,172 @@
+{
+  "lecture": "9-1",
+  "boss": "9-1-boss",
+  "boss_name": "Eigen-Shade",
+  "generators": [{ "id": "eigen", "topic": "eigenvectors", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "9-1-q001", "lecture": "9-1", "topic": "eigenvectors", "difficulty": 1, "type": "tf",
+      "prompt": "$\\vec 0$ is an eigenvector of every square matrix, since $A\\vec 0=\\lambda\\vec 0$.",
+      "answer": false,
+      "why": "Eigenvectors must be nonzero by definition: $A\\vec 0=\\lambda\\vec 0$ for every $\\lambda$, which tells us nothing.",
+      "explanation": "$\\vec 0$ is never an eigenvector, but $0$ can be an eigenvalue.",
+      "source": { "page": 5 }, "mistakes": ["zero-vector-as-eigenvector"]
+    },
+    {
+      "id": "9-1-q002", "lecture": "9-1", "topic": "eigenvalues", "difficulty": 1, "type": "tf",
+      "prompt": "$0$ can be an eigenvalue of a matrix.",
+      "answer": true,
+      "why": "It means $A\\vec x=\\vec 0$ for some nonzero $\\vec x$: interesting, and allowed.",
+      "explanation": "And then $A$ is not invertible (nonzero null space).",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "9-1-q003", "lecture": "9-1", "topic": "eigenvalues", "difficulty": 1, "type": "tf",
+      "prompt": "A square matrix with eigenvalue $0$ can still be invertible.",
+      "answer": false,
+      "why": "Eigenvalue $0$ means $A\\vec x=\\vec 0$ with $\\vec x\\neq\\vec 0$: a nonzero null space, so $A$ is not invertible.",
+      "explanation": "Repeated for emphasis in the notes.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "9-1-q004", "lecture": "9-1", "topic": "eigenvectors", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}2\\\\1\\end{bmatrix}$ is an eigenvector of $\\begin{bmatrix}5&-4\\\\2&-1\\end{bmatrix}$.",
+      "answer": true,
+      "task": { "op": "is-eigenvector", "A": [["5", "-4"], ["2", "-1"]], "x": ["2", "1"] },
+      "why": "$A\\vec v=\\begin{bmatrix}6\\\\3\\end{bmatrix}=3\\vec v$.",
+      "explanation": "Test: is $A\\vec x$ a scalar multiple of $\\vec x$?",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "9-1-q005", "lecture": "9-1", "topic": "eigenvectors", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1\\\\3\\end{bmatrix}$ is an eigenvector of $\\begin{bmatrix}5&-4\\\\2&-1\\end{bmatrix}$.",
+      "answer": false,
+      "task": { "op": "is-eigenvector", "A": [["5", "-4"], ["2", "-1"]], "x": ["1", "3"] },
+      "why": "$A\\vec u=\\begin{bmatrix}-7\\\\-1\\end{bmatrix}$, not a scalar multiple of $\\begin{bmatrix}1\\\\3\\end{bmatrix}$.",
+      "explanation": "Multiplying by $A$ does something more complicated to $\\vec u$ than stretching.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "9-1-q006", "lecture": "9-1", "topic": "eigenvalues", "difficulty": 1, "type": "numeric",
+      "prompt": "$\\begin{bmatrix}2\\\\1\\end{bmatrix}$ is an eigenvector of $\\begin{bmatrix}5&-4\\\\2&-1\\end{bmatrix}$. For which eigenvalue?",
+      "answer": "3",
+      "task": { "op": "eigenvalue-of", "A": [["5", "-4"], ["2", "-1"]], "x": ["2", "1"] },
+      "explanation": "$A\\vec v=3\\vec v$: multiplying by $A$ stretches this line by a factor of 3.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "9-1-q007", "lecture": "9-1", "topic": "characteristic-polynomial", "difficulty": 2, "type": "multiset",
+      "prompt": "Find the eigenvalues of $\\begin{bmatrix}5&-4\\\\2&-1\\end{bmatrix}$.",
+      "answer": ["1", "3"],
+      "task": { "op": "eigenvalues", "A": [["5", "-4"], ["2", "-1"]] },
+      "explanation": "$\\det(A-\\lambda I)=(5-\\lambda)(-1-\\lambda)+8=\\lambda^2-4\\lambda+3=(\\lambda-1)(\\lambda-3)$.",
+      "source": { "page": 11 }
+    },
+    {
+      "id": "9-1-q008", "lecture": "9-1", "topic": "eigenspaces", "difficulty": 2, "type": "vectors",
+      "prompt": "Find a basis for the $1$-eigenspace of $\\begin{bmatrix}5&-4\\\\2&-1\\end{bmatrix}$.",
+      "answer": [["1", "1"]],
+      "check": { "kind": "basis-of", "space": { "op": "eigenspace", "A": [["5", "-4"], ["2", "-1"]], "lambda": "1" } },
+      "explanation": "$A-I=\\begin{bmatrix}4&-4\\\\2&-2\\end{bmatrix}\\sim\\begin{bmatrix}1&-1\\\\0&0\\end{bmatrix}$: $x_2=t$, $x_1=t$.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "9-1-q009", "lecture": "9-1", "topic": "eigenspaces", "difficulty": 2, "type": "vectors",
+      "prompt": "$\\lambda=4$ is an eigenvalue of $A=\\begin{bmatrix}1&-3&3\\\\3&-5&3\\\\6&-6&4\\end{bmatrix}$. Find a basis for the $4$-eigenspace.",
+      "answer": [["1/2", "1/2", "1"]],
+      "check": { "kind": "basis-of", "space": { "op": "eigenspace", "A": [["1", "-3", "3"], ["3", "-5", "3"], ["6", "-6", "4"]], "lambda": "4" } },
+      "explanation": "$A-4I\\sim\\begin{bmatrix}1&0&-\\tfrac12\\\\0&1&-\\tfrac12\\\\0&0&0\\end{bmatrix}$, $x_3=t$ free. Any nonzero multiple works, e.g. $(1,1,2)$: check $A(1,1,2)=(4,4,8)$.",
+      "source": { "page": 20 }, "mistakes": ["unique-eigenvector"]
+    },
+    {
+      "id": "9-1-q010", "lecture": "9-1", "topic": "eigenvalues", "difficulty": 1, "type": "multiset",
+      "prompt": "Find the eigenvalues (with multiplicity) of $\\begin{bmatrix}2&3&4\\\\0&5&-4\\\\0&0&5\\end{bmatrix}$.",
+      "answer": ["2", "5", "5"],
+      "task": { "op": "eigenvalues", "A": [["2", "3", "4"], ["0", "5", "-4"], ["0", "0", "5"]] },
+      "explanation": "Triangular: the eigenvalues are the diagonal entries. $\\det(A-\\lambda I)=(2-\\lambda)(5-\\lambda)^2$.",
+      "source": { "page": 23 }
+    },
+    {
+      "id": "9-1-q011", "lecture": "9-1", "topic": "characteristic-polynomial", "difficulty": 1, "type": "mc",
+      "prompt": "Eigenvectors for $\\lambda$ are the nonzero solutions of",
+      "choices": [
+        { "text": "$(A-\\lambda I)\\vec x=\\vec 0$" },
+        { "text": "$(A-\\lambda)\\vec x=\\vec 0$", "mistake": "a-minus-lambda-without-identity" },
+        { "text": "$(A-\\lambda I)\\vec x=\\lambda\\vec x$" }
+      ],
+      "answer": 0,
+      "explanation": "$A\\vec x=\\lambda\\vec x\\iff(A-\\lambda I)\\vec x=\\vec 0$. \"$A-\\lambda$\" doesn't make sense: subtract $\\lambda$ from the diagonal.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "9-1-q012", "lecture": "9-1", "topic": "eigenvalues", "difficulty": 1, "type": "tf",
+      "prompt": "$A$ and $\\operatorname{RREF}(A)$ have the same eigenvalues.",
+      "answer": false,
+      "why": "Row reduction (usually) changes eigenvalues. E.g. $\\begin{bmatrix}5&-4\\\\2&-1\\end{bmatrix}$ has RREF $I$ (eigenvalue $1$ only) but eigenvalues $1$ and $3$.",
+      "explanation": "Compute with $A$ itself.",
+      "source": { "page": 24 }, "mistakes": ["eigenvalues-from-rref"]
+    },
+    {
+      "id": "9-1-q013", "lecture": "9-1", "topic": "eigenspaces", "difficulty": 1, "type": "tf",
+      "prompt": "If $A-\\lambda I$ row reduces with no free variables, then either $\\lambda$ isn't an eigenvalue or you made a mistake.",
+      "answer": true,
+      "why": "For an eigenvalue, $A-\\lambda I$ is not invertible, so it must have a non-pivot column.",
+      "explanation": "A built-in error check.",
+      "source": { "page": 13 }, "mistakes": ["no-free-variable-eigenspace"]
+    },
+    {
+      "id": "9-1-q014", "lecture": "9-1", "topic": "eigenvectors", "difficulty": 2, "type": "vector",
+      "prompt": "$A=\\begin{bmatrix}5&-4\\\\2&-1\\end{bmatrix}$ has eigenvectors $\\begin{bmatrix}1\\\\1\\end{bmatrix}$ ($\\lambda=1$) and $\\begin{bmatrix}2\\\\1\\end{bmatrix}$ ($\\lambda=3$), and $\\begin{bmatrix}8\\\\5\\end{bmatrix}=2\\begin{bmatrix}1\\\\1\\end{bmatrix}+3\\begin{bmatrix}2\\\\1\\end{bmatrix}$. Compute $A\\begin{bmatrix}8\\\\5\\end{bmatrix}$.",
+      "answer": ["20", "11"],
+      "task": { "op": "matvec", "A": [["5", "-4"], ["2", "-1"]], "x": ["8", "5"] },
+      "explanation": "By linearity: $2\\cdot1\\begin{bmatrix}1\\\\1\\end{bmatrix}+3\\cdot3\\begin{bmatrix}2\\\\1\\end{bmatrix}$. The first component stays, the second triples.",
+      "source": { "page": 15 }
+    },
+    {
+      "id": "9-1-q015", "lecture": "9-1", "topic": "eigenvectors", "difficulty": 1, "type": "tf",
+      "prompt": "Each eigenvalue has exactly one eigenvector.",
+      "answer": false,
+      "why": "Any nonzero multiple of an eigenvector is another one; an eigenspace is infinite. \"Find *the* eigenvector\" is nonsense.",
+      "explanation": "We usually pick a nice one, e.g. with a free variable set to 1.",
+      "source": { "page": 21 }, "mistakes": ["unique-eigenvector"]
+    },
+    {
+      "id": "9-1-q016", "lecture": "9-1", "topic": "complex-eigenvalues", "difficulty": 1, "type": "tf",
+      "prompt": "A matrix with real entries can have a complex (non-real) eigenvalue.",
+      "answer": true,
+      "why": "E.g. $\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$ has eigenvalue $i$.",
+      "explanation": "Complex eigenvalues are optional in Math 310, not impossible.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "9-1-boss", "lecture": "9-1", "topic": "eigenvectors", "difficulty": 3, "type": "multistep",
+      "prompt": "Find all eigenvalues and eigenvectors of $A=\\begin{bmatrix}5&-4\\\\2&-1\\end{bmatrix}$, then use them to compute $A\\begin{bmatrix}8\\\\5\\end{bmatrix}$.",
+      "given": { "A": [["5", "-4"], ["2", "-1"]], "x": ["8", "5"] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "The eigenvalues:", "type": "multiset",
+          "answer": ["1", "3"], "task": { "op": "eigenvalues", "A": "$A" },
+          "explanation": "$\\det(A-\\lambda I)=(\\lambda-3)(\\lambda-1)$.", "source": { "page": 11 }
+        },
+        {
+          "prompt": "A basis for the $1$-eigenspace:", "type": "vectors",
+          "answer": [["1", "1"]], "check": { "kind": "basis-of", "space": { "op": "eigenspace", "A": "$A", "lambda": "1" } },
+          "explanation": "$A-I\\sim\\begin{bmatrix}1&-1\\\\0&0\\end{bmatrix}$.", "source": { "page": 12 }
+        },
+        {
+          "prompt": "A basis for the $3$-eigenspace:", "type": "vectors",
+          "answer": [["2", "1"]], "check": { "kind": "basis-of", "space": { "op": "eigenspace", "A": "$A", "lambda": "3" } },
+          "explanation": "$A-3I\\sim\\begin{bmatrix}1&-2\\\\0&0\\end{bmatrix}$.", "source": { "page": 13 }
+        },
+        {
+          "prompt": "$A\\begin{bmatrix}8\\\\5\\end{bmatrix}$ (hint: $\\begin{bmatrix}8\\\\5\\end{bmatrix}=2\\begin{bmatrix}1\\\\1\\end{bmatrix}+3\\begin{bmatrix}2\\\\1\\end{bmatrix}$):", "type": "vector",
+          "answer": ["20", "11"], "task": { "op": "matvec", "A": "$A", "x": "$x" },
+          "explanation": "$2\\begin{bmatrix}1\\\\1\\end{bmatrix}+3\\begin{bmatrix}6\\\\3\\end{bmatrix}$.", "source": { "page": 15 }
+        }
+      ],
+      "explanation": "Characteristic polynomial, roots, then null spaces of $A-\\lambda I$.",
+      "source": { "page": 8 }, "exam_style": true
+    }
+  ]
+}

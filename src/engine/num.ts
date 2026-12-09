@@ -137,3 +137,14 @@ export function unitStrings(v: Q[]): string[] {
     return c.d === 1 ? `${s}${n}/sqrt(${b})` : `${s}${n}/(${c.d}*sqrt(${b}))`;
   });
 }
+
+/** sqrt(q) for a rational q >= 0, simplified: "sqrt(14)", "2*sqrt(65)/5", "3/2". */
+export function sqrtString(q: Q): string {
+  if (q.n < 0) throw new Error("sqrtString: negative");
+  let a = 1, b = q.n * q.d;
+  for (let f = 2; f * f <= b; f++) while (b % (f * f) === 0) { b /= f * f; a *= f; }
+  const c = new Q(a, q.d); // sqrt(q) = c * sqrt(b)
+  if (b === 1 || c.isZero()) return c.toString();
+  const head = c.n === 1 ? `sqrt(${b})` : `${c.n}*sqrt(${b})`;
+  return c.d === 1 ? head : `${head}/${c.d}`;
+}

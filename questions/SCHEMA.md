@@ -47,7 +47,8 @@ Numbers in answers are **strings** so they stay exact: `"-1/2"`, `"7"`, `"sqrt(5
 | `numeric` | `"7/2"` | value-equal | |
 | `vector` | `["-1","-1/2","1"]` | exact | |
 | `matrix` | `[["1","0"],["0","1"]]` | exact | |
-| `matrices` | `{ "P": [[…]], "D": [[…]] }` | exact | named matrices, e.g. for `orthogonal-diagonalization` |
+| `matrices` | `{ "P": [[…]], "D": [[…]] }` | exact | named matrices, e.g. for `orthogonal-diagonalization`, `qr` ({Q,R}), `svd` ({U,S,Vt}) |
+| `param` | `{ "p": [...], "dirs": [[...], ...] }` | `solution-set` | $ec x=ec p+sec d_1+tec d_2+\cdots$; the player chooses how many parameters |
 | `vectors` | list of vectors | exact | for bases; usually paired with `basis-of` |
 | `multiset` | `["-2","7","7"]` | multiset | order-free list (eigenvalues) |
 | `multistep` | n/a | per step | `given` + `steps: Step[]` |
@@ -64,12 +65,16 @@ type Check =
   | { kind: "orthonormal-basis-of"; space: Task }       // + orthonormal
   | { kind: "orthogonal-diagonalization"; A: Ref }      // PᵀP=I, D diagonal, PDPᵀ=A
   | { kind: "diagonalization"; A: Ref }                 // P invertible, D diagonal, AP=PD
-  | { kind: "solution-set"; A: Ref; b: Ref };           // particular + null basis describe same set
+  | { kind: "solution-set"; A: Ref; b: Ref }            // particular + null basis describe same set
+  | { kind: "orthogonal-basis-of"; space: Task }        // basis + pairwise orthogonal (any lengths)
+  | { kind: "extends-independent"; vs: Ref }            // one vector that keeps vs independent
+  | { kind: "qr"; A: Ref }                              // QᵀQ=I, R upper triangular with positive diagonal, QR=A
+  | { kind: "svd"; A: Ref };                            // U, Vᵀ orthogonal, Σ same size as A, decreasing diagonal, UΣVᵀ=A
 ```
 
 ### Tasks (what `validate` recomputes)
 
-`{ "op": "<engine op>", ...args }`; args may reference `given` with `"$A"`. Ops are engine functions: `rref`, `solve`, `inverse`, `det`, `matmul`, `transpose`, `charpoly`, `eigenvalues`, `eigenspace`, `nullspace`, `colspace`, `rank`, `gram-schmidt`, `normalize`, `project`, `least-squares`, `qr`, `lu`, `coords`, `singular-values`, `svd`, … (added as lectures need them).
+`{ "op": "<engine op>", ...args }`; args may reference `given` with `"$A"`. The ops are the `ops` table at the bottom of `src/engine/linalg.ts`. Ops returning a word (`classify`, `form`, `triangular`) are graded by exact string match; give such mc choices both `text` and `value`.
 
 `npm run validate`:
 - question with `task`: recompute, then grade the stored `answer` with the question's own `check`. For `mc`, the correct choice must pass and **every distractor must fail**.

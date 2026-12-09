@@ -1,0 +1,105 @@
+{
+  "lecture": "5-1",
+  "boss": "5-1-boss",
+  "boss_name": "Twin Transformers",
+  "generators": [{ "id": "matmul", "topic": "matrix-multiplication", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "5-1-q001", "lecture": "5-1", "topic": "composition", "difficulty": 1, "type": "mc",
+      "prompt": "$(S\\circ T)(\\vec x)$ means",
+      "choices": [
+        { "text": "$S(T(\\vec x))$: apply $T$ first, then $S$" },
+        { "text": "$T(S(\\vec x))$: apply $S$ first, then $T$", "mistake": "composition-order" },
+        { "text": "$S(\\vec x)\\,T(\\vec x)$" }
+      ],
+      "answer": 0,
+      "explanation": "$T$ is the inside (first), $S$ the outside (second), like $\\sin(x^2+1)$.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "5-1-q002", "lecture": "5-1", "topic": "standard-matrix", "difficulty": 1, "type": "mc",
+      "prompt": "$T_1$ (applied first) has standard matrix $B$; $T_2$ (applied second) has standard matrix $A$. The standard matrix of $T_2\\circ T_1$ is",
+      "choices": [{ "text": "$AB$" }, { "text": "$BA$", "mistake": "composition-order" }, { "text": "$A+B$" }],
+      "answer": 0,
+      "explanation": "$T_2(T_1(\\vec x))=A(B\\vec x)=(AB)\\vec x$: the first map's matrix sits on the right. Matrix multiplication is defined to make this true.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "5-1-q003", "lecture": "5-1", "topic": "composition", "difficulty": 2, "type": "mc",
+      "prompt": "$T_1:\\mathbb R^4\\to\\mathbb R^3$ and $T_2:\\mathbb R^3\\to\\mathbb R^2$ are linear. What size is the standard matrix of $T_2\\circ T_1$?",
+      "choices": [{ "text": "$2\\times4$" }, { "text": "$4\\times2$" }, { "text": "$3\\times3$" }, { "text": "$2\\times3$" }],
+      "answer": 0,
+      "explanation": "$T_2\\circ T_1:\\mathbb R^4\\to\\mathbb R^2$. Its matrix $AB$ is $(2\\times3)(3\\times4)=2\\times4$.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "5-1-q004", "lecture": "5-1", "topic": "matrix-multiplication", "difficulty": 1, "type": "tf",
+      "prompt": "Two $2\\times3$ matrices can be multiplied, since they're the same size.",
+      "answer": false,
+      "why": "Each is a map $\\mathbb R^3\\to\\mathbb R^2$; the outputs of one ($\\mathbb R^2$) can't be inputs for the other ($\\mathbb R^3$). Same size is enough to add, not to multiply.",
+      "explanation": "Multiplication corresponds to composition, which is where the size rule comes from.",
+      "source": { "page": 5 }, "mistakes": ["multiply-incompatible-sizes"]
+    },
+    {
+      "id": "5-1-q005", "lecture": "5-1", "topic": "linear-transformations", "difficulty": 1, "type": "tf",
+      "prompt": "The composite of two linear transformations is linear.",
+      "answer": true,
+      "why": "So it has a standard matrix too: the product of the two standard matrices.",
+      "explanation": "Composites of linear transformations are again linear.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "5-1-q006", "lecture": "5-1", "topic": "composition", "difficulty": 2, "type": "matrix",
+      "prompt": "$T$ rotates $\\mathbb R^2$ counterclockwise by $90^\\circ$; $S$ scales vectors by $3$ (standard matrix $3I$). Find the standard matrix of $S\\circ T$.",
+      "answer": [["0", "-3"], ["3", "0"]],
+      "task": { "op": "matmul", "A": [["3", "0"], ["0", "3"]], "B": [["0", "-1"], ["1", "0"]] },
+      "explanation": "[matrix of $S$][matrix of $T$] $=\\begin{bmatrix}3&0\\\\0&3\\end{bmatrix}\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "5-1-q007", "lecture": "5-1", "topic": "rotation-matrices", "difficulty": 2, "type": "matrix",
+      "prompt": "Rotating by $90^\\circ$ counterclockwise twice is rotating by $180^\\circ$. Compute $\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$.",
+      "answer": [["-1", "0"], ["0", "-1"]],
+      "task": { "op": "matmul", "A": [["0", "-1"], ["1", "0"]], "B": [["0", "-1"], ["1", "0"]] },
+      "explanation": "It matches the rotation matrix for $\\theta=180^\\circ$: $\\cos180^\\circ=-1$, $\\sin180^\\circ=0$.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "5-1-q008", "lecture": "5-1", "topic": "rotation-matrices", "difficulty": 2, "type": "mc",
+      "prompt": "Matching entries in [rotate by $\\theta+\\varphi$] = [rotate by $\\varphi$][rotate by $\\theta$] gives $\\cos(\\theta+\\varphi)=$",
+      "choices": [
+        { "text": "$\\cos\\theta\\cos\\varphi-\\sin\\theta\\sin\\varphi$" },
+        { "text": "$\\cos\\theta\\cos\\varphi+\\sin\\theta\\sin\\varphi$" },
+        { "text": "$\\cos\\theta+\\cos\\varphi$" }
+      ],
+      "answer": 0,
+      "explanation": "The $(1,1)$-entry of the product of the two rotation matrices. The $(2,1)$-entry gives $\\sin(\\theta+\\varphi)=\\cos\\theta\\sin\\varphi+\\sin\\theta\\cos\\varphi$.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "5-1-boss", "lecture": "5-1", "topic": "composition", "difficulty": 3, "type": "multistep",
+      "prompt": "$T_1:\\mathbb R^2\\to\\mathbb R^3$ has standard matrix $B=\\begin{bmatrix}1&2\\\\3&-1\\\\0&1\\end{bmatrix}$ and $T_2:\\mathbb R^3\\to\\mathbb R^2$ has standard matrix $A=\\begin{bmatrix}1&0&2\\\\0&1&-1\\end{bmatrix}$. Find the standard matrix of $T_2\\circ T_1$ and $(T_2\\circ T_1)\\left(\\begin{bmatrix}1\\\\1\\end{bmatrix}\\right)$.",
+      "given": { "A": [["1", "0", "2"], ["0", "1", "-1"]], "B": [["1", "2"], ["3", "-1"], ["0", "1"]], "AB": [["1", "4"], ["3", "-2"]], "x": ["1", "1"] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "Size of the standard matrix of $T_2\\circ T_1$ as (rows, columns):", "type": "vector",
+          "answer": ["2", "2"], "task": { "op": "product-size", "A": "$A", "B": "$B" },
+          "explanation": "$T_2\\circ T_1:\\mathbb R^2\\to\\mathbb R^2$; $(2\\times3)(3\\times2)=2\\times2$.", "source": { "page": 4 }
+        },
+        {
+          "prompt": "The standard matrix of $T_2\\circ T_1$:", "type": "matrix",
+          "answer": [["1", "4"], ["3", "-2"]], "task": { "op": "matmul", "A": "$A", "B": "$B" },
+          "explanation": "$AB$: the matrix of the map applied first ($B$) goes on the right.", "source": { "page": 4 }
+        },
+        {
+          "prompt": "$(T_2\\circ T_1)\\left(\\begin{bmatrix}1\\\\1\\end{bmatrix}\\right)$:", "type": "vector",
+          "answer": ["5", "1"], "task": { "op": "matvec", "A": "$AB", "x": "$x" },
+          "explanation": "$(AB)\\vec x$. Same as $A(B\\vec x)=A\\begin{bmatrix}3\\\\2\\\\1\\end{bmatrix}$.", "source": { "page": 4 }
+        }
+      ],
+      "explanation": "The standard matrix of a composite is the product of the pieces' matrices, in the right order.",
+      "source": { "page": 4 }, "exam_style": true
+    }
+  ]
+}

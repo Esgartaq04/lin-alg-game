@@ -1,0 +1,132 @@
+{
+  "lecture": "13-2",
+  "boss": "13-2-boss",
+  "boss_name": "Hyperellipse Horror",
+  "generators": [{ "id": "svals", "topic": "singular-values", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "13-2-q001", "lecture": "13-2", "topic": "eigenvalues", "difficulty": 1, "type": "tf",
+      "prompt": "A $2\\times3$ matrix has eigenvalues.",
+      "answer": false,
+      "why": "\"Eigenvalues\" have no meaning for non-square matrices: $A\\vec x$ and $\\vec x$ aren't even the same size.",
+      "explanation": "Singular values are the replacement that works for any matrix.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "13-2-q002", "lecture": "13-2", "topic": "symmetric-matrices", "difficulty": 1, "type": "matrix",
+      "prompt": "Compute $A^TA$ for $A=\\begin{bmatrix}0&1&1\\\\1&1&0\\end{bmatrix}$.",
+      "answer": [["1", "1", "0"], ["1", "2", "1"], ["0", "1", "1"]],
+      "task": { "op": "ata", "A": [["0", "1", "1"], ["1", "1", "0"]] },
+      "explanation": "$3\\times3$ and symmetric, as $A^TA$ always is.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "13-2-q003", "lecture": "13-2", "topic": "eigenvalues", "difficulty": 2, "type": "multiset",
+      "prompt": "Find the eigenvalues of $\\begin{bmatrix}1&1&0\\\\1&2&1\\\\0&1&1\\end{bmatrix}$.",
+      "answer": ["3", "1", "0"],
+      "task": { "op": "eigenvalues", "A": [["1", "1", "0"], ["1", "2", "1"], ["0", "1", "1"]] },
+      "explanation": "$\\det(A^TA-\\lambda I)=\\lambda(1-\\lambda)(\\lambda-3)$.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "13-2-q004", "lecture": "13-2", "topic": "singular-values", "difficulty": 2, "type": "vector",
+      "prompt": "Find the singular values of $A=\\begin{bmatrix}0&1&1\\\\1&1&0\\end{bmatrix}$, in decreasing order.",
+      "answer": ["sqrt(3)", "1", "0"],
+      "task": { "op": "singular-values", "A": [["0", "1", "1"], ["1", "1", "0"]] },
+      "explanation": "Square roots of the eigenvalues $3, 1, 0$ of $A^TA$, largest first.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "13-2-q005", "lecture": "13-2", "topic": "rank", "difficulty": 1, "type": "numeric",
+      "prompt": "$A$ has singular values $\\sqrt3, 1, 0$. What is $\\operatorname{rank}A$?",
+      "answer": "2",
+      "task": { "op": "rank", "A": [["0", "1", "1"], ["1", "1", "0"]] },
+      "explanation": "The rank is the number of positive singular values.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "13-2-q006", "lecture": "13-2", "topic": "singular-values", "difficulty": 1, "type": "tf",
+      "prompt": "The eigenvalues of $A^TA$ are always real and nonnegative.",
+      "answer": true,
+      "why": "So their square roots, the singular values, are always defined.",
+      "explanation": "$A^TA$ is symmetric (real eigenvalues), and the eigenvalues are $\\|A\\vec v_i\\|^2\\ge0$.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "13-2-q007", "lecture": "13-2", "topic": "singular-values", "difficulty": 1, "type": "tf",
+      "prompt": "For a square matrix, the singular values are the same as the eigenvalues.",
+      "answer": false,
+      "why": "Even for square $A$ they are usually different: singular values come from $A^TA$, not from $A$.",
+      "explanation": "Warning on p. 9.",
+      "source": { "page": 9 }, "mistakes": ["singular-values-are-eigenvalues"]
+    },
+    {
+      "id": "13-2-q008", "lecture": "13-2", "topic": "singular-values", "difficulty": 1, "type": "mc",
+      "prompt": "With $\\vec v_1,\\dots,\\vec v_n$ orthonormal eigenvectors of $A^TA$, the singular values of $A$ are",
+      "choices": [
+        { "text": "the lengths $\\|A\\vec v_i\\|$" },
+        { "text": "the eigenvalues of $A^TA$ themselves" },
+        { "text": "the eigenvalues of $A$", "mistake": "singular-values-are-eigenvalues" }
+      ],
+      "answer": 0,
+      "explanation": "$\\sigma_i=\\sqrt{\\lambda_i}=\\|A\\vec v_i\\|$: how much $A$ stretches, shrinks or collapses each $\\vec v_i$.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "13-2-q009", "lecture": "13-2", "topic": "linear-transformations", "difficulty": 2, "type": "mc",
+      "prompt": "$A=\\begin{bmatrix}0&1&1\\\\1&1&0\\end{bmatrix}$ has singular values $\\sqrt3,1,0$. The image of the unit sphere in $\\mathbb R^3$ under $A$ is",
+      "choices": [
+        { "text": "a filled ellipse in $\\mathbb R^2$ with semi-axes $\\sqrt3$ and $1$" },
+        { "text": "a circle of radius $1$" },
+        { "text": "a line segment" }
+      ],
+      "answer": 0,
+      "explanation": "Rank 2: two nonzero axes. The direction $\\vec v_3$ (nullity 1) is crushed to $\\vec 0$. (The notes call $\\sqrt3,1$ the \"axis lengths\"; they're the semi-axis lengths.)",
+      "source": { "page": 11 }
+    },
+    {
+      "id": "13-2-q010", "lecture": "13-2", "topic": "eigenvectors", "difficulty": 2, "type": "vector",
+      "prompt": "$\\begin{bmatrix}1\\\\2\\\\1\\end{bmatrix}$ is an eigenvector of $A^TA$ for $\\lambda=3$. Find the unit vector $\\vec v_1$.",
+      "answer": ["1/sqrt(6)", "2/sqrt(6)", "1/sqrt(6)"],
+      "task": { "op": "normalize", "v": ["1", "2", "1"] },
+      "check": { "kind": "unit-multiple" },
+      "explanation": "Distinct eigenvalues of a symmetric matrix: already orthogonal, just normalize.",
+      "source": { "page": 7 }, "mistakes": ["forget-normalize"]
+    },
+    {
+      "id": "13-2-boss", "lecture": "13-2", "topic": "singular-values", "difficulty": 3, "type": "multistep",
+      "prompt": "Find the singular values of $A=\\begin{bmatrix}0&1&1\\\\1&1&0\\end{bmatrix}$ and the orthonormal vectors $\\vec v_i$ behind them.",
+      "given": { "A": [["0", "1", "1"], ["1", "1", "0"]], "AtA": [["1", "1", "0"], ["1", "2", "1"], ["0", "1", "1"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "$A^TA$:", "type": "matrix",
+          "answer": [["1", "1", "0"], ["1", "2", "1"], ["0", "1", "1"]], "task": { "op": "ata", "A": "$A" },
+          "explanation": "Symmetric $3\\times3$.", "source": { "page": 5 }
+        },
+        {
+          "prompt": "Its eigenvalues:", "type": "multiset",
+          "answer": ["3", "1", "0"], "task": { "op": "eigenvalues", "A": "$AtA" },
+          "explanation": "$\\lambda(1-\\lambda)(\\lambda-3)$; list them in decreasing order: $3, 1, 0$.", "source": { "page": 5 }
+        },
+        {
+          "prompt": "$\\vec v_1$: the unit eigenvector of $A^TA$ for $\\lambda=3$ (either sign):", "type": "vector",
+          "answer": ["1/sqrt(6)", "2/sqrt(6)", "1/sqrt(6)"], "task": { "op": "normalize", "v": ["1", "2", "1"] }, "check": { "kind": "unit-multiple" },
+          "explanation": "$A^TA-3I\\sim\\begin{bmatrix}1&0&-1\\\\0&1&-2\\\\0&0&0\\end{bmatrix}$ gives $(1,2,1)$; normalize. Likewise $\\vec v_2\\propto(-1,0,1)$, $\\vec v_3\\propto(1,-1,1)$.", "source": { "page": 7 }
+        },
+        {
+          "prompt": "The singular values, decreasing:", "type": "vector",
+          "answer": ["sqrt(3)", "1", "0"], "task": { "op": "singular-values", "A": "$A" },
+          "explanation": "Also the lengths of $A\\vec v_1=\\left(\\tfrac3{\\sqrt6},\\tfrac3{\\sqrt6}\\right)$, $A\\vec v_2$, $A\\vec v_3=\\vec 0$.", "source": { "page": 9 }
+        },
+        {
+          "prompt": "$\\operatorname{rank}A$:", "type": "numeric",
+          "answer": "2", "task": { "op": "rank", "A": "$A" },
+          "explanation": "Two positive singular values.", "source": { "page": 9 }
+        }
+      ],
+      "explanation": "$A^TA$, its eigenvalues (decreasing), orthonormal eigenvectors, square roots.",
+      "source": { "page": 4 }, "exam_style": true
+    }
+  ]
+}

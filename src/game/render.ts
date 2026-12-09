@@ -35,6 +35,10 @@ export function answerHtml(q: Question | Step): string {
       return c.text !== undefined ? md(c.text) : math(valueTex(c.value));
     }
     case "multiset": return math((a as string[]).map(tex).join(",\\ "));
+    case "param": {
+      const ps = ["s", "t", "u", "v", "w"];
+      return math(`\\vec x=${col(a.p)}${(a.dirs as string[][]).map((d, i) => `+${ps[i]}${col(d)}`).join("")}`);
+    }
     case "vectors": return math(`\\left\\{${(a as string[][]).map(col).join(",\\ ")}\\right\\}`);
     case "matrices": return math(Object.entries(a as Record<string, string[][]>).map(([k, m]) => `${k}=${grid(m)}`).join(",\\quad "));
     default: return math(valueTex(a));

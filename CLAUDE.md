@@ -3,9 +3,9 @@
 A browser game that teaches and tests a semester of UIC Math 310 (Linear Algebra; textbooks Lay and Kuttler/Lyryx), built from the user's lecture notes.
 
 ## Status
-- Phase 1 (content extraction): all 30 lectures done (2026-12-08), every `content/verify/*.py` passes. Approved by the user; committed on branch `phase-1-content`. Errors found in the notes are summarized in `content/index.md`.
-- Phase 2 (question bank): 13-1 done (`questions/13-1.json`, `orthodiag` generator, engine in `src/engine/`). Other lectures' banks come after the 13-1 MVP dungeon is playable.
-- Phase 3 (game): 13-1 MVP dungeon playable (`npm run dev`): walk, monster encounters, review queue, multistep boss with generated retries, practice altar, journal (mastery, weak spots, codex), localStorage save. Not built yet: region map, cram mode, other dungeons.
+- Phase 1 (content extraction): all 31 lectures done (2026-12-08), every `content/verify/*.py` passes. Approved by the user; committed on branch `phase-1-content`. Errors found in the notes are summarized in `content/index.md`.
+- Phase 2 (question bank): all 31 lectures have `questions/<id>.json` (411 questions, a multistep boss each, 25 generators in `src/engine/generators.ts`). `npm run validate` recomputes every stored answer and 200 instances of each generator.
+- Phase 3 (game): 13-1 MVP dungeon playable (`npm run dev`): walk, monster encounters, review queue, multistep boss with generated retries, practice altar, journal (mastery, weak spots, codex), localStorage save. Any lecture plays via `?lecture=<id>` (all share one map layout). Not built yet: region map, cram mode.
 
 ## Layout
 - `MATH218 Optional Lecture Notes/`: source PDFs (the user's spec calls this `notes/`). Filenames say "218" but the notes are Math 310. 31 lectures, 430 pages.

@@ -1,0 +1,136 @@
+{
+  "lecture": "6-1",
+  "boss": "6-1-boss",
+  "boss_name": "Checkerboard Lich",
+  "generators": [{ "id": "cofactor3", "topic": "cofactor-expansion", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "6-1-q001", "lecture": "6-1", "topic": "determinants", "difficulty": 1, "type": "tf",
+      "prompt": "A $2\\times3$ matrix has a determinant.",
+      "answer": false,
+      "why": "Determinants are defined for square matrices only.",
+      "explanation": "Non-square matrices don't have determinants.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "6-1-q002", "lecture": "6-1", "topic": "determinant-properties", "difficulty": 1, "type": "tf",
+      "prompt": "A square matrix $A$ is invertible exactly when $\\det A\\neq0$.",
+      "answer": true,
+      "why": "Property (2): $\\det A\\neq0$ if and only if $A^{-1}$ exists.",
+      "explanation": "One number that says yes or no to invertibility: that's why we care about determinants.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "6-1-q003", "lecture": "6-1", "topic": "determinant-properties", "difficulty": 1, "type": "tf",
+      "prompt": "For $n\\times n$ matrices, $\\det(AB)=\\det A\\,\\det B$.",
+      "answer": true,
+      "why": "Property (1) of determinants.",
+      "explanation": "The formula for $\\det$ is rigged so that properties (1) and (2) hold.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "6-1-q004", "lecture": "6-1", "topic": "cofactor-expansion", "difficulty": 1, "type": "matrix",
+      "prompt": "$A=\\begin{bmatrix}1&3&-3\\\\-3&-5&2\\\\-4&4&-6\\end{bmatrix}$. Write down $A_{12}$.",
+      "answer": [["-3", "2"], ["-4", "-6"]],
+      "task": { "op": "minor", "A": [["1", "3", "-3"], ["-3", "-5", "2"], ["-4", "4", "-6"]], "i": 1, "j": 2 },
+      "explanation": "$A_{12}$ is $A$ with row 1 and column 2 deleted.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "6-1-q005", "lecture": "6-1", "topic": "determinants", "difficulty": 2, "type": "numeric",
+      "prompt": "Compute $\\det\\begin{bmatrix}1&3&-3\\\\-3&-5&2\\\\-4&4&-6\\end{bmatrix}$.",
+      "answer": "40",
+      "task": { "op": "det", "A": [["1", "3", "-3"], ["-3", "-5", "2"], ["-4", "4", "-6"]] },
+      "explanation": "First row: $1(30-8)-3(18+8)+(-3)(-12-20)=22-78+96=40$.",
+      "source": { "page": 5 }, "mistakes": ["cofactor-sign-pattern"]
+    },
+    {
+      "id": "6-1-q006", "lecture": "6-1", "topic": "determinants", "difficulty": 1, "type": "numeric",
+      "prompt": "Evaluate $\\begin{vmatrix}1&3\\\\4&2\\end{vmatrix}$.",
+      "answer": "-10",
+      "task": { "op": "det", "A": [["1", "3"], ["4", "2"]] },
+      "explanation": "Vertical bars mean \"take the determinant\": $1\\cdot2-3\\cdot4=-10$.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "6-1-q007", "lecture": "6-1", "topic": "cofactor-expansion", "difficulty": 1, "type": "mc",
+      "prompt": "In cofactor expansion, the term $a_{23}\\det A_{23}$ gets the sign",
+      "choices": [{ "text": "$-$", "value": "-1" }, { "text": "$+$", "value": "1", "mistake": "cofactor-sign-pattern" }],
+      "answer": 0,
+      "task": { "op": "cofactor-sign", "i": 2, "j": 3 },
+      "explanation": "$(-1)^{2+3}=-1$. Or use the checkerboard: $+$ in the top-left corner, alternating.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "6-1-q008", "lecture": "6-1", "topic": "cofactor-expansion", "difficulty": 1, "type": "tf",
+      "prompt": "Cofactor expansion along different rows or columns can give different values of $\\det A$.",
+      "answer": false,
+      "why": "All $2n$ choices of row or column give the same answer.",
+      "explanation": "So pick the one with the most zeros.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "6-1-q009", "lecture": "6-1", "topic": "cofactor-expansion", "difficulty": 1, "type": "mc",
+      "prompt": "To compute $\\det\\begin{bmatrix}2&-1&-3&2\\\\1&4&9&1\\\\0&5&0&0\\\\-1&0&3&3\\end{bmatrix}$ by hand, expand along",
+      "choices": [{ "text": "row 3" }, { "text": "row 1" }, { "text": "column 4" }],
+      "answer": 0,
+      "explanation": "Row 3 has three zeros: three of the four terms are $0\\cdot(\\text{some }3\\times3\\text{ determinant})=0$.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "6-1-q010", "lecture": "6-1", "topic": "cofactor-expansion", "difficulty": 2, "type": "numeric",
+      "prompt": "For $B=\\begin{bmatrix}2&-1&-3&2\\\\1&4&9&1\\\\0&5&0&0\\\\-1&0&3&3\\end{bmatrix}$, find the cofactor $C_{32}=(-1)^{3+2}\\det B_{32}$.",
+      "answer": "-84",
+      "task": { "op": "cofactor", "A": [["2", "-1", "-3", "2"], ["1", "4", "9", "1"], ["0", "5", "0", "0"], ["-1", "0", "3", "3"]], "i": 3, "j": 2 },
+      "explanation": "$\\det B_{32}=\\begin{vmatrix}2&-3&2\\\\1&9&1\\\\-1&3&3\\end{vmatrix}=84$ and the sign is $-$.",
+      "source": { "page": 11 }, "mistakes": ["cofactor-sign-pattern"]
+    },
+    {
+      "id": "6-1-q011", "lecture": "6-1", "topic": "cofactor-expansion", "difficulty": 2, "type": "tf",
+      "prompt": "Inside a $4\\times4$ expansion, when you expand a $3\\times3$ determinant you use the $3\\times3$ checkerboard, starting with $+$ in its top-left corner.",
+      "answer": true,
+      "why": "Each smaller determinant is a determinant in its own right, with its own sign pattern.",
+      "explanation": "\"using 3×3 sign rule now\" (p. 11). And distribute the outer sign over the whole inner expansion.",
+      "source": { "page": 11 }, "mistakes": ["cofactor-sign-pattern"]
+    },
+    {
+      "id": "6-1-q012", "lecture": "6-1", "topic": "matrix-inverse", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1&3&-3\\\\-3&-5&2\\\\-4&4&-6\\end{bmatrix}$ is invertible.",
+      "answer": true,
+      "task": { "op": "is-invertible", "A": [["1", "3", "-3"], ["-3", "-5", "2"], ["-4", "4", "-6"]] },
+      "why": "Its determinant is $40\\neq0$.",
+      "explanation": "No row reduction needed once you know the determinant.",
+      "source": { "page": 11 }
+    },
+    {
+      "id": "6-1-boss", "lecture": "6-1", "topic": "cofactor-expansion", "difficulty": 3, "type": "multistep",
+      "prompt": "Compute $\\det B$ for $B=\\begin{bmatrix}2&-1&-3&2\\\\1&4&9&1\\\\0&5&0&0\\\\-1&0&3&3\\end{bmatrix}$ by expanding along row 3.",
+      "given": { "B": [["2", "-1", "-3", "2"], ["1", "4", "9", "1"], ["0", "5", "0", "0"], ["-1", "0", "3", "3"]], "B32": [["2", "-3", "2"], ["1", "9", "1"], ["-1", "3", "3"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "Only the $(3,2)$ term survives. What sign does it get?", "type": "numeric",
+          "answer": "-1", "task": { "op": "cofactor-sign", "i": 3, "j": 2 },
+          "explanation": "$(-1)^{3+2}=-1$: row 3 of the checkerboard is $+,-,+,-$.", "source": { "page": 9 }
+        },
+        {
+          "prompt": "$B_{32}$ (delete row 3 and column 2):", "type": "matrix",
+          "answer": [["2", "-3", "2"], ["1", "9", "1"], ["-1", "3", "3"]], "task": { "op": "minor", "A": "$B", "i": 3, "j": 2 },
+          "explanation": "So $\\det B=-5\\det B_{32}$.", "source": { "page": 11 }
+        },
+        {
+          "prompt": "$\\det B_{32}$ (expand along its first row, with the $3\\times3$ signs):", "type": "numeric",
+          "answer": "84", "task": { "op": "det", "A": "$B32" },
+          "explanation": "$2(27-3)-(-3)(3+1)+2(3+9)=48+12+24=84$.", "source": { "page": 11 }
+        },
+        {
+          "prompt": "$\\det B$:", "type": "numeric",
+          "answer": "-420", "task": { "op": "det", "A": "$B" },
+          "explanation": "$-5\\cdot84=-420$. Nonzero, so $B$ is invertible.", "source": { "page": 11 }
+        }
+      ],
+      "explanation": "Choose the row with the most zeros, mind the signs, recurse down to $2\\times2$s.",
+      "source": { "page": 9 }, "exam_style": true
+    }
+  ]
+}

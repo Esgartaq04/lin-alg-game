@@ -1,0 +1,166 @@
+{
+  "lecture": "8-2",
+  "boss": "8-2-boss",
+  "boss_name": "Kernel Kraken",
+  "generators": [{ "id": "nullcol", "topic": "null-space", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "8-2-q001", "lecture": "8-2", "topic": "null-space", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}5\\\\3\\\\-2\\end{bmatrix}\\in\\operatorname{null}\\begin{bmatrix}1&-3&-2\\\\-5&9&1\\end{bmatrix}$.",
+      "answer": true,
+      "task": { "op": "in-null", "A": [["1", "-3", "-2"], ["-5", "9", "1"]], "x": ["5", "3", "-2"] },
+      "why": "$A\\vec u=\\begin{bmatrix}5-9+4\\\\-25+27-2\\end{bmatrix}=\\vec 0$.",
+      "explanation": "Null space membership: just multiply.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "8-2-q002", "lecture": "8-2", "topic": "null-space", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}\\in\\operatorname{null}\\begin{bmatrix}1&-3&-2\\\\-5&9&1\\end{bmatrix}$.",
+      "answer": false,
+      "task": { "op": "in-null", "A": [["1", "-3", "-2"], ["-5", "9", "1"]], "x": ["1", "1", "1"] },
+      "why": "$A\\vec v=\\begin{bmatrix}-4\\\\5\\end{bmatrix}\\neq\\vec 0$.",
+      "explanation": "(The notes label this product $A\\vec u$ on p. 4; it's $A\\vec v$.)",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "8-2-q003", "lecture": "8-2", "topic": "null-space", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}9\\\\5\\end{bmatrix}\\in\\operatorname{null}\\begin{bmatrix}1&-3&-2\\\\-5&9&1\\end{bmatrix}$.",
+      "answer": false,
+      "why": "Trick question: $A$ is $2\\times3$, so its null space lives in $\\mathbb R^3$. $A\\vec w$ isn't even defined.",
+      "explanation": "Always do the sanity check that your vectors are the right size.",
+      "source": { "page": 4 }, "mistakes": ["wrong-vector-size"]
+    },
+    {
+      "id": "8-2-q004", "lecture": "8-2", "topic": "column-space", "difficulty": 2, "type": "tf",
+      "prompt": "$\\begin{bmatrix}-1\\\\-1\\\\5\\end{bmatrix}\\in\\operatorname{col}\\begin{bmatrix}1&2&4&4\\\\-1&3&2&6\\\\2&-1&6&-2\\end{bmatrix}$.",
+      "answer": true,
+      "task": { "op": "in-col", "A": [["1", "2", "4", "4"], ["-1", "3", "2", "6"], ["2", "-1", "6", "-2"]], "b": ["-1", "-1", "5"] },
+      "why": "$[A\\mid\\vec b]$ has no pivot in the augmented column, so $A\\vec x=\\vec b$ is consistent.",
+      "explanation": "Column space membership: row reduce $[A\\mid\\vec b]$. There are no shortcuts.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "8-2-q005", "lecture": "8-2", "topic": "column-space", "difficulty": 2, "type": "vectors",
+      "prompt": "$A=\\begin{bmatrix}1&2&2&-5&6\\\\-1&-2&-1&1&-1\\\\4&8&5&-8&9\\\\3&6&1&5&-7\\end{bmatrix}$ has RREF $\\begin{bmatrix}1&2&0&3&-4\\\\0&0&1&-4&5\\\\0&0&0&0&0\\\\0&0&0&0&0\\end{bmatrix}$. Find a basis for $\\operatorname{col}(A)$.",
+      "answer": [["1", "-1", "4", "3"], ["2", "-1", "5", "1"]],
+      "check": { "kind": "basis-of", "space": { "op": "colspace", "A": [["1", "2", "2", "-5", "6"], ["-1", "-2", "-1", "1", "-1"], ["4", "8", "5", "-8", "9"], ["3", "6", "1", "5", "-7"]] } },
+      "explanation": "Pivots in columns 1 and 3, so take columns 1 and 3 of $A$, not of $R$. Sanity check: vectors in $\\mathbb R^4$.",
+      "source": { "page": 6 }, "mistakes": ["basis-from-rref-columns"]
+    },
+    {
+      "id": "8-2-q006", "lecture": "8-2", "topic": "null-space", "difficulty": 3, "type": "vectors",
+      "prompt": "Same $A$ (RREF $\\begin{bmatrix}1&2&0&3&-4\\\\0&0&1&-4&5\\\\0&0&0&0&0\\\\0&0&0&0&0\\end{bmatrix}$). Find a basis for $\\operatorname{null}(A)$.",
+      "answer": [["-2", "1", "0", "0", "0"], ["-3", "0", "4", "1", "0"], ["4", "0", "-5", "0", "1"]],
+      "check": { "kind": "basis-of", "space": { "op": "nullspace", "A": [["1", "2", "2", "-5", "6"], ["-1", "-2", "-1", "1", "-1"], ["4", "8", "5", "-8", "9"], ["3", "6", "1", "5", "-7"]] } },
+      "explanation": "Free $x_2=s$, $x_4=t$, $x_5=u$; $x_1=-2s-3t+4u$, $x_3=4t-5u$. The vectors multiplying $s,t,u$ are the basis. Sanity check: vectors in $\\mathbb R^5$.",
+      "source": { "page": 7 }, "mistakes": ["wrong-vector-size"]
+    },
+    {
+      "id": "8-2-q007", "lecture": "8-2", "topic": "rank-nullity", "difficulty": 2, "type": "numeric",
+      "prompt": "Same $A$: its null space has a basis of three vectors in $\\mathbb R^5$. What is $\\dim\\operatorname{null}(A)$?",
+      "answer": "3",
+      "task": { "op": "nullity", "A": [["1", "2", "2", "-5", "6"], ["-1", "-2", "-1", "1", "-1"], ["4", "8", "5", "-8", "9"], ["3", "6", "1", "5", "-7"]] },
+      "explanation": "Dimension = number of basis vectors, not the number of entries in each. Like a plane in $\\mathbb R^3$: two vectors with three entries each.",
+      "source": { "page": 11 }, "mistakes": ["nullity-is-vector-length"]
+    },
+    {
+      "id": "8-2-q008", "lecture": "8-2", "topic": "null-space", "difficulty": 3, "type": "vectors",
+      "prompt": "$C=\\begin{bmatrix}1&-3&17&-1&9\\\\2&2&-6&4&12\\\\3&-1&11&4&24\\\\4&0&8&1&15\\\\5&0&10&1&18\\end{bmatrix}$ has RREF $\\begin{bmatrix}1&0&2&0&3\\\\0&1&-5&0&-3\\\\0&0&0&1&3\\\\0&0&0&0&0\\\\0&0&0&0&0\\end{bmatrix}$. Find a basis for $\\operatorname{null}(C)$.",
+      "answer": [["-2", "5", "1", "0", "0"], ["-3", "3", "0", "-3", "1"]],
+      "check": { "kind": "basis-of", "space": { "op": "nullspace", "A": [["1", "-3", "17", "-1", "9"], ["2", "2", "-6", "4", "12"], ["3", "-1", "11", "4", "24"], ["4", "0", "8", "1", "15"], ["5", "0", "10", "1", "18"]] } },
+      "explanation": "Free $x_3=s$, $x_5=t$: $x_1=-2s-3t$, $x_2=5s+3t$, $x_4=-3t$.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "8-2-q009", "lecture": "8-2", "topic": "rank-nullity", "difficulty": 2, "type": "mc",
+      "prompt": "What nullities can a $4\\times7$ matrix have?",
+      "choices": [{ "text": "$3,4,5,6,7$" }, { "text": "$0,1,\\dots,7$" }, { "text": "$0,1,2,3,4$" }],
+      "answer": 0,
+      "explanation": "At most 4 pivots (one per row), so at least $7-4=3$ free variables. Nullity 7 only for the zero matrix.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "8-2-q010", "lecture": "8-2", "topic": "null-space", "difficulty": 1, "type": "tf",
+      "prompt": "$\\operatorname{null}(A)=\\operatorname{null}(\\operatorname{RREF}(A))$ for every matrix $A$.",
+      "answer": true,
+      "why": "Row reducing $[A\\mid\\vec 0]$ gives $[R\\mid\\vec 0]$: same solutions.",
+      "explanation": "So you can solve $R\\vec x=\\vec 0$ instead of $A\\vec x=\\vec 0$.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "8-2-q011", "lecture": "8-2", "topic": "column-space", "difficulty": 1, "type": "tf",
+      "prompt": "$\\operatorname{col}(A)=\\operatorname{col}(\\operatorname{RREF}(A))$ for every matrix $A$.",
+      "answer": false,
+      "why": "Row reduction can change the column space. That's why the basis for $\\operatorname{col}(A)$ uses columns of $A$, not of $R$.",
+      "explanation": "(If $A$ has a pivot in every row you'd \"get lucky\", but don't make a habit of it.)",
+      "source": { "page": 6 }, "mistakes": ["basis-from-rref-columns"]
+    },
+    {
+      "id": "8-2-q012", "lecture": "8-2", "topic": "null-space", "difficulty": 1, "type": "tf",
+      "prompt": "After finding three basis vectors, it's correct to write $\\operatorname{null}(A)=\\{\\vec v_1,\\vec v_2,\\vec v_3\\}$.",
+      "answer": false,
+      "why": "A basis is finitely many vectors; the null space they span is infinite. Write $\\operatorname{null}(A)=\\operatorname{Span}\\{\\vec v_1,\\vec v_2,\\vec v_3\\}$, or \"a basis is...\".",
+      "explanation": "Don't confuse the basis with the subspace.",
+      "source": { "page": 7 }, "mistakes": ["basis-equals-subspace"]
+    },
+    {
+      "id": "8-2-q013", "lecture": "8-2", "topic": "rank-nullity", "difficulty": 1, "type": "mc",
+      "prompt": "For an $m\\times n$ matrix, rank + nullity $=$",
+      "choices": [{ "text": "$n$, the number of columns" }, { "text": "$m$, the number of rows" }, { "text": "$m+n$" }],
+      "answer": 0,
+      "explanation": "Every column is either a pivot column (counted by the rank) or a non-pivot column (counted by the nullity).",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "8-2-q014", "lecture": "8-2", "topic": "null-space", "difficulty": 1, "type": "tf",
+      "prompt": "A $3\\times5$ matrix can have $\\operatorname{null}(A)=\\{\\vec 0\\}$.",
+      "answer": false,
+      "why": "Wider than tall: at most 3 pivots for 5 columns, so at least 2 free variables.",
+      "explanation": "Wide matrices always have nontrivial null spaces.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "8-2-q015", "lecture": "8-2", "topic": "column-space", "difficulty": 1, "type": "mc",
+      "prompt": "The right way to describe the subspace spanned by the columns of $A$ is",
+      "choices": [{ "text": "$\\operatorname{col}(A)$" }, { "text": "$\\operatorname{span}(A)$", "mistake": "span-of-matrix" }, { "text": "$\\operatorname{null}(A)$" }],
+      "answer": 0,
+      "explanation": "You take the span of vectors, not of a matrix. $\\operatorname{col}(A)=\\operatorname{span}\\{\\text{columns of }A\\}$.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "8-2-boss", "lecture": "8-2", "topic": "null-space", "difficulty": 3, "type": "multistep",
+      "prompt": "Find bases for $\\operatorname{null}(B)$ and $\\operatorname{col}(B)$, $B=\\begin{bmatrix}0&3&-6&6&4&-5\\\\3&-7&8&-5&8&9\\\\3&-9&12&-9&6&15\\end{bmatrix}$.",
+      "given": { "B": [["0", "3", "-6", "6", "4", "-5"], ["3", "-7", "8", "-5", "8", "9"], ["3", "-9", "12", "-9", "6", "15"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "$R=\\operatorname{RREF}(B)$:", "type": "matrix",
+          "answer": [["1", "0", "-2", "3", "0", "-24"], ["0", "1", "-2", "2", "0", "-7"], ["0", "0", "0", "0", "1", "4"]], "task": { "op": "rref", "A": "$B" },
+          "explanation": "Pivots in columns 1, 2, 5.", "source": { "page": 8 }
+        },
+        {
+          "prompt": "A basis for $\\operatorname{col}(B)$:", "type": "vectors",
+          "answer": [["0", "3", "3"], ["3", "-7", "-9"], ["4", "8", "6"]], "check": { "kind": "basis-of", "space": { "op": "colspace", "A": "$B" } },
+          "explanation": "Columns 1, 2, 5 of $B$ itself. Sanity check: vectors in $\\mathbb R^3$.", "source": { "page": 8 }
+        },
+        {
+          "prompt": "A basis for $\\operatorname{null}(B)$:", "type": "vectors",
+          "answer": [["2", "2", "1", "0", "0", "0"], ["-3", "-2", "0", "1", "0", "0"], ["24", "7", "0", "0", "-4", "1"]], "check": { "kind": "basis-of", "space": { "op": "nullspace", "A": "$B" } },
+          "explanation": "Free $x_3=s$, $x_4=t$, $x_6=u$: $x_1=2s-3t+24u$, $x_2=2s-2t+7u$, $x_5=-4u$. Sanity check: vectors in $\\mathbb R^6$.", "source": { "page": 9 }
+        },
+        {
+          "prompt": "$\\operatorname{rank}(B)$:", "type": "numeric",
+          "answer": "3", "task": { "op": "rank", "A": "$B" },
+          "explanation": "$\\dim\\operatorname{col}(B)$ = number of pivot columns.", "source": { "page": 12 }
+        },
+        {
+          "prompt": "$\\operatorname{nullity}(B)$:", "type": "numeric",
+          "answer": "3", "task": { "op": "nullity", "A": "$B" },
+          "explanation": "Rank-nullity: $3+3=6$ columns.", "source": { "page": 12 }
+        }
+      ],
+      "explanation": "The crib sheet: RREF, pivot columns of $B$, parametric solution of $R\\vec x=\\vec 0$, then count.",
+      "source": { "page": 7 }, "exam_style": true
+    }
+  ]
+}

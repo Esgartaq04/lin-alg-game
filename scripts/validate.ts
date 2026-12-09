@@ -48,7 +48,7 @@ function verify(id: string, q: Question | Step, given: Given): boolean {
     });
     return true;
   }
-  if (!q.task && c !== "basis-of" && c !== "orthonormal-basis-of" && c !== "orthogonal-diagonalization") return false;
+  if (!q.task && c !== "basis-of" && c !== "orthogonal-basis-of" && c !== "orthonormal-basis-of" && c !== "orthogonal-diagonalization" && c !== "solution-set" && c !== "extends-independent" && c !== "diagonalization" && c !== "qr" && c !== "svd") return false;
   if (!grade(q, q.answer, expected, given, STRICT)) err(id, `stored answer ${JSON.stringify(q.answer)} fails${q.task ? ` (task gives ${JSON.stringify(expected)})` : ""}`);
   return true;
 }

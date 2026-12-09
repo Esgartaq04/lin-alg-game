@@ -1,7 +1,7 @@
 // Question bank shape. Spec with examples: questions/SCHEMA.md.
 import type { Check, Given, Task } from "./check.ts";
 
-export type QType = "mc" | "tf" | "numeric" | "vector" | "matrix" | "matrices" | "vectors" | "multiset" | "multistep";
+export type QType = "mc" | "tf" | "numeric" | "vector" | "matrix" | "matrices" | "param" | "vectors" | "multiset" | "multistep";
 
 export interface Step {
   prompt: string;
@@ -31,6 +31,7 @@ export interface Question extends Step {
 export interface QuestionFile {
   lecture: string;
   boss: string;
+  boss_name?: string; // flavor; default "Dungeon Guardian"
   generators?: { id: string; topic: string; difficulty: 1 | 2 | 3; params?: Record<string, unknown> }[];
   questions: Question[];
 }
