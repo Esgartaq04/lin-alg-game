@@ -1,0 +1,134 @@
+{
+  "lecture": "14-1",
+  "boss": "14-1-boss",
+  "boss_name": "Decomposer",
+  "generators": [{ "id": "svd", "topic": "svd", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "14-1-q001", "lecture": "14-1", "topic": "svd", "difficulty": 1, "type": "tf",
+      "prompt": "Every matrix has a singular value decomposition.",
+      "answer": true,
+      "why": "Unlike LU, QR or diagonalization, there are no conditions: any $m\\times n$ matrix.",
+      "explanation": "\"any matrix: no restrictions\" (p. 3).",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "14-1-q002", "lecture": "14-1", "topic": "svd", "difficulty": 1, "type": "mc",
+      "prompt": "$A$ is $2\\times3$. In $A=U\\Sigma V^T$, $\\Sigma$ is",
+      "choices": [
+        { "text": "$2\\times3$, the same size as $A$" },
+        { "text": "$3\\times3$", "mistake": "sigma-wrong-size" },
+        { "text": "$2\\times2$", "mistake": "sigma-wrong-size" }
+      ],
+      "answer": 0,
+      "explanation": "$U$ is $m\\times m$, $V$ is $n\\times n$, and the middle matrix is the same size as $A$.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "14-1-q003", "lecture": "14-1", "topic": "svd", "difficulty": 1, "type": "mc",
+      "prompt": "The right singular vectors $\\vec v_1,\\dots,\\vec v_n$ appear in the SVD as",
+      "choices": [
+        { "text": "the rows of $V^T$" },
+        { "text": "the columns of $V^T$", "mistake": "svd-v-rows-vs-columns" },
+        { "text": "the columns of $U$" }
+      ],
+      "answer": 0,
+      "explanation": "$V$ has the $\\vec v_i$'s as columns, so $V^T$ has them as rows. The $\\vec u_i$'s are the columns of $U$.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "14-1-q004", "lecture": "14-1", "topic": "singular-values", "difficulty": 2, "type": "matrix",
+      "prompt": "$A=\\begin{bmatrix}0&1&1\\\\1&1&0\\end{bmatrix}$ has singular values $\\sqrt3, 1, 0$. Write $\\Sigma$.",
+      "answer": [["sqrt(3)", "0", "0"], ["0", "1", "0"]],
+      "task": { "op": "sigma-matrix", "A": [["0", "1", "1"], ["1", "1", "0"]] },
+      "explanation": "$2\\times3$ like $A$, $\\sigma$'s on the main diagonal. There's no room for $\\sigma_3=0$, and that's fine.",
+      "source": { "page": 6 }, "mistakes": ["sigma-wrong-size"]
+    },
+    {
+      "id": "14-1-q005", "lecture": "14-1", "topic": "svd", "difficulty": 2, "type": "vector",
+      "prompt": "Same $A$, $\\sigma_1=\\sqrt3$, $\\vec v_1=\\begin{bmatrix}1/\\sqrt6\\\\2/\\sqrt6\\\\1/\\sqrt6\\end{bmatrix}$. Find $\\vec u_1=A\\vec v_1/\\sigma_1$.",
+      "answer": ["1/sqrt(2)", "1/sqrt(2)"],
+      "task": { "op": "normalize-Av", "A": [["0", "1", "1"], ["1", "1", "0"]], "v": ["1/sqrt(6)", "2/sqrt(6)", "1/sqrt(6)"] },
+      "check": { "kind": "unit-multiple" },
+      "explanation": "$A\\vec v_1=\\left(\\tfrac3{\\sqrt6},\\tfrac3{\\sqrt6}\\right)$; dividing by $\\sqrt3$ gives $\\left(\\tfrac1{\\sqrt2},\\tfrac1{\\sqrt2}\\right)$.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "14-1-q006", "lecture": "14-1", "topic": "svd", "difficulty": 1, "type": "tf",
+      "prompt": "In Step 3 you compute $\\vec u_i=A\\vec v_i/\\|A\\vec v_i\\|$ for every $\\vec v_i$, including those with eigenvalue $0$.",
+      "answer": false,
+      "why": "Only for positive eigenvalues: if $\\sigma_i=0$ then $A\\vec v_i=\\vec 0$ can't be normalized.",
+      "explanation": "Any missing $\\vec u$'s come from Step 4.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "14-1-q007", "lecture": "14-1", "topic": "orthonormal-sets", "difficulty": 1, "type": "tf",
+      "prompt": "If $\\operatorname{rank}A=r<m$, the $\\vec u$'s from Step 3 must be extended to an orthonormal basis of $\\mathbb R^m$.",
+      "answer": true,
+      "why": "$U$ must be a full $m\\times m$ orthogonal matrix, but Step 3 only gives $r$ columns.",
+      "explanation": "Step 4, \"only needed in the worst case\".",
+      "source": { "page": 5 }, "mistakes": ["svd-forget-extend-u"]
+    },
+    {
+      "id": "14-1-q008", "lecture": "14-1", "topic": "singular-values", "difficulty": 1, "type": "tf",
+      "prompt": "$\\|A\\vec v_i\\|=\\sigma_i$ for the right singular vectors $\\vec v_i$.",
+      "answer": true,
+      "why": "The singular values are exactly the lengths of the $A\\vec v_i$.",
+      "explanation": "So the denominator in Step 3 is already known.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "14-1-q009", "lecture": "14-1", "topic": "svd", "difficulty": 3, "type": "matrices",
+      "prompt": "Write an SVD of $A=\\begin{bmatrix}0&1&1\\\\1&1&0\\end{bmatrix}$: give $U$, $\\Sigma$ (as S) and $V^T$ (as Vt).",
+      "given": { "A": [["0", "1", "1"], ["1", "1", "0"]] },
+      "answer": {
+        "U": [["1/sqrt(2)", "1/sqrt(2)"], ["1/sqrt(2)", "-1/sqrt(2)"]],
+        "S": [["sqrt(3)", "0", "0"], ["0", "1", "0"]],
+        "Vt": [["1/sqrt(6)", "2/sqrt(6)", "1/sqrt(6)"], ["-1/sqrt(2)", "0", "1/sqrt(2)"], ["1/sqrt(3)", "-1/sqrt(3)", "1/sqrt(3)"]]
+      },
+      "check": { "kind": "svd", "A": "$A" },
+      "explanation": "$V^T$: the $\\vec v$'s as rows, in decreasing order of eigenvalue. $U$: $\\vec u_1,\\vec u_2$ as columns.",
+      "source": { "page": 8 }, "exam_style": true
+    },
+    {
+      "id": "14-1-boss", "lecture": "14-1", "topic": "svd", "difficulty": 3, "type": "multistep",
+      "prompt": "Find an SVD of $A=\\begin{bmatrix}0&1&1\\\\1&1&0\\end{bmatrix}$.",
+      "given": { "A": [["0", "1", "1"], ["1", "1", "0"]], "v1": ["1", "2", "1"], "v1u": ["1/sqrt(6)", "2/sqrt(6)", "1/sqrt(6)"], "v2u": ["-1/sqrt(2)", "0", "1/sqrt(2)"] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "Step 1: the singular values, decreasing:", "type": "vector",
+          "answer": ["sqrt(3)", "1", "0"], "task": { "op": "singular-values", "A": "$A" },
+          "explanation": "$A^TA$ has eigenvalues $3,1,0$. Rank $=2$.", "source": { "page": 6 }
+        },
+        {
+          "prompt": "$\\Sigma$:", "type": "matrix",
+          "answer": [["sqrt(3)", "0", "0"], ["0", "1", "0"]], "task": { "op": "sigma-matrix", "A": "$A" },
+          "explanation": "Same size as $A$, $\\sigma$'s on the main diagonal.", "source": { "page": 6 }
+        },
+        {
+          "prompt": "Step 2: $\\vec v_1$ (unit eigenvector of $A^TA$ for $\\lambda=3$):", "type": "vector",
+          "answer": ["1/sqrt(6)", "2/sqrt(6)", "1/sqrt(6)"], "task": { "op": "normalize", "v": "$v1" }, "check": { "kind": "unit-multiple" },
+          "explanation": "From $(1,2,1)$, normalized.", "source": { "page": 7 }
+        },
+        {
+          "prompt": "Step 3: $\\vec u_2=A\\vec v_2/\\sigma_2$ with $\\vec v_2=\\begin{bmatrix}-1/\\sqrt2\\\\0\\\\1/\\sqrt2\\end{bmatrix}$:", "type": "vector",
+          "answer": ["1/sqrt(2)", "-1/sqrt(2)"], "task": { "op": "normalize-Av", "A": "$A", "v": "$v2u" }, "check": { "kind": "unit-multiple" },
+          "explanation": "$A\\vec v_2=\\left(\\tfrac1{\\sqrt2},-\\tfrac1{\\sqrt2}\\right)$ and $\\sigma_2=1$. $\\{\\vec u_1,\\vec u_2\\}$ is already a basis of $\\mathbb R^2$: no Step 4.", "source": { "page": 7 }
+        },
+        {
+          "prompt": "Step 5: $U$, $\\Sigma$ (S), $V^T$ (Vt):", "type": "matrices",
+          "answer": {
+            "U": [["1/sqrt(2)", "1/sqrt(2)"], ["1/sqrt(2)", "-1/sqrt(2)"]],
+            "S": [["sqrt(3)", "0", "0"], ["0", "1", "0"]],
+            "Vt": [["1/sqrt(6)", "2/sqrt(6)", "1/sqrt(6)"], ["-1/sqrt(2)", "0", "1/sqrt(2)"], ["1/sqrt(3)", "-1/sqrt(3)", "1/sqrt(3)"]]
+          },
+          "check": { "kind": "svd", "A": "$A" },
+          "explanation": "Put everything together; multiply out to check.", "source": { "page": 8 }
+        }
+      ],
+      "explanation": "Most of the work was already done in the singular values lecture.",
+      "source": { "page": 4 }, "exam_style": true
+    }
+  ]
+}

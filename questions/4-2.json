@@ -1,0 +1,159 @@
+{
+  "lecture": "4-2",
+  "boss": "4-2-boss",
+  "boss_name": "Mystery Transformer",
+  "generators": [{ "id": "linext", "topic": "linear-transformations", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "4-2-q001", "lecture": "4-2", "topic": "vector-arithmetic", "difficulty": 1, "type": "vector",
+      "prompt": "$\\vec u=\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}$, $\\vec v=\\begin{bmatrix}-1\\\\1\\\\4\\end{bmatrix}$. Compute $2\\vec u-3\\vec v$.",
+      "answer": ["5", "1", "-6"],
+      "task": { "op": "lincomb", "vs": [["1", "2", "3"], ["-1", "1", "4"]], "cs": ["2", "-3"] },
+      "explanation": "Entry by entry: $2(1)-3(-1)=5$, $2(2)-3(1)=1$, $2(3)-3(4)=-6$. It's a linear combination of $\\vec u$ and $\\vec v$.",
+      "source": { "page": 5 }, "mistakes": ["sign-slip"]
+    },
+    {
+      "id": "4-2-q002", "lecture": "4-2", "topic": "vector-arithmetic", "difficulty": 1, "type": "mc",
+      "prompt": "$\\vec v=\\begin{bmatrix}-1\\\\1\\\\4\\end{bmatrix}$, $\\vec w=\\begin{bmatrix}0\\\\2\\end{bmatrix}$. What is $\\vec v+\\vec w$?",
+      "choices": [
+        { "text": "Not defined" },
+        { "text": "$\\begin{bmatrix}-1\\\\3\\\\4\\end{bmatrix}$", "mistake": "add-different-sizes" },
+        { "text": "$\\begin{bmatrix}-1\\\\3\\end{bmatrix}$", "mistake": "add-different-sizes" }
+      ],
+      "answer": 0,
+      "explanation": "$\\vec v\\in\\mathbb R^3$ and $\\vec w\\in\\mathbb R^2$: vectors must be the same size to add.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "4-2-q003", "lecture": "4-2", "topic": "vectors", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1\\\\3\\\\-1\\end{bmatrix}\\in\\mathbb R^2$.",
+      "answer": false,
+      "why": "It has 3 entries, so it belongs to $\\mathbb R^3$, not $\\mathbb R^2$.",
+      "explanation": "$\\mathbb R^n$ is the set of vectors with $n$ entries.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "4-2-q004", "lecture": "4-2", "topic": "linear-transformations", "difficulty": 1, "type": "mc",
+      "prompt": "Which of these is a linear transformation?",
+      "choices": [
+        { "text": "$T\\left(\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}\\right)=\\begin{bmatrix}2x_1-x_2\\\\x_1+3x_2\\end{bmatrix}$" },
+        { "text": "$T\\left(\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}\\right)=\\begin{bmatrix}x_1^2-x_2\\\\x_1\\end{bmatrix}$", "mistake": "nonlinear-term-in-transformation" },
+        { "text": "$T\\left(\\begin{bmatrix}x\\\\y\\end{bmatrix}\\right)=\\begin{bmatrix}x-2y\\\\2+3x\\end{bmatrix}$", "mistake": "nonlinear-term-in-transformation" }
+      ],
+      "answer": 0,
+      "explanation": "To build a linear transformation you may only add and scale variables. A squared variable or a constant term breaks linearity.",
+      "source": { "page": 13 }
+    },
+    {
+      "id": "4-2-q005", "lecture": "4-2", "topic": "linear-transformations", "difficulty": 1, "type": "tf",
+      "prompt": "Every linear transformation satisfies $T(\\vec 0)=\\vec 0$.",
+      "answer": true,
+      "why": "Pull out the zero scalar: $T(0\\vec x)=0\\,T(\\vec x)=\\vec 0$.",
+      "explanation": "So $T(\\vec 0)\\neq\\vec 0$ is a quick way to show something is not linear.",
+      "source": { "page": 11 }
+    },
+    {
+      "id": "4-2-q006", "lecture": "4-2", "topic": "linear-transformations", "difficulty": 1, "type": "tf",
+      "prompt": "The range of $T:\\mathbb R^n\\to\\mathbb R^m$ is always all of $\\mathbb R^m$.",
+      "answer": false,
+      "why": "The range is the set of outputs $T(\\vec x)$. It could be all of the codomain $\\mathbb R^m$, but it doesn't have to be.",
+      "explanation": "Codomain = where outputs live; range = outputs actually hit.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "4-2-q007", "lecture": "4-2", "topic": "linear-transformations", "difficulty": 3, "type": "vector",
+      "prompt": "$T:\\mathbb R^3\\to\\mathbb R^3$ is linear, $T\\left(\\begin{bmatrix}2\\\\1\\\\3\\end{bmatrix}\\right)=\\begin{bmatrix}0\\\\4\\\\-2\\end{bmatrix}$ and $T\\left(\\begin{bmatrix}-1\\\\4\\\\2\\end{bmatrix}\\right)=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$. Find $T\\left(\\begin{bmatrix}5\\\\-2\\\\4\\end{bmatrix}\\right)$.",
+      "answer": ["-1", "8", "-5"],
+      "task": { "op": "linear-extend", "inputs": [["2", "1", "3"], ["-1", "4", "2"]], "outputs": [["0", "4", "-2"], ["1", "0", "1"]], "b": ["5", "-2", "4"] },
+      "explanation": "$\\begin{bmatrix}5\\\\-2\\\\4\\end{bmatrix}=2\\begin{bmatrix}2\\\\1\\\\3\\end{bmatrix}-\\begin{bmatrix}-1\\\\4\\\\2\\end{bmatrix}$, so by linearity $T(\\cdot)=2\\begin{bmatrix}0\\\\4\\\\-2\\end{bmatrix}-\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$.",
+      "source": { "page": 17 }
+    },
+    {
+      "id": "4-2-q008", "lecture": "4-2", "topic": "standard-matrix", "difficulty": 2, "type": "matrix",
+      "prompt": "Find the standard matrix of $T\\left(\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}\\right)=\\begin{bmatrix}2x_1-x_2\\\\x_1+3x_2\\\\4x_1\\end{bmatrix}$.",
+      "answer": [["2", "-1"], ["1", "3"], ["4", "0"]],
+      "explanation": "Columns are $T(\\vec e_1)=(2,1,4)$ and $T(\\vec e_2)=(-1,3,0)$. Or by inspection: the coefficients of $x_1$ and $x_2$ in each row.",
+      "source": { "page": 20 }
+    },
+    {
+      "id": "4-2-q009", "lecture": "4-2", "topic": "standard-matrix", "difficulty": 1, "type": "mc",
+      "prompt": "The standard matrix of $T:\\mathbb R^2\\to\\mathbb R^3$ has size",
+      "choices": [{ "text": "$3\\times2$" }, { "text": "$2\\times3$" }, { "text": "$3\\times3$" }],
+      "answer": 0,
+      "explanation": "$A\\vec x$ must take $\\vec x\\in\\mathbb R^2$ to $\\mathbb R^3$: $(3\\times2)(2\\times1)=3\\times1$. One column $T(\\vec e_i)\\in\\mathbb R^3$ per input coordinate.",
+      "source": { "page": 20 }
+    },
+    {
+      "id": "4-2-q010", "lecture": "4-2", "topic": "standard-basis", "difficulty": 1, "type": "mc",
+      "prompt": "The columns of the standard matrix of a linear $T$ are",
+      "choices": [
+        { "text": "$T(\\vec e_1),\\dots,T(\\vec e_n)$" },
+        { "text": "$\\vec e_1,\\dots,\\vec e_n$" },
+        { "text": "the rows of $T(\\vec e_1),\\dots,T(\\vec e_n)$ written sideways" }
+      ],
+      "answer": 0,
+      "explanation": "Plug in $\\vec e_1$ to get the first column, and so on. Then $T(\\vec x)=A\\vec x$ for every $\\vec x$.",
+      "source": { "page": 20 }
+    },
+    {
+      "id": "4-2-q011", "lecture": "4-2", "topic": "rotation-matrices", "difficulty": 2, "type": "matrix",
+      "prompt": "Find the standard matrix of counterclockwise rotation by $90^\\circ$ in $\\mathbb R^2$.",
+      "answer": [["0", "-1"], ["1", "0"]],
+      "explanation": "$\\vec e_1=(1,0)$ rotates to $(0,1)$ and $\\vec e_2=(0,1)$ rotates to $(-1,0)$: those are the columns. Check: $A\\vec x=(-x_2,x_1)$.",
+      "source": { "page": 23 }
+    },
+    {
+      "id": "4-2-q012", "lecture": "4-2", "topic": "rotation-matrices", "difficulty": 1, "type": "mc",
+      "prompt": "The standard matrix of counterclockwise rotation by $\\theta$ is",
+      "choices": [
+        { "text": "$\\begin{bmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{bmatrix}$" },
+        { "text": "$\\begin{bmatrix}\\cos\\theta&\\sin\\theta\\\\-\\sin\\theta&\\cos\\theta\\end{bmatrix}$" },
+        { "text": "$\\begin{bmatrix}\\sin\\theta&\\cos\\theta\\\\\\cos\\theta&-\\sin\\theta\\end{bmatrix}$" }
+      ],
+      "answer": 0,
+      "explanation": "Column 1 is where $\\vec e_1$ lands: $(\\cos\\theta,\\sin\\theta)$. With $\\theta=90^\\circ$ it gives $\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$.",
+      "source": { "page": 24 }
+    },
+    {
+      "id": "4-2-q013", "lecture": "4-2", "topic": "linear-transformations", "difficulty": 2, "type": "vector",
+      "prompt": "$T(\\vec x)=\\begin{bmatrix}3&-1\\\\1&2\\end{bmatrix}\\vec x$. Where does the corner $(1,1)$ of the unit square go?",
+      "answer": ["2", "3"],
+      "task": { "op": "matvec", "A": [["3", "-1"], ["1", "2"]], "x": ["1", "1"] },
+      "explanation": "$T(\\vec e_1)+T(\\vec e_2)=(3,1)+(-1,2)$. The image of the unit square is the parallelogram with corners $(0,0),(3,1),(2,3),(-1,2)$.",
+      "source": { "page": 26 }
+    },
+    {
+      "id": "4-2-q014", "lecture": "4-2", "topic": "linear-combinations", "difficulty": 1, "type": "tf",
+      "prompt": "In a linear combination $a_1\\vec v_1+\\cdots+a_p\\vec v_p$, the weights must be positive.",
+      "answer": false,
+      "why": "The weights can be any real numbers: positive, negative, or zero.",
+      "explanation": "E.g. $2\\vec u-3\\vec v$ is a linear combination of $\\vec u$ and $\\vec v$.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "4-2-boss", "lecture": "4-2", "topic": "linear-transformations", "difficulty": 3, "type": "multistep",
+      "prompt": "$T:\\mathbb R^3\\to\\mathbb R^3$ is linear with $T\\left(\\begin{bmatrix}2\\\\1\\\\3\\end{bmatrix}\\right)=\\begin{bmatrix}0\\\\4\\\\-2\\end{bmatrix}$ and $T\\left(\\begin{bmatrix}-1\\\\4\\\\2\\end{bmatrix}\\right)=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$. Compute $T\\left(\\begin{bmatrix}5\\\\-2\\\\4\\end{bmatrix}\\right)$.",
+      "given": { "inputs": [["2", "1", "3"], ["-1", "4", "2"]], "outputs": [["0", "4", "-2"], ["1", "0", "1"]], "b": ["5", "-2", "4"], "M": [["2", "-1", "5"], ["1", "4", "-2"], ["3", "2", "4"]], "XY": [["2", "-1"], ["1", "4"], ["3", "2"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "Solve $x_1\\begin{bmatrix}2\\\\1\\\\3\\end{bmatrix}+x_2\\begin{bmatrix}-1\\\\4\\\\2\\end{bmatrix}=\\begin{bmatrix}5\\\\-2\\\\4\\end{bmatrix}$: the RREF of its augmented matrix.", "type": "matrix",
+          "answer": [["1", "0", "2"], ["0", "1", "-1"], ["0", "0", "0"]], "task": { "op": "rref", "A": "$M" },
+          "explanation": "Augmented matrix $[\\vec x\\ \\vec y\\mid\\vec b]$.", "source": { "page": 16 }
+        },
+        {
+          "prompt": "So $(x_1,x_2)=$", "type": "vector",
+          "answer": ["2", "-1"], "task": { "op": "solve", "A": "$XY", "b": "$b" },
+          "explanation": "Unique solution: $\\vec b=2\\vec x-\\vec y$.", "source": { "page": 16 }
+        },
+        {
+          "prompt": "$T\\left(\\begin{bmatrix}5\\\\-2\\\\4\\end{bmatrix}\\right)=$", "type": "vector",
+          "answer": ["-1", "8", "-5"], "task": { "op": "linear-extend", "inputs": "$inputs", "outputs": "$outputs", "b": "$b" },
+          "explanation": "Key step, $T$ is linear: $2T(\\vec x)-T(\\vec y)=2\\begin{bmatrix}0\\\\4\\\\-2\\end{bmatrix}-\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$.", "source": { "page": 17 }
+        }
+      ],
+      "explanation": "We never learn the rule for $T$; two values and linearity are enough.",
+      "source": { "page": 15 }, "exam_style": true
+    }
+  ]
+}

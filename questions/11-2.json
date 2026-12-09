@@ -1,0 +1,137 @@
+{
+  "lecture": "11-2",
+  "boss": "11-2-boss",
+  "boss_name": "Fourier Phantom",
+  "generators": [{ "id": "fourier", "topic": "fourier-expansion", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "11-2-q001", "lecture": "11-2", "topic": "orthogonal-sets", "difficulty": 1, "type": "tf",
+      "prompt": "$\\left\\{\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix},\\begin{bmatrix}-1\\\\4\\\\1\\end{bmatrix},\\begin{bmatrix}2\\\\1\\\\-2\\end{bmatrix}\\right\\}$ is an orthogonal set.",
+      "answer": true,
+      "task": { "op": "is-orthogonal-set", "vs": [["1", "0", "1"], ["-1", "4", "1"], ["2", "1", "-2"]] },
+      "why": "All three pairwise dot products are $0$.",
+      "explanation": "Orthogonal set: nonzero vectors, every distinct pair orthogonal.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "11-2-q002", "lecture": "11-2", "topic": "orthonormal-sets", "difficulty": 1, "type": "tf",
+      "prompt": "$\\left\\{\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix},\\begin{bmatrix}-1\\\\4\\\\1\\end{bmatrix},\\begin{bmatrix}2\\\\1\\\\-2\\end{bmatrix}\\right\\}$ is an orthonormal set.",
+      "answer": false,
+      "task": { "op": "is-orthonormal-set", "vs": [["1", "0", "1"], ["-1", "4", "1"], ["2", "1", "-2"]] },
+      "why": "It's orthogonal, but the lengths are $\\sqrt2$, $3\\sqrt2$, $3$, not $1$.",
+      "explanation": "Orthonormal = orthogonal + all unit vectors.",
+      "source": { "page": 3 }, "mistakes": ["forget-normalize"]
+    },
+    {
+      "id": "11-2-q003", "lecture": "11-2", "topic": "unit-vectors", "difficulty": 2, "type": "vector",
+      "prompt": "Normalize $\\vec u_2=\\begin{bmatrix}-1\\\\4\\\\1\\end{bmatrix}$.",
+      "answer": ["-1/(3*sqrt(2))", "4/(3*sqrt(2))", "1/(3*sqrt(2))"],
+      "task": { "op": "normalize", "v": ["-1", "4", "1"] },
+      "check": { "kind": "unit-multiple" },
+      "explanation": "$\\|\\vec u_2\\|=\\sqrt{18}=3\\sqrt2$.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "11-2-q004", "lecture": "11-2", "topic": "linear-independence", "difficulty": 1, "type": "tf",
+      "prompt": "Every orthogonal set is linearly independent.",
+      "answer": true,
+      "why": "Vectors that stick out at right angles to each other can't be in each other's span.",
+      "explanation": "So 3 orthogonal vectors in $\\mathbb R^3$ are automatically a basis.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "11-2-q005", "lecture": "11-2", "topic": "fourier-expansion", "difficulty": 2, "type": "vector",
+      "prompt": "Write $\\vec x=\\begin{bmatrix}8\\\\-4\\\\-3\\end{bmatrix}=c_1\\vec u_1+c_2\\vec u_2+c_3\\vec u_3$ for the orthogonal set $\\vec u_1=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$, $\\vec u_2=\\begin{bmatrix}-1\\\\4\\\\1\\end{bmatrix}$, $\\vec u_3=\\begin{bmatrix}2\\\\1\\\\-2\\end{bmatrix}$. Enter $(c_1,c_2,c_3)$.",
+      "answer": ["5/2", "-3/2", "2"],
+      "task": { "op": "fourier", "x": ["8", "-4", "-3"], "vs": [["1", "0", "1"], ["-1", "4", "1"], ["2", "1", "-2"]] },
+      "explanation": "$c_1=\\frac{5}{2}$, $c_2=\\frac{-27}{18}$, $c_3=\\frac{18}{9}$. Row reducing $[\\vec u_1\\ \\vec u_2\\ \\vec u_3\\mid\\vec x]$ gives the same.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "11-2-q006", "lecture": "11-2", "topic": "fourier-expansion", "difficulty": 1, "type": "mc",
+      "prompt": "The Fourier coefficient formula $c_i=\\dfrac{\\vec x\\cdot\\vec u_i}{\\vec u_i\\cdot\\vec u_i}$ works when",
+      "choices": [
+        { "text": "the $\\vec u_i$ are orthogonal" },
+        { "text": "the $\\vec u_i$ are any basis", "mistake": "fourier-on-non-orthogonal" },
+        { "text": "the $\\vec u_i$ are linearly dependent" }
+      ],
+      "answer": 0,
+      "explanation": "For a general basis, row reduce; that always works. Dot products only give the coefficients for orthogonal sets.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "11-2-q007", "lecture": "11-2", "topic": "orthogonal-projection", "difficulty": 1, "type": "tf",
+      "prompt": "If $\\vec x$ is NOT in the span of an orthogonal set, the Fourier sum $\\sum\\frac{\\vec x\\cdot\\vec u_i}{\\vec u_i\\cdot\\vec u_i}\\vec u_i$ is the closest vector to $\\vec x$ in that span.",
+      "answer": true,
+      "why": "That's the orthogonal projection of $\\vec x$ onto the span.",
+      "explanation": "Which is why the Fourier method is worth learning even though row reduction always works.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "11-2-q008", "lecture": "11-2", "topic": "orthonormal-sets", "difficulty": 1, "type": "tf",
+      "prompt": "If $U$ ($m\\times n$) has orthonormal columns, then $U^TU=I_n$.",
+      "answer": true,
+      "why": "The $(i,j)$-entry of $U^TU$ is $\\vec u_i\\cdot\\vec u_j$: $1$ on the diagonal, $0$ off it.",
+      "explanation": "And conversely: $U^TU=I$ means orthonormal columns.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "11-2-q009", "lecture": "11-2", "topic": "orthonormal-sets", "difficulty": 2, "type": "tf",
+      "prompt": "If $U$ is $3\\times2$ with orthonormal columns, then $UU^T=I_3$.",
+      "answer": false,
+      "why": "Order matters. For $U=\\left[\\begin{smallmatrix}1/\\sqrt6&-1/\\sqrt2\\\\2/\\sqrt6&0\\\\1/\\sqrt6&1/\\sqrt2\\end{smallmatrix}\\right]$ the top-left entry of $UU^T$ is $\\frac16+\\frac12=\\frac23\\neq1$.",
+      "explanation": "$U^TU=I_2$, but $UU^T\\neq I$ unless $U$ is square.",
+      "source": { "page": 10 }, "mistakes": ["uut-equals-identity"]
+    },
+    {
+      "id": "11-2-q010", "lecture": "11-2", "topic": "orthogonal-matrices", "difficulty": 1, "type": "mc",
+      "prompt": "An orthogonal matrix is a square matrix whose columns are",
+      "choices": [
+        { "text": "orthonormal" },
+        { "text": "orthogonal (any lengths)", "mistake": "orthogonal-means-orthogonal-columns-only" },
+        { "text": "all equal to unit vectors, in any directions" }
+      ],
+      "answer": 0,
+      "explanation": "Yes, you read right: an *orthogonal* matrix has *orthonormal* columns. Standard (if strange) terminology.",
+      "source": { "page": 11 }
+    },
+    {
+      "id": "11-2-q011", "lecture": "11-2", "topic": "orthogonal-matrices", "difficulty": 1, "type": "tf",
+      "prompt": "If $U$ is an orthogonal matrix, then $U^{-1}=U^T$.",
+      "answer": true,
+      "why": "For square $U$ with orthonormal columns, $U^TU=UU^T=I$.",
+      "explanation": "Inverting an orthogonal matrix is free: just transpose.",
+      "source": { "page": 11 }
+    },
+    {
+      "id": "11-2-boss", "lecture": "11-2", "topic": "fourier-expansion", "difficulty": 3, "type": "multistep",
+      "prompt": "$\\vec u_1=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$, $\\vec u_2=\\begin{bmatrix}-1\\\\4\\\\1\\end{bmatrix}$, $\\vec u_3=\\begin{bmatrix}2\\\\1\\\\-2\\end{bmatrix}$, $\\vec x=\\begin{bmatrix}8\\\\-4\\\\-3\\end{bmatrix}$.",
+      "given": { "us": [["1", "0", "1"], ["-1", "4", "1"], ["2", "1", "-2"]], "x": ["8", "-4", "-3"], "u1": ["1", "0", "1"], "u2": ["-1", "4", "1"], "u3": ["2", "1", "-2"] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "Is $\\{\\vec u_1,\\vec u_2,\\vec u_3\\}$ an orthogonal set?", "type": "tf",
+          "answer": true, "task": { "op": "is-orthogonal-set", "vs": "$us" },
+          "explanation": "All pairwise dot products are $0$. So it's linearly independent: a basis for $\\mathbb R^3$.", "source": { "page": 3 }
+        },
+        {
+          "prompt": "$c_1=\\dfrac{\\vec x\\cdot\\vec u_1}{\\vec u_1\\cdot\\vec u_1}$:", "type": "numeric",
+          "answer": "5/2", "task": { "op": "proj-coeff", "v": "$x", "onto": "$u1" },
+          "explanation": "$\\frac{8-0-3}{2}$.", "source": { "page": 7 }
+        },
+        {
+          "prompt": "$c_2$:", "type": "numeric",
+          "answer": "-3/2", "task": { "op": "proj-coeff", "v": "$x", "onto": "$u2" },
+          "explanation": "$\\frac{-8-16-3}{18}=-\\frac{27}{18}$.", "source": { "page": 7 }
+        },
+        {
+          "prompt": "$c_3$:", "type": "numeric",
+          "answer": "2", "task": { "op": "proj-coeff", "v": "$x", "onto": "$u3" },
+          "explanation": "$\\frac{16-4+6}{9}$. So $\\vec x=\\tfrac52\\vec u_1-\\tfrac32\\vec u_2+2\\vec u_3$.", "source": { "page": 7 }
+        }
+      ],
+      "explanation": "Orthogonality turns a row reduction into three dot-product ratios.",
+      "source": { "page": 5 }, "exam_style": true
+    }
+  ]
+}

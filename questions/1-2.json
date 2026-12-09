@@ -1,0 +1,193 @@
+{
+  "lecture": "1-2",
+  "boss": "1-2-boss",
+  "boss_name": "Echelon Hydra",
+  "generators": [{ "id": "rref", "topic": "rref", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "1-2-q001", "lecture": "1-2", "topic": "matrix-arithmetic", "difficulty": 1, "type": "mc",
+      "prompt": "What size is $\\begin{bmatrix}11\\\\12\\\\13\\end{bmatrix}$?",
+      "choices": [{ "text": "$3\\times1$" }, { "text": "$1\\times3$" }, { "text": "$3\\times3$" }],
+      "answer": 0,
+      "explanation": "Rows first, then columns: three rows, one column.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "1-2-q002", "lecture": "1-2", "topic": "augmented-matrix", "difficulty": 1, "type": "mc",
+      "prompt": "A system has 3 equations in 4 variables. What size is its augmented matrix?",
+      "choices": [{ "text": "$3\\times5$" }, { "text": "$3\\times4$" }, { "text": "$4\\times3$" }, { "text": "$4\\times5$" }],
+      "answer": 0,
+      "explanation": "One row per equation; one column per variable plus one for the right-hand sides. (The coefficient matrix is $3\\times4$.)",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "1-2-q003", "lecture": "1-2", "topic": "augmented-matrix", "difficulty": 2, "type": "matrix",
+      "prompt": "Write the augmented matrix of $3x+2y+3z-2w=1,\\ x+y+z=3,\\ x+2y+z-w=2$ (columns $x,y,z,w$, then the right side).",
+      "answer": [["3", "2", "3", "-2", "1"], ["1", "1", "1", "0", "3"], ["1", "2", "1", "-1", "2"]],
+      "explanation": "There is no $w$ in the 2nd equation, so a $0$ goes in that spot: the column stays, it's not skipped.",
+      "source": { "page": 4 }, "mistakes": ["missing-variable-zero"]
+    },
+    {
+      "id": "1-2-q004", "lecture": "1-2", "topic": "elementary-row-operations", "difficulty": 1, "type": "tf",
+      "prompt": "Multiplying a row by $0$ is an elementary row operation.",
+      "answer": false,
+      "why": "The scalar must be nonzero. Multiplying by $0$ wipes out an equation and can change the solution set.",
+      "explanation": "Type (2): multiply a row by a **nonzero** scalar.",
+      "source": { "page": 5 }, "mistakes": ["scale-row-by-zero"]
+    },
+    {
+      "id": "1-2-q005", "lecture": "1-2", "topic": "elementary-row-operations", "difficulty": 1, "type": "matrix",
+      "prompt": "Apply $R_2\\to R_2+4R_1$ to $\\begin{bmatrix}1&2&3\\\\4&5&6\\end{bmatrix}$.",
+      "answer": [["1", "2", "3"], ["8", "13", "18"]],
+      "task": { "op": "row-ops", "M": [["1", "2", "3"], ["4", "5", "6"]], "ops": [["add", 2, 1, "4"]] },
+      "explanation": "$R_1$ stays the same; $[4\\ 5\\ 6]$ becomes $[4\\ 5\\ 6]+[4\\ 8\\ 12]$.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "1-2-q006", "lecture": "1-2", "topic": "elementary-row-operations", "difficulty": 1, "type": "matrix",
+      "prompt": "Apply $R_1\\cdot(-2)$ to $\\begin{bmatrix}1&2&3\\\\4&5&6\\end{bmatrix}$.",
+      "answer": [["-2", "-4", "-6"], ["4", "5", "6"]],
+      "task": { "op": "row-ops", "M": [["1", "2", "3"], ["4", "5", "6"]], "ops": [["scale", 1, "-2"]] },
+      "explanation": "Every entry of row 1 is multiplied by $-2$; row 2 is untouched.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "1-2-q007", "lecture": "1-2", "topic": "echelon-form", "difficulty": 2, "type": "mc",
+      "prompt": "$\\begin{bmatrix}1&2&3\\\\0&1&4\\\\0&0&1\\\\0&0&0\\end{bmatrix}$ is",
+      "choices": [
+        { "text": "in echelon form, but not reduced", "value": "echelon" },
+        { "text": "in reduced echelon form (RREF)", "value": "rref", "mistake": "forget-clear-above-pivots" },
+        { "text": "not in echelon form", "value": "none" }
+      ],
+      "answer": 0,
+      "task": { "op": "form", "A": [["1", "2", "3"], ["0", "1", "4"], ["0", "0", "1"], ["0", "0", "0"]] },
+      "explanation": "Zero row at the bottom and leading entries step right, so it's echelon. But there are nonzero entries above the pivots, so it's not reduced.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "1-2-q008", "lecture": "1-2", "topic": "echelon-form", "difficulty": 2, "type": "mc",
+      "prompt": "$\\begin{bmatrix}1&2&3&4\\\\-1&1&0&4\\\\0&0&1&3\\end{bmatrix}$ is",
+      "choices": [
+        { "text": "not in echelon form", "value": "none" },
+        { "text": "in echelon form, but not reduced", "value": "echelon" },
+        { "text": "in reduced echelon form (RREF)", "value": "rref" }
+      ],
+      "answer": 0,
+      "task": { "op": "form", "A": [["1", "2", "3", "4"], ["-1", "1", "0", "4"], ["0", "0", "1", "3"]] },
+      "explanation": "The 2nd row's leading entry ($-1$, column 1) is not to the right of the 1st row's.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "1-2-q009", "lecture": "1-2", "topic": "rref", "difficulty": 2, "type": "mc",
+      "prompt": "$\\begin{bmatrix}1&0&2&0\\\\0&1&3&0\\\\0&0&0&1\\end{bmatrix}$ is",
+      "choices": [
+        { "text": "in reduced echelon form (RREF)", "value": "rref" },
+        { "text": "in echelon form, but not reduced", "value": "echelon" },
+        { "text": "not in echelon form", "value": "none" }
+      ],
+      "answer": 0,
+      "task": { "op": "form", "A": [["1", "0", "2", "0"], ["0", "1", "3", "0"], ["0", "0", "0", "1"]] },
+      "explanation": "Pivots in columns 1, 2, 4, each a 1 and the only nonzero entry in its column. Column 3 has no pivot, so its entries can be anything.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "1-2-q010", "lecture": "1-2", "topic": "rref", "difficulty": 1, "type": "tf",
+      "prompt": "Every matrix has exactly one reduced row-echelon form.",
+      "answer": true,
+      "why": "The RREF exists and is unique: it's the only correct final answer, however you got there.",
+      "explanation": "Many ways to get there, one destination.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "1-2-q011", "lecture": "1-2", "topic": "echelon-form", "difficulty": 1, "type": "tf",
+      "prompt": "Every matrix has exactly one row-echelon form.",
+      "answer": false,
+      "why": "A matrix can have many correct echelon forms (scale a row, add a lower row to an upper one...). Only the reduced one is unique.",
+      "explanation": "Uniqueness is a property of the RREF only.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "1-2-q012", "lecture": "1-2", "topic": "row-reduction", "difficulty": 1, "type": "tf",
+      "prompt": "At the end of the forward phase, the matrix is in reduced row-echelon form.",
+      "answer": false,
+      "why": "The forward phase only clears entries below the pivots. The backward phase still has to clear the entries above them.",
+      "explanation": "Steps 1–4 give an echelon form with leading 1s; Step 5 (bottom pivot upward) finishes the job.",
+      "source": { "page": 13 }, "mistakes": ["forget-clear-above-pivots"]
+    },
+    {
+      "id": "1-2-q013", "lecture": "1-2", "topic": "row-reduction", "difficulty": 1, "type": "tf",
+      "prompt": "Row operations on the augmented matrix of a system don't change its solution set.",
+      "answer": true,
+      "why": "The three row operations match the three operations on equations that keep the same solutions.",
+      "explanation": "So the RREF of the augmented matrix is a much simpler system with the same solutions.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "1-2-q014", "lecture": "1-2", "topic": "row-reduction", "difficulty": 1, "type": "mc",
+      "prompt": "In the backward phase of row reduction you",
+      "choices": [
+        { "text": "start at the bottom pivot and clear the entries above each pivot, moving up" },
+        { "text": "start at the top pivot and clear the entries below each pivot, moving down" },
+        { "text": "rescale every row so its last entry is 1" }
+      ],
+      "answer": 0,
+      "explanation": "Doing it bottom-up means a zero, once created, stays zero.",
+      "source": { "page": 13 }, "mistakes": ["forget-clear-above-pivots"]
+    },
+    {
+      "id": "1-2-q015", "lecture": "1-2", "topic": "rref", "difficulty": 2, "type": "matrix",
+      "prompt": "Find the RREF of $\\begin{bmatrix}2&4&6\\\\1&3&5\\end{bmatrix}$.",
+      "answer": [["1", "0", "-1"], ["0", "1", "2"]],
+      "task": { "op": "rref", "A": [["2", "4", "6"], ["1", "3", "5"]] },
+      "explanation": "$R_1\\cdot\\tfrac12$: $[1\\ 2\\ 3]$. $R_2\\to R_2-R_1$: $[0\\ 1\\ 2]$. $R_1\\to R_1-2R_2$: $[1\\ 0\\ -1]$.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "1-2-q016", "lecture": "1-2", "topic": "pivots", "difficulty": 2, "type": "vector",
+      "prompt": "Which columns of $\\begin{bmatrix}1&2&3\\\\2&4&7\\end{bmatrix}$ are pivot columns? (List the column numbers.)",
+      "answer": ["1", "3"],
+      "task": { "op": "pivot-cols", "A": [["1", "2", "3"], ["2", "4", "7"]] },
+      "explanation": "$R_2\\to R_2-2R_1$ gives $[0\\ 0\\ 1]$, so the RREF is $\\begin{bmatrix}1&2&0\\\\0&0&1\\end{bmatrix}$: pivots in columns 1 and 3.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "1-2-boss", "lecture": "1-2", "topic": "rref", "difficulty": 3, "type": "multistep",
+      "prompt": "Find the RREF of $A=\\begin{bmatrix}3&5&7&9\\\\1&3&5&7\\\\5&7&9&1\\end{bmatrix}$, following the notes' steps.",
+      "given": { "A": [["3", "5", "7", "9"], ["1", "3", "5", "7"], ["5", "7", "9", "1"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "Step 1: get a 1 in the top-left without fractions: $R_1\\leftrightarrow R_2$. The new matrix:", "type": "matrix",
+          "answer": [["1", "3", "5", "7"], ["3", "5", "7", "9"], ["5", "7", "9", "1"]],
+          "task": { "op": "row-ops", "M": "$A", "ops": [["swap", 1, 2]] },
+          "explanation": "$R_1\\cdot\\tfrac13$ would also work, but gives gross fractions like $\\tfrac53$.", "source": { "page": 10 }
+        },
+        {
+          "prompt": "Step 2: clear below the pivot with $R_2\\to R_2-3R_1$ and $R_3\\to R_3-5R_1$.", "type": "matrix",
+          "answer": [["1", "3", "5", "7"], ["0", "-4", "-8", "-12"], ["0", "-8", "-16", "-34"]],
+          "task": { "op": "row-ops", "M": "$A", "ops": [["swap", 1, 2], ["add", 2, 1, "-3"], ["add", 3, 1, "-5"]] },
+          "explanation": "Each replacement uses the pivot row $R_1$.", "source": { "page": 11 }
+        },
+        {
+          "prompt": "Step 3: next pivot. $R_2\\cdot(-\\tfrac14)$, then $R_3\\to R_3+8R_2$.", "type": "matrix",
+          "answer": [["1", "3", "5", "7"], ["0", "1", "2", "3"], ["0", "0", "0", "-10"]],
+          "task": { "op": "row-ops", "M": "$A", "ops": [["swap", 1, 2], ["add", 2, 1, "-3"], ["add", 3, 1, "-5"], ["scale", 2, "-1/4"], ["add", 3, 2, "8"]] },
+          "explanation": "Row 3 has no entry left in columns 2 or 3, so its next leading entry is in column 4.", "source": { "page": 12 }
+        },
+        {
+          "prompt": "Step 5 (backward phase): after $R_3\\cdot(-\\tfrac1{10})$, clear above the pivots from the bottom up. The RREF:", "type": "matrix",
+          "answer": [["1", "0", "-1", "0"], ["0", "1", "2", "0"], ["0", "0", "0", "1"]],
+          "task": { "op": "rref", "A": "$A" },
+          "explanation": "$R_2\\to R_2-3R_3$, $R_1\\to R_1-7R_3$, then $R_1\\to R_1-3R_2$.", "source": { "page": 14 }
+        },
+        {
+          "prompt": "Which columns of $A$ are pivot columns?", "type": "vector",
+          "answer": ["1", "2", "4"], "task": { "op": "pivot-cols", "A": "$A" },
+          "explanation": "The leading 1s of the RREF sit in columns 1, 2 and 4.", "source": { "page": 14 }
+        }
+      ],
+      "explanation": "Forward phase (Steps 1–4), then backward phase (Step 5).",
+      "source": { "page": 9 }, "exam_style": true
+    }
+  ]
+}

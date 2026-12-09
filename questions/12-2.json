@@ -1,0 +1,122 @@
+{
+  "lecture": "12-2",
+  "boss": "12-2-boss",
+  "boss_name": "Plane Walker",
+  "generators": [{ "id": "projplane", "topic": "orthogonal-projection", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "12-2-q001", "lecture": "12-2", "topic": "orthogonal-projection", "difficulty": 1, "type": "mc",
+      "prompt": "To compute $\\operatorname{proj}_W\\vec y=\\sum_i\\frac{\\vec y\\cdot\\vec v_i}{\\vec v_i\\cdot\\vec v_i}\\vec v_i$, the $\\vec v_i$ must be",
+      "choices": [
+        { "text": "an orthogonal basis for $W$" },
+        { "text": "any basis for $W$", "mistake": "proj-formula-needs-orthogonal-basis" },
+        { "text": "the standard basis of $\\mathbb R^n$" }
+      ],
+      "answer": 0,
+      "explanation": "If you don't have an orthogonal basis for $W$, the first step is to get one: Gram–Schmidt.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "12-2-q002", "lecture": "12-2", "topic": "orthogonal-projection", "difficulty": 1, "type": "tf",
+      "prompt": "If $\\operatorname{proj}_W\\vec y=\\vec y$, then $\\vec y\\in W$.",
+      "answer": true,
+      "why": "The projection is the closest vector to $\\vec y$ in $W$; it equals $\\vec y$ exactly when $\\vec y$ is already in $W$.",
+      "explanation": "Comment (2) on p. 3.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "12-2-q003", "lecture": "12-2", "topic": "null-space", "difficulty": 2, "type": "vectors",
+      "prompt": "Find a basis for the plane $W$: $2x_1+3x_2-x_3=0$ in $\\mathbb R^3$.",
+      "answer": [["-3", "2", "0"], ["1", "0", "2"]],
+      "check": { "kind": "basis-of", "space": { "op": "nullspace", "A": [["2", "3", "-1"]] } },
+      "explanation": "$W=\\operatorname{null}([\\,2\\ \\ 3\\ \\ -1\\,])$: $x_2=s$, $x_3=t$ free, $x_1=-\\tfrac32s+\\tfrac12t$. Scaling by 2 clears fractions and is still a basis.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "12-2-q004", "lecture": "12-2", "topic": "gram-schmidt", "difficulty": 2, "type": "vectors",
+      "prompt": "Find an orthogonal basis for the plane $W$: $2x_1+3x_2-x_3=0$.",
+      "answer": [["-3", "2", "0"], ["4/13", "6/13", "2"]],
+      "check": { "kind": "orthogonal-basis-of", "space": { "op": "nullspace", "A": [["2", "3", "-1"]] } },
+      "explanation": "$(-3,2,0)\\cdot(1,0,2)=-3\\neq0$, so Gram–Schmidt: $\\vec v_2=(1,0,2)+\\tfrac3{13}(-3,2,0)$. ($13\\vec v_2=(4,6,26)$ works too.)",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "12-2-q005", "lecture": "12-2", "topic": "orthogonal-projection", "difficulty": 3, "type": "vector",
+      "prompt": "Find the point of the plane $2x_1+3x_2-x_3=0$ closest to $\\vec y=(3,4,1)$.",
+      "answer": ["4/7", "5/14", "31/14"],
+      "task": { "op": "proj-onto", "y": ["3", "4", "1"], "vs": [["-3", "2", "0"], ["4", "6", "26"]] },
+      "explanation": "With the orthogonal basis: $-\\frac1{13}\\vec v_1+\\frac{31}{28}\\vec v_2$. Check: $2(\\tfrac47)+3(\\tfrac5{14})-\\tfrac{31}{14}=0$.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "12-2-q006", "lecture": "12-2", "topic": "norm", "difficulty": 3, "type": "numeric",
+      "prompt": "What is the distance from $(3,4,1)$ to the plane $2x_1+3x_2-x_3=0$?",
+      "answer": "17*sqrt(14)/14",
+      "task": { "op": "dist-to-subspace", "y": ["3", "4", "1"], "vs": [["-3", "2", "0"], ["4", "6", "26"]] },
+      "explanation": "$\\left\\|\\vec y-\\operatorname{proj}_W\\vec y\\right\\|=\\left\\|(\\tfrac{17}7,\\tfrac{51}{14},-\\tfrac{17}{14})\\right\\|=\\tfrac{17\\sqrt{14}}{14}$.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "12-2-q007", "lecture": "12-2", "topic": "orthogonal-projection", "difficulty": 1, "type": "tf",
+      "prompt": "Scaling the vectors of an orthonormal basis by $2$ gives another orthonormal basis.",
+      "answer": false,
+      "why": "It's still an orthogonal basis of the same subspace, but the vectors now have length 2.",
+      "explanation": "Scaling by nonzero scalars preserves \"basis\" and \"orthogonal\", not \"orthonormal\".",
+      "source": { "page": 5 }, "mistakes": ["scaling-breaks-orthonormal"]
+    },
+    {
+      "id": "12-2-q008", "lecture": "12-2", "topic": "orthogonal-complement", "difficulty": 1, "type": "mc",
+      "prompt": "In $\\mathbb R^3$, the orthogonal complement of the $xy$-plane is",
+      "choices": [{ "text": "the $z$-axis" }, { "text": "the $xz$-plane" }, { "text": "$\\{\\vec 0\\}$" }],
+      "answer": 0,
+      "explanation": "$W^\\perp$: all vectors orthogonal to everything in $W$.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "12-2-q009", "lecture": "12-2", "topic": "orthogonal-complement", "difficulty": 1, "type": "tf",
+      "prompt": "$\\vec y-\\operatorname{proj}_W\\vec y$ is orthogonal to every vector in $W$.",
+      "answer": true,
+      "why": "It lies in $W^\\perp$, not just orthogonal to $\\operatorname{proj}_W\\vec y$.",
+      "explanation": "Its length is the distance from $\\vec y$ to $W$.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "12-2-q010", "lecture": "12-2", "topic": "fourier-expansion", "difficulty": 2, "type": "vector",
+      "prompt": "$\\vec v_1=\\begin{bmatrix}3\\\\3\\\\-1\\end{bmatrix}$, $\\vec v_2=\\begin{bmatrix}1\\\\-2\\\\-3\\end{bmatrix}$ are an orthogonal basis of $W$. Compute $\\operatorname{proj}_W\\begin{bmatrix}3\\\\12\\\\7\\end{bmatrix}$.",
+      "answer": ["3", "12", "7"],
+      "task": { "op": "proj-onto", "y": ["3", "12", "7"], "vs": [["3", "3", "-1"], ["1", "-2", "-3"]] },
+      "explanation": "Coefficients $\\frac{38}{19}=2$ and $\\frac{-42}{14}=-3$: $2\\vec v_1-3\\vec v_2=\\vec y$. So $\\vec y$ was already in $W$.",
+      "source": { "page": 3 }, "extra": true
+    },
+    {
+      "id": "12-2-boss", "lecture": "12-2", "topic": "orthogonal-projection", "difficulty": 3, "type": "multistep",
+      "prompt": "$W$ is the plane $2x_1+3x_2-x_3=0$. Find the point of $W$ closest to $(3,4,1)$ and the distance between them.",
+      "given": { "N": [["2", "3", "-1"]], "y": ["3", "4", "1"], "og": [["-3", "2", "0"], ["4", "6", "26"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "A basis for $W$:", "type": "vectors",
+          "answer": [["-3", "2", "0"], ["1", "0", "2"]], "check": { "kind": "basis-of", "space": { "op": "nullspace", "A": "$N" } },
+          "explanation": "$W=\\operatorname{null}([\\,2\\ \\ 3\\ \\ -1\\,])$, fractions cleared.", "source": { "page": 5 }
+        },
+        {
+          "prompt": "An orthogonal basis for $W$:", "type": "vectors",
+          "answer": [["-3", "2", "0"], ["4/13", "6/13", "2"]], "check": { "kind": "orthogonal-basis-of", "space": { "op": "nullspace", "A": "$N" } },
+          "explanation": "Gram–Schmidt: $\\vec v_2=\\vec w_2-\\frac{-3}{13}\\vec v_1$.", "source": { "page": 6 }
+        },
+        {
+          "prompt": "$\\operatorname{proj}_W\\vec y$:", "type": "vector",
+          "answer": ["4/7", "5/14", "31/14"], "task": { "op": "proj-onto", "y": "$y", "vs": "$og" },
+          "explanation": "$-\\frac1{13}\\vec v_1+\\frac{31}{28}\\vec v_2$; it satisfies $2x_1+3x_2-x_3=0$.", "source": { "page": 7 }
+        },
+        {
+          "prompt": "The distance from $\\vec y$ to $W$:", "type": "numeric",
+          "answer": "17*sqrt(14)/14", "task": { "op": "dist-to-subspace", "y": "$y", "vs": "$og" },
+          "explanation": "$\\|\\vec y-\\operatorname{proj}_W\\vec y\\|$.", "source": { "page": 7 }
+        }
+      ],
+      "explanation": "A review of everything: null space basis, Gram–Schmidt, projection, distance.",
+      "source": { "page": 4 }, "exam_style": true
+    }
+  ]
+}

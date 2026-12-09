@@ -1,0 +1,141 @@
+{
+  "lecture": "10-2",
+  "boss": "10-2-boss",
+  "boss_name": "Grid of Dots",
+  "generators": [{ "id": "markov", "topic": "steady-state", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "10-2-q001", "lecture": "10-2", "topic": "probability-vectors", "difficulty": 1, "type": "tf",
+      "prompt": "A probability vector has nonnegative entries that add up to $1$.",
+      "answer": true,
+      "why": "That's the definition: the entries are proportions (or probabilities) of a whole.",
+      "explanation": "A Markov matrix is a square matrix whose columns are all probability vectors.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "10-2-q002", "lecture": "10-2", "topic": "markov-matrices", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}0.95&0.45\\\\0.05&0.55\\end{bmatrix}$ is a Markov matrix.",
+      "answer": true,
+      "task": { "op": "is-markov", "P": [["19/20", "9/20"], ["1/20", "11/20"]] },
+      "why": "Square, and each column is nonnegative and sums to $1$.",
+      "explanation": "It's the \"grid of dots\" transition matrix.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "10-2-q003", "lecture": "10-2", "topic": "markov-matrices", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}0.5&0.6\\\\0.5&0.6\\end{bmatrix}$ is a Markov matrix.",
+      "answer": false,
+      "task": { "op": "is-markov", "P": [["1/2", "3/5"], ["1/2", "3/5"]] },
+      "why": "The second column adds up to $1.2$, not $1$.",
+      "explanation": "Check the columns, not the rows.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "10-2-q004", "lecture": "10-2", "topic": "markov-matrices", "difficulty": 1, "type": "mc",
+      "prompt": "In a transition matrix $P$, the $(1,2)$-entry is the probability of moving",
+      "choices": [
+        { "text": "from state 2 to state 1" },
+        { "text": "from state 1 to state 2", "mistake": "markov-entry-order-reversed" },
+        { "text": "from state 1 to state 1" }
+      ],
+      "answer": 0,
+      "explanation": "The $(i,j)$-entry is from state $j$ to state $i$. Note the order reversal!",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "10-2-q005", "lecture": "10-2", "topic": "markov-matrices", "difficulty": 2, "type": "vector",
+      "prompt": "$P=\\begin{bmatrix}0.95&0.45\\\\0.05&0.55\\end{bmatrix}$ and 20% of the dots are blue now: $\\vec x_0=\\begin{bmatrix}0.8\\\\0.2\\end{bmatrix}$ (red, blue). Find $\\vec x_1$.",
+      "answer": ["0.85", "0.15"],
+      "task": { "op": "matvec", "A": [["19/20", "9/20"], ["1/20", "11/20"]], "x": ["4/5", "1/5"] },
+      "explanation": "$0.95(0.8)+0.45(0.2)=0.85$ and $0.05(0.8)+0.55(0.2)=0.15$: 15% blue one hour later.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "10-2-q006", "lecture": "10-2", "topic": "markov-matrices", "difficulty": 2, "type": "vector",
+      "prompt": "Same $P$, and $\\vec x_1=\\begin{bmatrix}0.85\\\\0.15\\end{bmatrix}$. Find $\\vec x_2$.",
+      "answer": ["0.875", "0.125"],
+      "task": { "op": "matvec", "A": [["19/20", "9/20"], ["1/20", "11/20"]], "x": ["17/20", "3/20"] },
+      "explanation": "$\\vec x_2=P\\vec x_1=P^2\\vec x_0$: 12.5% blue after two hours.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "10-2-q007", "lecture": "10-2", "topic": "markov-matrices", "difficulty": 1, "type": "mc",
+      "prompt": "With transition matrix $P$ and initial state $\\vec x_0$, the state after $k$ steps is",
+      "choices": [{ "text": "$P^k\\vec x_0$" }, { "text": "$kP\\vec x_0$" }, { "text": "$P\\vec x_0^{\\,k}$" }],
+      "answer": 0,
+      "explanation": "Each step multiplies by the same $P$ (the Markov property: the rule doesn't change).",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "10-2-q008", "lecture": "10-2", "topic": "steady-state", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}0.9\\\\0.1\\end{bmatrix}$ is a steady-state vector for $\\begin{bmatrix}0.95&0.45\\\\0.05&0.55\\end{bmatrix}$.",
+      "answer": true,
+      "task": { "op": "is-steady-state", "P": [["19/20", "9/20"], ["1/20", "11/20"]], "q": ["9/10", "1/10"] },
+      "why": "$P\\vec q=\\vec q$, and $\\vec q$ is a probability vector.",
+      "explanation": "If 90% of the dots are ever red, they stay 90% red forever, even though individual dots keep switching.",
+      "source": { "page": 11 }
+    },
+    {
+      "id": "10-2-q009", "lecture": "10-2", "topic": "steady-state", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}9\\\\1\\end{bmatrix}$ is a steady-state vector for $\\begin{bmatrix}0.95&0.45\\\\0.05&0.55\\end{bmatrix}$, since $P\\vec q=\\vec q$.",
+      "answer": false,
+      "task": { "op": "is-steady-state", "P": [["19/20", "9/20"], ["1/20", "11/20"]], "q": ["9", "1"] },
+      "why": "A steady-state vector must also be a probability vector. $(9,1)$ is a 1-eigenvector, but its entries add to $10$.",
+      "explanation": "$P\\vec q=\\vec q$ by itself is not enough.",
+      "source": { "page": 11 }, "mistakes": ["steady-state-not-normalized"]
+    },
+    {
+      "id": "10-2-q010", "lecture": "10-2", "topic": "steady-state", "difficulty": 2, "type": "vector",
+      "prompt": "Find the steady-state vector of $P=\\begin{bmatrix}0.95&0.45\\\\0.05&0.55\\end{bmatrix}$.",
+      "answer": ["9/10", "1/10"],
+      "task": { "op": "steady-state", "P": [["19/20", "9/20"], ["1/20", "11/20"]] },
+      "explanation": "$P-I\\sim\\begin{bmatrix}1&-9\\\\0&0\\end{bmatrix}$, so $\\vec q=t\\begin{bmatrix}9\\\\1\\end{bmatrix}$; $10t=1$ gives $t=\\tfrac1{10}$.",
+      "source": { "page": 14 }, "mistakes": ["steady-state-not-normalized"]
+    },
+    {
+      "id": "10-2-q011", "lecture": "10-2", "topic": "steady-state", "difficulty": 2, "type": "tf",
+      "prompt": "Every Markov matrix has exactly one steady-state vector.",
+      "answer": false,
+      "why": "$I_2$ is a Markov matrix, and every probability vector is a steady state for it. Uniqueness (and convergence from any start) needs a *regular* Markov matrix: some power $P^k$ with all positive entries.",
+      "explanation": "The notes state the theorem on p. 15 for every Markov matrix; it needs the regularity hypothesis. Matrices with all positive entries, like the grid-of-dots $P$, are regular.",
+      "source": { "page": 15 }, "extra": true
+    },
+    {
+      "id": "10-2-q012", "lecture": "10-2", "topic": "eigenvectors", "difficulty": 1, "type": "mc",
+      "prompt": "A steady-state vector of $P$ is",
+      "choices": [
+        { "text": "a 1-eigenvector of $P$ that is also a probability vector" },
+        { "text": "any eigenvector of $P$" },
+        { "text": "any 1-eigenvector of $P$", "mistake": "steady-state-not-normalized" }
+      ],
+      "answer": 0,
+      "explanation": "$P\\vec q=\\vec q$ says eigenvalue $1$; among the infinitely many 1-eigenvectors, pick the one whose entries add to $1$.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "10-2-boss", "lecture": "10-2", "topic": "steady-state", "difficulty": 3, "type": "multistep",
+      "prompt": "Every hour 5% of red dots turn blue and 45% of blue dots turn red: $P=\\begin{bmatrix}0.95&0.45\\\\0.05&0.55\\end{bmatrix}$. Right now $\\vec x_0=\\begin{bmatrix}0.8\\\\0.2\\end{bmatrix}$.",
+      "given": { "P": [["19/20", "9/20"], ["1/20", "11/20"]], "x0": ["4/5", "1/5"], "PmI": [["-1/20", "9/20"], ["1/20", "-9/20"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "$\\vec x_1=P\\vec x_0$:", "type": "vector",
+          "answer": ["0.85", "0.15"], "task": { "op": "matvec", "A": "$P", "x": "$x0" },
+          "explanation": "15% blue after one hour.", "source": { "page": 8 }
+        },
+        {
+          "prompt": "The RREF of $P-I$:", "type": "matrix",
+          "answer": [["1", "-9"], ["0", "0"]], "task": { "op": "rref", "A": "$PmI" },
+          "explanation": "$P-I=\\begin{bmatrix}-0.05&0.45\\\\0.05&-0.45\\end{bmatrix}$.", "source": { "page": 13 }
+        },
+        {
+          "prompt": "The steady-state vector:", "type": "vector",
+          "answer": ["0.9", "0.1"], "task": { "op": "steady-state", "P": "$P" },
+          "explanation": "$\\vec q=t\\begin{bmatrix}9\\\\1\\end{bmatrix}$ with $10t=1$. In the long run about 90% red, 10% blue, whatever the start.", "source": { "page": 14 }
+        }
+      ],
+      "explanation": "A Markov chain: multiply by $P$ to step forward; solve $(P-I)\\vec q=\\vec 0$ and normalize for the long run.",
+      "source": { "page": 12 }, "exam_style": true
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "lecture": "12-3",
+  "boss": "12-3-boss",
+  "boss_name": "Regression Wraith",
+  "generators": [{ "id": "lsline", "topic": "linear-regression", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "12-3-q001", "lecture": "12-3", "topic": "least-squares", "difficulty": 1, "type": "tf",
+      "prompt": "$A\\vec x=\\vec b$ with $A=\\begin{bmatrix}1&1\\\\1&2\\\\1&3\\end{bmatrix}$, $\\vec b=\\begin{bmatrix}0\\\\0\\\\6\\end{bmatrix}$ has a solution.",
+      "answer": false,
+      "task": { "op": "is-consistent", "A": [["1", "1"], ["1", "2"], ["1", "3"]], "b": ["0", "0", "6"] },
+      "why": "$[A\\mid\\vec b]$ row reduces to $[I\\mid\\cdot]$ with a pivot in the last column: inconsistent.",
+      "explanation": "Follow-up: which $\\vec x$ makes $A\\vec x$ closest to $\\vec b$?",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "12-3-q002", "lecture": "12-3", "topic": "least-squares", "difficulty": 1, "type": "mc",
+      "prompt": "A least-squares solution of $A\\vec x=\\vec b$ is an $\\vec x$ that",
+      "choices": [
+        { "text": "makes $\\|\\vec b-A\\vec x\\|$ as small as possible" },
+        { "text": "makes $\\|\\vec x\\|$ as small as possible" },
+        { "text": "solves $A\\vec x=\\vec b$ exactly" }
+      ],
+      "answer": 0,
+      "explanation": "$\\|\\vec b-A\\vec x\\|$ is the square root of a sum of squares: hence \"least squares\".",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "12-3-q003", "lecture": "12-3", "topic": "normal-equations", "difficulty": 1, "type": "mc",
+      "prompt": "The normal equations for $A\\vec x=\\vec b$ are",
+      "choices": [
+        { "text": "$A^TA\\vec x=A^T\\vec b$" },
+        { "text": "$AA^T\\vec x=\\vec b$" },
+        { "text": "$A\\vec x=A^T\\vec b$" }
+      ],
+      "answer": 0,
+      "explanation": "$\\vec x$ is a least-squares solution if and only if it solves $A^TA\\vec x=A^T\\vec b$.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "12-3-q004", "lecture": "12-3", "topic": "normal-equations", "difficulty": 1, "type": "matrix",
+      "prompt": "Compute $A^TA$ for $A=\\begin{bmatrix}1&1\\\\1&2\\\\1&3\\end{bmatrix}$.",
+      "answer": [["3", "6"], ["6", "14"]],
+      "task": { "op": "ata", "A": [["1", "1"], ["1", "2"], ["1", "3"]] },
+      "explanation": "Always square ($2\\times2$ here) and symmetric.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "12-3-q005", "lecture": "12-3", "topic": "least-squares", "difficulty": 2, "type": "vector",
+      "prompt": "Find the least-squares solution of $A\\vec x=\\vec b$, $A=\\begin{bmatrix}1&1\\\\1&2\\\\1&3\\end{bmatrix}$, $\\vec b=\\begin{bmatrix}0\\\\0\\\\6\\end{bmatrix}$.",
+      "answer": ["-4", "3"],
+      "task": { "op": "least-squares", "A": [["1", "1"], ["1", "2"], ["1", "3"]], "b": ["0", "0", "6"] },
+      "explanation": "$A^TA=\\begin{bmatrix}3&6\\\\6&14\\end{bmatrix}$, $A^T\\vec b=\\begin{bmatrix}6\\\\18\\end{bmatrix}$, $\\vec x=\\frac16\\begin{bmatrix}14&-6\\\\-6&3\\end{bmatrix}\\begin{bmatrix}6\\\\18\\end{bmatrix}$.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "12-3-q006", "lecture": "12-3", "topic": "residuals", "difficulty": 2, "type": "numeric",
+      "prompt": "Same $A$, $\\vec b$, $\\vec x=\\begin{bmatrix}-4\\\\3\\end{bmatrix}$. What is the least-squares error $\\|\\vec b-A\\vec x\\|$?",
+      "answer": "sqrt(6)",
+      "task": { "op": "ls-error", "A": [["1", "1"], ["1", "2"], ["1", "3"]], "b": ["0", "0", "6"] },
+      "explanation": "$A\\vec x=(-1,2,5)$, so $\\vec b-A\\vec x=(1,-2,1)$ and the error is $\\sqrt6$. (The notes write the components as $(-1,2,1)$ on p. 7; the squares, and the answer, are the same.)",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "12-3-q007", "lecture": "12-3", "topic": "least-squares", "difficulty": 1, "type": "tf",
+      "prompt": "If $A\\vec x=\\vec b$ is consistent, its least-squares solutions are just its ordinary solutions.",
+      "answer": true,
+      "why": "Then $\\vec b$ is already in $\\operatorname{col}(A)$, so the closest vector to it is itself and the error is $0$.",
+      "explanation": "Least squares only matters when the system is inconsistent.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "12-3-q008", "lecture": "12-3", "topic": "normal-equations", "difficulty": 1, "type": "tf",
+      "prompt": "If $A$ has linearly independent columns, $A^TA$ is invertible and the least-squares solution is unique.",
+      "answer": true,
+      "why": "Then $\\vec x=(A^TA)^{-1}A^T\\vec b$.",
+      "explanation": "For a line of best fit, the two columns of $X$ are independent whenever the $x$-values aren't all equal.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "12-3-q009", "lecture": "12-3", "topic": "column-space", "difficulty": 1, "type": "tf",
+      "prompt": "The set of all vectors $A\\vec x$, for $\\vec x\\in\\mathbb R^n$, is $\\operatorname{col}(A)$.",
+      "answer": true,
+      "why": "$A\\vec x$ is a combination of the columns of $A$, and every combination arises this way.",
+      "explanation": "So the closest $A\\vec x$ to $\\vec b$ is $\\operatorname{proj}_{\\operatorname{col}(A)}\\vec b$.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "12-3-q010", "lecture": "12-3", "topic": "linear-regression", "difficulty": 1, "type": "matrix",
+      "prompt": "Write the design matrix $X$ for fitting $y=\\beta_0+\\beta_1x$ to $(1,2),(2,3),(3,5),(4,7)$.",
+      "answer": [["1", "1"], ["1", "2"], ["1", "3"], ["1", "4"]],
+      "task": { "op": "design", "points": [["1", "2"], ["2", "3"], ["3", "5"], ["4", "7"]] },
+      "explanation": "First column all 1s (for $\\beta_0$), second the $x$-coordinates, in the same order as $\\vec y=(2,3,5,7)$.",
+      "source": { "page": 13 }, "mistakes": ["design-matrix-order"]
+    },
+    {
+      "id": "12-3-q011", "lecture": "12-3", "topic": "linear-regression", "difficulty": 1, "type": "mc",
+      "prompt": "The least-squares line of best fit makes smallest",
+      "choices": [
+        { "text": "the sum of the squares of the vertical residuals" },
+        { "text": "the sum of the perpendicular distances to the line" },
+        { "text": "the largest residual" }
+      ],
+      "answer": 0,
+      "explanation": "Squares punish outliers; vertical because the errors are assumed to be in the $y$ measurements.",
+      "source": { "page": 16 }
+    },
+    {
+      "id": "12-3-boss", "lecture": "12-3", "topic": "linear-regression", "difficulty": 3, "type": "multistep",
+      "prompt": "Find the least-squares line of best fit for $(1,2),(2,3),(3,5),(4,7)$.",
+      "given": { "points": [["1", "2"], ["2", "3"], ["3", "5"], ["4", "7"]], "X": [["1", "1"], ["1", "2"], ["1", "3"], ["1", "4"]], "y": ["2", "3", "5", "7"] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "The design matrix $X$:", "type": "matrix",
+          "answer": [["1", "1"], ["1", "2"], ["1", "3"], ["1", "4"]], "task": { "op": "design", "points": "$points" },
+          "explanation": "1s, then the $x$'s.", "source": { "page": 13 }
+        },
+        {
+          "prompt": "$X^TX$:", "type": "matrix",
+          "answer": [["4", "10"], ["10", "30"]], "task": { "op": "ata", "A": "$X" },
+          "explanation": "$\\det=120-100=20\\neq0$: invertible.", "source": { "page": 13 }
+        },
+        {
+          "prompt": "$X^T\\vec y$:", "type": "vector",
+          "answer": ["17", "51"], "task": { "op": "atb", "A": "$X", "b": "$y" },
+          "explanation": "$\\sum y_i=17$, $\\sum x_iy_i=51$.", "source": { "page": 14 }
+        },
+        {
+          "prompt": "$\\vec\\beta=(\\beta_0,\\beta_1)$:", "type": "vector",
+          "answer": ["0", "17/10"], "task": { "op": "least-squares", "A": "$X", "b": "$y" },
+          "explanation": "$\\frac1{20}\\begin{bmatrix}30&-10\\\\-10&4\\end{bmatrix}\\begin{bmatrix}17\\\\51\\end{bmatrix}$: the line $y=1.7x$.", "source": { "page": 14 }
+        }
+      ],
+      "explanation": "Design matrix, normal equations, solve. The line minimizes the sum of squared residuals.",
+      "source": { "page": 12 }, "exam_style": true
+    }
+  ]
+}

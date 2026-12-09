@@ -1,0 +1,641 @@
+[
+ {
+  "id": "expression-is-not-equation",
+  "name": "Expression is not equation",
+  "description": "\"can't raise variables to powers\", \"can't multiply variables together\", \"no equals sign; not an 'equation'!\"",
+  "source": {
+   "lecture": "1-1",
+   "page": 3
+  }
+ },
+ {
+  "id": "missing-variable-zero",
+  "name": "Missing variable zero",
+  "description": "\"no $w$ in 2nd eq., so a zero in this row\": a missing variable gets a 0 entry, not a skipped column.",
+  "source": {
+   "lecture": "1-2",
+   "page": 3
+  }
+ },
+ {
+  "id": "scale-row-by-zero",
+  "name": "Scale row by zero",
+  "description": "Type (2) requires a **nonzero** scalar (underlined).",
+  "source": {
+   "lecture": "1-2",
+   "page": 5
+  }
+ },
+ {
+  "id": "forget-clear-above-pivots",
+  "name": "Forget clear above pivots",
+  "description": "Pivots need 0s above **and** below them (underlined \"and\").",
+  "source": {
+   "lecture": "1-2",
+   "page": 7
+  }
+ },
+ {
+  "id": "same-parameter-for-different-free-vars",
+  "name": "Same parameter for different free vars",
+  "description": "\"$s$ and $t$ can **each** be any real number; maybe the same, maybe not.\" Independent free variables get **different** parameters.",
+  "source": {
+   "lecture": "2-1",
+   "page": 12
+  }
+ },
+ {
+  "id": "augmented-column-counts-as-free",
+  "name": "Augmented column counts as free",
+  "description": "To find free variables, look at the coefficient matrix and ignore the augmented column.",
+  "source": {
+   "lecture": "2-1",
+   "page": 13
+  }
+ },
+ {
+  "id": "sign-slip",
+  "name": "Sign slip",
+  "description": "When solving $x_1 + 2x_2 - x_4 = 0$ for $x_1 = -2s + t$: \"(note the signs)\".",
+  "source": {
+   "lecture": "2-2",
+   "page": 8
+  }
+ },
+ {
+  "id": "rank-of-augmented-matrix",
+  "name": "Rank of augmented matrix",
+  "description": "Rank \"has many definitions, but early in the course we can give a down-to-earth one.\" Count pivots of the **coefficient** (not augmented) matrix.",
+  "source": {
+   "lecture": "2-2",
+   "page": 13
+  }
+ },
+ {
+  "id": "ignore-consistency-with-rank",
+  "name": "Ignore consistency with rank",
+  "description": "The conclusions \"exactly one\" / \"infinite solutions\" from $n - r$ hold only **if consistent** (double-underlined).",
+  "source": {
+   "lecture": "2-2",
+   "page": 15
+  }
+ },
+ {
+  "id": "non-integer-coefficients",
+  "name": "Non integer coefficients",
+  "description": "Reactions involve **positive integer** numbers of molecules; a solution with $x_1 = \\sqrt2$ \"has no real-world relevance.\"",
+  "source": {
+   "lecture": "3-1",
+   "page": 12
+  }
+ },
+ {
+  "id": "assume-equations-equal-variables",
+  "name": "Assume equations equal variables",
+  "description": "Equations = one per atom, variables = one per molecule: \"in this example, these numbers match. They don't have to, though!\"",
+  "source": {
+   "lecture": "3-1",
+   "page": 13
+  }
+ },
+ {
+  "id": "trivial-solution-as-answer",
+  "name": "Trivial solution as answer",
+  "description": "The trivial solution \"has no real-world relevance; it corresponds to no reaction happening.\"",
+  "source": {
+   "lecture": "3-1",
+   "page": 14
+  }
+ },
+ {
+  "id": "add-different-sizes",
+  "name": "Add different sizes",
+  "description": "\"We can't add — or subtract — matrices of different sizes.\"",
+  "source": {
+   "lecture": "3-2",
+   "page": 5
+  }
+ },
+ {
+  "id": "entrywise-product",
+  "name": "Entrywise product",
+  "description": "Next week: why the definition is the way it is. \"Why can't you just multiply pairs of entries, like for addition? Because that doesn't tell us anything useful about the associated 'linear transformations'.\"",
+  "source": {
+   "lecture": "3-2",
+   "page": 17
+  }
+ },
+ {
+  "id": "assume-commutative",
+  "name": "Assume commutative",
+  "description": "\"It's very important to preserve order in products of matrices.\"",
+  "source": {
+   "lecture": "3-2",
+   "page": 22
+  }
+ },
+ {
+  "id": "nonsquare-inverse",
+  "name": "Nonsquare inverse",
+  "description": "\"Only square matrices can be invertible\", since $AA^{-1}$ and $A^{-1}A$ need to be the same size.",
+  "source": {
+   "lecture": "3-3",
+   "page": 3
+  }
+ },
+ {
+  "id": "divide-by-matrix",
+  "name": "Divide by matrix",
+  "description": "\"$\\frac{B}{A}$\" isn't defined; \"dividing\" by $A$ is (red note) \"meaningless\".",
+  "source": {
+   "lecture": "3-3",
+   "page": 6
+  }
+ },
+ {
+  "id": "inverse-wrong-side",
+  "name": "Inverse wrong side",
+  "description": "$BA^{-1}$ and $A^{-1}B$ don't have to be the same thing; multiply by $A^{-1}$ \"as long as we specify the order.\"",
+  "source": {
+   "lecture": "3-3",
+   "page": 6
+  }
+ },
+ {
+  "id": "inverse-product-order",
+  "name": "Inverse product order",
+  "description": "The second rule \"is a bit weird: $A$ and $B$ switched places!\"",
+  "source": {
+   "lecture": "3-3",
+   "page": 9
+  }
+ },
+ {
+  "id": "elementary-matrix-on-right",
+  "name": "Elementary matrix on right",
+  "description": "Multiply by $E$ **on the left**.",
+  "source": {
+   "lecture": "4-1",
+   "page": 3
+  }
+ },
+ {
+  "id": "row-ops-different-order",
+  "name": "Row ops different order",
+  "description": "\"same ops, same order!\" when going from $I$ to $A^{-1}$.",
+  "source": {
+   "lecture": "4-1",
+   "page": 5
+  }
+ },
+ {
+  "id": "read-inverse-when-left-not-identity",
+  "name": "Read inverse when left not identity",
+  "description": "\"A final remark: the 'right-hand piece' of RREF($[A\\mid I]$) only matters if the left-hand piece is $I$. (Otherwise, we ignore it.)\"",
+  "source": {
+   "lecture": "4-1",
+   "page": 8
+  }
+ },
+ {
+  "id": "row-pivots-equal-column-pivots-nonsquare",
+  "name": "Row pivots equal column pivots nonsquare",
+  "description": "Everything about pivots and invertibility applies to square matrices only; for non-square matrices \"pivot in every row\" and \"pivot in every column\" are never both true.",
+  "source": {
+   "lecture": "4-1",
+   "page": 12
+  }
+ },
+ {
+  "id": "nonlinear-term-in-transformation",
+  "name": "Nonlinear term in transformation",
+  "description": "\"To build a linear transformation, all we are allowed to do is add & scale variables!\" Squared variables (p. 13, ex 1) and constant terms (p. 13, ex 2) break linearity.",
+  "source": {
+   "lecture": "4-2",
+   "page": 13
+  }
+ },
+ {
+  "id": "composition-order",
+  "name": "Composition order",
+  "description": "$S\\circ T$: $T$ is the **inside** (first), $S$ the **outside** (second).",
+  "source": {
+   "lecture": "5-1",
+   "page": 2
+  }
+ },
+ {
+  "id": "multiply-incompatible-sizes",
+  "name": "Multiply incompatible sizes",
+  "description": "Two $2\\times3$ matrices: \"can't use outputs from one … as inputs for the other.\" Same size is enough to add, not to multiply.",
+  "source": {
+   "lecture": "5-1",
+   "page": 5
+  }
+ },
+ {
+  "id": "lu-u-must-be-rref",
+  "name": "Lu u must be rref",
+  "description": "$U$ is \"just echelon; almost never reduced!\"",
+  "source": {
+   "lecture": "5-2",
+   "page": 4
+  }
+ },
+ {
+  "id": "lu-scale-rows",
+  "name": "Lu scale rows",
+  "description": "\"ONLY replacement operations are legal! (So we don't scale row 1 by $\\tfrac12$; that leading entry just stays a 2.)\"",
+  "source": {
+   "lecture": "5-2",
+   "page": 6
+  }
+ },
+ {
+  "id": "lu-l-sign",
+  "name": "Lu l sign",
+  "description": "The entry of $L$ is $-c$, the negative of the multiple, not $c$.",
+  "source": {
+   "lecture": "5-2",
+   "page": 8
+  }
+ },
+ {
+  "id": "lu-y-is-answer",
+  "name": "Lu y is answer",
+  "description": "Use different variables ($\\vec y$) in Step 1, since $\\vec y$ is NOT the final answer.",
+  "source": {
+   "lecture": "5-2",
+   "page": 13
+  }
+ },
+ {
+  "id": "cofactor-sign-pattern",
+  "name": "Cofactor sign pattern",
+  "description": "\"alternating signs!\" in the first-row definition.",
+  "source": {
+   "lecture": "6-1",
+   "page": 4
+  }
+ },
+ {
+  "id": "det-scalar-pulls-out-once",
+  "name": "Det scalar pulls out once",
+  "description": "\"It is a very common mistake to write '$\\det 2A = 2\\det A = 80$'.\"",
+  "source": {
+   "lecture": "6-2",
+   "page": 4
+  }
+ },
+ {
+  "id": "det-of-sum",
+  "name": "Det of sum",
+  "description": "\"$\\det(A+B)$ is almost never $\\det A+\\det B$ (there's no rule relating them at all).\"",
+  "source": {
+   "lecture": "6-2",
+   "page": 5
+  }
+ },
+ {
+  "id": "span-wrong-size",
+  "name": "Span wrong size",
+  "description": "A vector of the wrong size can't be in the span (\"not even the right size!\").",
+  "source": {
+   "lecture": "7-1",
+   "page": 6
+  }
+ },
+ {
+  "id": "more-vectors-than-entries-ld",
+  "name": "More vectors than entries ld",
+  "description": "The $p > n$ shortcut: \"no need to row-reduce to check!\"",
+  "source": {
+   "lecture": "7-1",
+   "page": 18
+  }
+ },
+ {
+  "id": "basis-from-rref-columns",
+  "name": "Basis from rref columns",
+  "description": "Conclusions are about the columns of the original $A$, read off from $R$ (e.g. $\\vec a_1, \\vec a_3, \\vec a_5$ LI, not the columns of $R$ themselves).",
+  "source": {
+   "lecture": "7-1",
+   "page": 22
+  }
+ },
+ {
+  "id": "right-count-means-basis",
+  "name": "Right count means basis",
+  "description": "\"A common mistake is thinking that (for example) since $\\dim(\\mathbb{R}^3) = 3$, any set of 3 vectors in $\\mathbb{R}^3$ must be a basis.\"",
+  "source": {
+   "lecture": "7-2",
+   "page": 12
+  }
+ },
+ {
+  "id": "wrong-vector-size",
+  "name": "Wrong vector size",
+  "description": "\"always do the basic 'sanity check' of making sure your vectors are the right size!\" Repeated as \"Sanity check\" after every basis in Examples 3–5.",
+  "source": {
+   "lecture": "8-2",
+   "page": 1
+  }
+ },
+ {
+  "id": "span-of-matrix",
+  "name": "Span of matrix",
+  "description": "\"column space\" and \"span\" are not exact synonyms; students who write \"span(A)\" when they mean col(A) \"are betraying some confusion about the fundamental concepts.\"",
+  "source": {
+   "lecture": "8-2",
+   "page": 2
+  }
+ },
+ {
+  "id": "basis-equals-subspace",
+  "name": "Basis equals subspace",
+  "description": "A basis (finitely many vectors) is not the subspace (infinitely many vectors if nonzero). (p. 7) \"*Do not* write 'null(A) =' followed by a list of only three vectors!\"",
+  "source": {
+   "lecture": "8-2",
+   "page": 6
+  }
+ },
+ {
+  "id": "nullity-is-vector-length",
+  "name": "Nullity is vector length",
+  "description": "\"Many students, when asked what dim null(A) … is, answer 5, because the vectors in the basis have five entries. But the answer is 3.\" Dimension = number of basis vectors, not number of entries. Plane-in-$\\mathbb{R}^3$ analogy (pp. 11–12).",
+  "source": {
+   "lecture": "8-2",
+   "page": 11
+  }
+ },
+ {
+  "id": "zero-vector-as-eigenvector",
+  "name": "Zero vector as eigenvector",
+  "description": "\"Important note: we don't consider $\\vec x = \\vec 0$ an eigenvector.\" Repeated in large blue text: $\\vec 0$ is NOT allowed to be an eigenvector, but 0 is allowed to be an eigenvalue.",
+  "source": {
+   "lecture": "9-1",
+   "page": 5
+  }
+ },
+ {
+  "id": "a-minus-lambda-without-identity",
+  "name": "A minus lambda without identity",
+  "description": "\"important: '$A-\\lambda$' does not make sense.\" Write $A-\\lambda I$.",
+  "source": {
+   "lecture": "9-1",
+   "page": 9
+  }
+ },
+ {
+  "id": "no-free-variable-eigenspace",
+  "name": "No free variable eigenspace",
+  "description": "If $A-\\lambda I$ has no non-pivot column, either $\\lambda$ isn't an eigenvalue or you made a row-reduction mistake.",
+  "source": {
+   "lecture": "9-1",
+   "page": 13
+  }
+ },
+ {
+  "id": "unique-eigenvector",
+  "name": "Unique eigenvector",
+  "description": "\"Find **the** eigenvector of $A$ with eigenvalue 4\" is nonsense: always infinitely many choices.",
+  "source": {
+   "lecture": "9-1",
+   "page": 21
+  }
+ },
+ {
+  "id": "row-reduce-det-with-lambda",
+  "name": "Row reduce det with lambda",
+  "description": "To compute $\\det(A-\\lambda I)$ use cofactor expansion, NOT row reduction to triangular form; illustrated with $A = \\begin{bmatrix}1&2&-1\\\\2&3&1\\\\-1&4&3\\end{bmatrix}$, where the pivot $1-\\lambda$ cannot be used to scale (\"you can't scale by $\\frac1{1-\\lambda}$\", it could be 0). No computation is carried out.",
+  "source": {
+   "lecture": "9-1",
+   "page": 22
+  }
+ },
+ {
+  "id": "eigenvalues-from-rref",
+  "name": "Eigenvalues from rref",
+  "description": "\"A final warning: Row reduction (usually) changes the eigenvalues of a matrix!\" Compute with $A$ itself, not its RREF.",
+  "source": {
+   "lecture": "9-1",
+   "page": 24
+  }
+ },
+ {
+  "id": "repeated-eigenvalue-means-not-diagonalizable",
+  "name": "Repeated eigenvalue means not diagonalizable",
+  "description": "A repeated eigenvalue does not decide diagonalizability by itself: \"may or may not be diagonalizable\".",
+  "source": {
+   "lecture": "10-1",
+   "page": 4
+  }
+ },
+ {
+  "id": "p-d-order-mismatch",
+  "name": "P d order mismatch",
+  "description": "Columns of $P$ in the **same order** as the eigenvalues in $D$ (\"same order!\").",
+  "source": {
+   "lecture": "10-1",
+   "page": 6
+  }
+ },
+ {
+  "id": "forget-invert-p",
+  "name": "Forget invert p",
+  "description": "$P^{-1}$ \"must be calculated\".",
+  "source": {
+   "lecture": "10-1",
+   "page": 6
+  }
+ },
+ {
+  "id": "row-reduce-before-eigenvalues",
+  "name": "Row reduce before eigenvalues",
+  "description": "Use cofactor expansion for $\\det(A-\\lambda I)$; row reduction to triangular form is dangerous with a variable present. \"Row reduction usually changes the eigenvalues of a matrix!\"",
+  "source": {
+   "lecture": "10-1",
+   "page": 20
+  }
+ },
+ {
+  "id": "entrywise-matrix-power",
+  "name": "Entrywise matrix power",
+  "description": "\"Warning: $A^{200}$ is (obviously) not $\\begin{bmatrix}7^{200}&2^{200}\\\\(-4)^{200}&1^{200}\\end{bmatrix}$! … Many students have written this on exams. If you see 'big power of square matrix', think 'diagonalization'!\"",
+  "source": {
+   "lecture": "10-1",
+   "page": 23
+  }
+ },
+ {
+  "id": "markov-entry-order-reversed",
+  "name": "Markov entry order reversed",
+  "description": "\"NOTE the order reversal!\": the $(i,j)$-entry is from state $j$ to state $i$.",
+  "source": {
+   "lecture": "10-2",
+   "page": 7
+  }
+ },
+ {
+  "id": "steady-state-not-normalized",
+  "name": "Steady state not normalized",
+  "description": "A steady-state vector must be a probability vector; $P\\vec q = \\vec q$ by itself is not enough.",
+  "source": {
+   "lecture": "10-2",
+   "page": 11
+  }
+ },
+ {
+  "id": "distance-to-line-vs-to-u",
+  "name": "Distance to line vs to u",
+  "description": "The distance from $\\vec y$ to $L$ is NOT the same as the distance from $\\vec y$ to $\\vec u$; there are multiples of $\\vec u$ much closer to $\\vec y$ than $\\vec u$ itself.",
+  "source": {
+   "lecture": "11-1",
+   "page": 18
+  }
+ },
+ {
+  "id": "forget-normalize",
+  "name": "Forget normalize",
+  "description": "Orthonormal: \"**all** the vectors are unit vectors\" (underlined).",
+  "source": {
+   "lecture": "11-2",
+   "page": 2
+  }
+ },
+ {
+  "id": "fourier-on-non-orthogonal",
+  "name": "Fourier on non orthogonal",
+  "description": "\"Fourier coefficient method (only works when the vectors are orthogonal)\".",
+  "source": {
+   "lecture": "11-2",
+   "page": 7
+  }
+ },
+ {
+  "id": "uut-equals-identity",
+  "name": "Uut equals identity",
+  "description": "\"The order is important here\": $U^TU = I$ but $UU^T$ need not be $I$.",
+  "source": {
+   "lecture": "11-2",
+   "page": 10
+  }
+ },
+ {
+  "id": "orthogonal-means-orthogonal-columns-only",
+  "name": "Orthogonal means orthogonal columns only",
+  "description": "\"Yes, you read right: to be an **orthogonal** matrix, it has to have **orthonormal** columns! (?!?)\" Standard terminology; statisticians call them \"orthonormal matrices\".",
+  "source": {
+   "lecture": "11-2",
+   "page": 11
+  }
+ },
+ {
+  "id": "gram-schmidt-dependent-input",
+  "name": "Gram schmidt dependent input",
+  "description": "\"Warning: If $\\vec x_1,\\dots,\\vec x_p$ aren't L.I., Gram-Schmidt isn't going to work! Check this before you get started.\" (you'll get $\\vec 0$ at some stage)",
+  "source": {
+   "lecture": "11-3",
+   "page": 3
+  }
+ },
+ {
+  "id": "qr-q-square",
+  "name": "Qr q square",
+  "description": "$Q$ is $m\\times n$, \"same size as $A$\" (not necessarily square).",
+  "source": {
+   "lecture": "12-1",
+   "page": 3
+  }
+ },
+ {
+  "id": "qr-r-diagonal-sign",
+  "name": "Qr r diagonal sign",
+  "description": "The diagonal entries of $R$ must be **positive** (underlined).",
+  "source": {
+   "lecture": "12-1",
+   "page": 3
+  }
+ },
+ {
+  "id": "proj-formula-needs-orthogonal-basis",
+  "name": "Proj formula needs orthogonal basis",
+  "description": ") \"If you don't have an orthogonal basis for $W$, the first step is to get one. How? Gram–Schmidt!\"",
+  "source": {
+   "lecture": "12-2",
+   "page": 3
+  }
+ },
+ {
+  "id": "scaling-breaks-orthonormal",
+  "name": "Scaling breaks orthonormal",
+  "description": "\"of course, if it was orthonormal before, it's not anymore...\"",
+  "source": {
+   "lecture": "12-2",
+   "page": 5
+  }
+ },
+ {
+  "id": "design-matrix-order",
+  "name": "Design matrix order",
+  "description": "Column of all 1s and the $x$-coords; $\\vec y$ holds the $y$-coords in the **same order**.",
+  "source": {
+   "lecture": "12-3",
+   "page": 13
+  }
+ },
+ {
+  "id": "assume-orthogonal-eigvecs-nonsymmetric",
+  "name": "Assume orthogonal eigvecs nonsymmetric",
+  "description": "\"If $A$ isn't symmetric, we can only say 'L.I.', not 'orthogonal'.\"",
+  "source": {
+   "lecture": "13-1",
+   "page": 5
+  }
+ },
+ {
+  "id": "skip-gram-schmidt-repeated",
+  "name": "Skip gram schmidt repeated",
+  "description": "For repeated eigenvalues the L.I. eigenvectors must be chosen orthogonal to each other (\"this takes extra work\").",
+  "source": {
+   "lecture": "13-1",
+   "page": 6
+  }
+ },
+ {
+  "id": "singular-values-are-eigenvalues",
+  "name": "Singular values are eigenvalues",
+  "description": "Even if $A$ is square, its eigenvalues and singular values are usually different.",
+  "source": {
+   "lecture": "13-2",
+   "page": 9
+  }
+ },
+ {
+  "id": "svd-v-rows-vs-columns",
+  "name": "Svd v rows vs columns",
+  "description": "$V$ has the $\\vec v_i$'s as **columns**, so $V^T$ has them as **rows**.",
+  "source": {
+   "lecture": "14-1",
+   "page": 4
+  }
+ },
+ {
+  "id": "svd-forget-extend-u",
+  "name": "Svd forget extend u",
+  "description": "Step 4 is \"only needed in the 'worst case'\" ($r < m$).",
+  "source": {
+   "lecture": "14-1",
+   "page": 5
+  }
+ },
+ {
+  "id": "sigma-wrong-size",
+  "name": "Sigma wrong size",
+  "description": "The middle matrix is the same size as $A$.",
+  "source": {
+   "lecture": "14-1",
+   "page": 5
+  }
+ }
+]

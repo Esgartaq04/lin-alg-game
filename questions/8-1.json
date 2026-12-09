@@ -1,0 +1,125 @@
+{
+  "lecture": "8-1",
+  "boss": "8-1-boss",
+  "boss_name": "Hyperplane Warden",
+  "generators": [{ "id": "coords", "topic": "coordinates", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "8-1-q001", "lecture": "8-1", "topic": "basis", "difficulty": 1, "type": "mc",
+      "prompt": "$\\dim V=p$ and $\\vec v_1,\\dots,\\vec v_k\\in V$ are linearly independent. Then",
+      "choices": [
+        { "text": "we can add vectors, if necessary, to get a basis for $V$" },
+        { "text": "we can remove vectors, if necessary, to get a basis for $V$" },
+        { "text": "they are already a basis for $V$" }
+      ],
+      "answer": 0,
+      "explanation": "Independent sets have $k\\le p$ and can be extended; spanning sets have $k\\ge p$ and can be trimmed.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "8-1-q002", "lecture": "8-1", "topic": "basis", "difficulty": 2, "type": "tf",
+      "prompt": "$\\begin{bmatrix}0\\\\1\\\\1\\\\-1\\end{bmatrix},\\begin{bmatrix}-1\\\\-1\\\\-2\\\\2\\end{bmatrix},\\begin{bmatrix}2\\\\3\\\\5\\\\-5\\end{bmatrix},\\begin{bmatrix}0\\\\1\\\\2\\\\-2\\end{bmatrix}$ form a basis for $\\mathbb R^4$.",
+      "answer": false,
+      "task": { "op": "is-basis-rn", "vs": [["0", "1", "1", "-1"], ["-1", "-1", "-2", "2"], ["2", "3", "5", "-5"], ["0", "1", "2", "-2"]] },
+      "why": "Four is the right number, but the RREF has no pivot in column 3: $\\vec v_3=\\vec v_1-2\\vec v_2$.",
+      "explanation": "The only way to find out is to row reduce.",
+      "source": { "page": 4 }, "mistakes": ["right-count-means-basis"]
+    },
+    {
+      "id": "8-1-q003", "lecture": "8-1", "topic": "basis", "difficulty": 2, "type": "vectors",
+      "prompt": "Find a basis for $\\operatorname{Span}\\{\\vec v_1,\\vec v_2,\\vec v_3,\\vec v_4\\}$, where $\\vec v_1=\\begin{bmatrix}0\\\\1\\\\1\\\\-1\\end{bmatrix}$, $\\vec v_2=\\begin{bmatrix}-1\\\\-1\\\\-2\\\\2\\end{bmatrix}$, $\\vec v_3=\\begin{bmatrix}2\\\\3\\\\5\\\\-5\\end{bmatrix}$, $\\vec v_4=\\begin{bmatrix}0\\\\1\\\\2\\\\-2\\end{bmatrix}$.",
+      "answer": [["0", "1", "1", "-1"], ["-1", "-1", "-2", "2"], ["0", "1", "2", "-2"]],
+      "check": { "kind": "basis-of", "space": { "op": "colspace", "A": [["0", "-1", "2", "0"], ["1", "-1", "3", "1"], ["1", "-2", "5", "2"], ["-1", "2", "-5", "-2"]] } },
+      "explanation": "The RREF has pivots in columns 1, 2, 4: keep $\\vec v_1,\\vec v_2,\\vec v_4$ (the original vectors, not the RREF columns) and discard the redundant $\\vec v_3$.",
+      "source": { "page": 5 }, "mistakes": ["basis-from-rref-columns"]
+    },
+    {
+      "id": "8-1-q004", "lecture": "8-1", "topic": "dimension", "difficulty": 1, "type": "mc",
+      "prompt": "A 3-dimensional subspace of $\\mathbb R^4$ is called",
+      "choices": [{ "text": "a hyperplane" }, { "text": "a plane" }, { "text": "a line" }],
+      "answer": 0,
+      "explanation": "One dimension short of $\\mathbb R^4$, like a plane through the origin is in $\\mathbb R^3$.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "8-1-q005", "lecture": "8-1", "topic": "basis", "difficulty": 3, "type": "vector",
+      "prompt": "$\\left\\{\\begin{bmatrix}0\\\\1\\\\1\\\\-1\\end{bmatrix},\\begin{bmatrix}-1\\\\-1\\\\-2\\\\2\\end{bmatrix},\\begin{bmatrix}0\\\\1\\\\2\\\\-2\\end{bmatrix}\\right\\}$ is linearly independent. Give one vector $\\vec u$ that extends it to a basis of $\\mathbb R^4$.",
+      "answer": ["0", "0", "1", "0"],
+      "check": { "kind": "extends-independent", "vs": [["0", "1", "1", "-1"], ["-1", "-1", "-2", "2"], ["0", "1", "2", "-2"]] },
+      "explanation": "Method 2: row reduce $[\\vec v_1\\ \\vec v_2\\ \\vec v_4\\ \\vec e_1\\ \\cdots\\ \\vec e_4]$; the last pivot comes from $\\vec e_3$. Infinitely many other $\\vec u$ work too.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "8-1-q006", "lecture": "8-1", "topic": "basis", "difficulty": 2, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1\\\\-1\\\\2\\end{bmatrix},\\begin{bmatrix}2\\\\0\\\\-1\\end{bmatrix},\\begin{bmatrix}1\\\\3\\\\2\\end{bmatrix}$ form a basis for $\\mathbb R^3$.",
+      "answer": true,
+      "task": { "op": "is-basis-rn", "vs": [["1", "-1", "2"], ["2", "0", "-1"], ["1", "3", "2"]] },
+      "why": "The coefficient matrix row reduces to $I_3$: independent, and three is the magic number for $\\mathbb R^3$.",
+      "explanation": "L.I. + magic number ⇒ basis.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "8-1-q007", "lecture": "8-1", "topic": "coordinates", "difficulty": 2, "type": "vector",
+      "prompt": "Find the coordinates of $\\vec w=\\begin{bmatrix}0\\\\-2\\\\15\\end{bmatrix}$ with respect to the basis $\\left\\{\\begin{bmatrix}1\\\\-1\\\\2\\end{bmatrix},\\begin{bmatrix}2\\\\0\\\\-1\\end{bmatrix},\\begin{bmatrix}1\\\\3\\\\2\\end{bmatrix}\\right\\}$.",
+      "answer": ["5", "-3", "1"],
+      "task": { "op": "span-coeffs", "vs": [["1", "-1", "2"], ["2", "0", "-1"], ["1", "3", "2"]], "w": ["0", "-2", "15"] },
+      "explanation": "Row reduce $[\\vec v_1\\ \\vec v_2\\ \\vec v_3\\mid\\vec w]$: $\\vec w=5\\vec v_1-3\\vec v_2+\\vec v_3$, the only way.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "8-1-q008", "lecture": "8-1", "topic": "coordinates", "difficulty": 1, "type": "vector",
+      "prompt": "Find the coordinates of $\\vec w=\\begin{bmatrix}0\\\\-2\\\\15\\end{bmatrix}$ with respect to the standard basis $\\{\\vec e_1,\\vec e_2,\\vec e_3\\}$.",
+      "answer": ["0", "-2", "15"],
+      "task": { "op": "span-coeffs", "vs": [["1", "0", "0"], ["0", "1", "0"], ["0", "0", "1"]], "w": ["0", "-2", "15"] },
+      "explanation": "$\\vec w=0\\vec e_1-2\\vec e_2+15\\vec e_3$: the entries themselves.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "8-1-q009", "lecture": "8-1", "topic": "coordinates", "difficulty": 1, "type": "tf",
+      "prompt": "A vector has the same coordinates with respect to every basis of $\\mathbb R^3$.",
+      "answer": false,
+      "why": "Change the basis and the coordinates change: $(0,-2,15)$ is $(5,-3,1)$ in another basis.",
+      "explanation": "Coordinates are always relative to a basis.",
+      "source": { "page": 11 }
+    },
+    {
+      "id": "8-1-q010", "lecture": "8-1", "topic": "coordinates", "difficulty": 1, "type": "tf",
+      "prompt": "With respect to a basis, every vector of the space has exactly one set of coordinates.",
+      "answer": true,
+      "why": "\"Can be written\" because a basis spans; \"uniquely\" because it's linearly independent.",
+      "explanation": "Two representations would subtract to a nontrivial way of making $\\vec 0$.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "8-1-boss", "lecture": "8-1", "topic": "basis", "difficulty": 3, "type": "multistep",
+      "prompt": "$\\vec v_1=\\begin{bmatrix}0\\\\1\\\\1\\\\-1\\end{bmatrix}$, $\\vec v_2=\\begin{bmatrix}-1\\\\-1\\\\-2\\\\2\\end{bmatrix}$, $\\vec v_3=\\begin{bmatrix}2\\\\3\\\\5\\\\-5\\end{bmatrix}$, $\\vec v_4=\\begin{bmatrix}0\\\\1\\\\2\\\\-2\\end{bmatrix}$. Basis of their span, then extend it to $\\mathbb R^4$.",
+      "given": { "M": [["0", "-1", "2", "0"], ["1", "-1", "3", "1"], ["1", "-2", "5", "2"], ["-1", "2", "-5", "-2"]], "keep": [["0", "1", "1", "-1"], ["-1", "-1", "-2", "2"], ["0", "1", "2", "-2"]] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "The RREF of $[\\vec v_1\\ \\vec v_2\\ \\vec v_3\\ \\vec v_4]$:", "type": "matrix",
+          "answer": [["1", "0", "1", "0"], ["0", "1", "-2", "0"], ["0", "0", "0", "1"], ["0", "0", "0", "0"]], "task": { "op": "rref", "A": "$M" },
+          "explanation": "Column 3 has no pivot: $\\vec v_3=\\vec v_1-2\\vec v_2$.", "source": { "page": 4 }
+        },
+        {
+          "prompt": "A basis for the span:", "type": "vectors",
+          "answer": [["0", "1", "1", "-1"], ["-1", "-1", "-2", "2"], ["0", "1", "2", "-2"]],
+          "check": { "kind": "basis-of", "space": { "op": "colspace", "A": "$M" } },
+          "explanation": "Keep the pivot columns of the original matrix: $\\vec v_1,\\vec v_2,\\vec v_4$.", "source": { "page": 5 }
+        },
+        {
+          "prompt": "The dimension of the span:", "type": "numeric",
+          "answer": "3", "task": { "op": "rank", "A": "$M" },
+          "explanation": "A 3-dimensional subspace of $\\mathbb R^4$: a hyperplane.", "source": { "page": 6 }
+        },
+        {
+          "prompt": "One vector that extends $\\{\\vec v_1,\\vec v_2,\\vec v_4\\}$ to a basis of $\\mathbb R^4$:", "type": "vector",
+          "answer": ["0", "0", "1", "0"], "check": { "kind": "extends-independent", "vs": "$keep" },
+          "explanation": "Row reduce $[\\vec v_1\\ \\vec v_2\\ \\vec v_4\\ \\vec e_1\\ \\vec e_2\\ \\vec e_3\\ \\vec e_4]$: the last pivot is in the $\\vec e_3$ column.", "source": { "page": 8 }
+        }
+      ],
+      "explanation": "Trim a spanning set down to a basis, or extend an independent set up to one.",
+      "source": { "page": 2 }, "exam_style": true
+    }
+  ]
+}

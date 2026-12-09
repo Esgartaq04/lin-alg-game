@@ -1,0 +1,122 @@
+{
+  "lecture": "14-2",
+  "boss": "14-2-boss",
+  "boss_name": "Rank-One Revenant",
+  "generators": [{ "id": "svd", "topic": "svd", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "14-2-q001", "lecture": "14-2", "topic": "svd-applications", "difficulty": 1, "type": "mc",
+      "prompt": "If $A=U\\Sigma V^T$ and $r=\\operatorname{rank}A$, then $A=$",
+      "choices": [
+        { "text": "$\\sigma_1\\vec u_1\\vec v_1^T+\\cdots+\\sigma_r\\vec u_r\\vec v_r^T$" },
+        { "text": "$\\sigma_1\\vec v_1\\vec u_1^T+\\cdots+\\sigma_r\\vec v_r\\vec u_r^T$" },
+        { "text": "$\\sigma_1\\vec u_1^T\\vec v_1+\\cdots+\\sigma_r\\vec u_r^T\\vec v_r$" }
+      ],
+      "answer": 0,
+      "explanation": "Each term is (scalar)($m\\times1$)($1\\times n$) $=m\\times n$, and has rank one. The sum stops at $r$: zero singular values contribute nothing.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "14-2-q002", "lecture": "14-2", "topic": "rank-one-matrices", "difficulty": 2, "type": "matrix",
+      "prompt": "Compute $\\sigma_1\\vec u_1\\vec v_1^T$ for $\\sigma_1=\\sqrt3$, $\\vec u_1=\\begin{bmatrix}1/\\sqrt2\\\\1/\\sqrt2\\end{bmatrix}$, $\\vec v_1=\\begin{bmatrix}1/\\sqrt6\\\\2/\\sqrt6\\\\1/\\sqrt6\\end{bmatrix}$.",
+      "answer": [["1/2", "1", "1/2"], ["1/2", "1", "1/2"]],
+      "task": { "op": "outer", "c": "sqrt(3)", "u": ["1/sqrt(2)", "1/sqrt(2)"], "v": ["1/sqrt(6)", "2/sqrt(6)", "1/sqrt(6)"] },
+      "explanation": "$\\sqrt3\\cdot\\frac1{\\sqrt2}\\cdot\\frac1{\\sqrt6}=\\frac{\\sqrt3}{\\sqrt{12}}=\\frac12$. Both rows are equal: rank one.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "14-2-q003", "lecture": "14-2", "topic": "rank-one-matrices", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}2&1&-3&5&4\\\\6&3&-9&15&12\\\\16&8&-24&40&32\\\\4&2&-6&10&8\\\\20&10&-30&50&40\\end{bmatrix}$ is a rank-one matrix.",
+      "answer": true,
+      "task": { "op": "is-rank-one", "A": [["2", "1", "-3", "5", "4"], ["6", "3", "-9", "15", "12"], ["16", "8", "-24", "40", "32"], ["4", "2", "-6", "10", "8"], ["20", "10", "-30", "50", "40"]] },
+      "why": "Rows 2–5 are $3, 8, 2, 10$ times row 1, so the RREF has a single nonzero row.",
+      "explanation": "Rank one = every row is a multiple of the same row.",
+      "source": { "page": 4 }
+    },
+    {
+      "id": "14-2-q004", "lecture": "14-2", "topic": "rank-one-matrices", "difficulty": 2, "type": "vector",
+      "prompt": "Same matrix. Write it as $\\vec c\\,[\\,2\\ \\ 1\\ \\ -3\\ \\ 5\\ \\ 4\\,]$: what is the column of multipliers $\\vec c$?",
+      "answer": ["1", "3", "8", "2", "10"],
+      "task": { "op": "rank-one-multipliers", "A": [["2", "1", "-3", "5", "4"], ["6", "3", "-9", "15", "12"], ["16", "8", "-24", "40", "32"], ["4", "2", "-6", "10", "8"], ["20", "10", "-30", "50", "40"]] },
+      "explanation": "10 numbers instead of 25. For gigantic rank-one matrices the savings are huge.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "14-2-q005", "lecture": "14-2", "topic": "rank-one-matrices", "difficulty": 1, "type": "numeric",
+      "prompt": "How many numbers do you need to store a $5\\times5$ rank-one matrix as (column of multipliers)(first row)?",
+      "answer": "10",
+      "explanation": "5 multipliers plus the 5 entries of the first row, instead of 25 entries.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "14-2-q006", "lecture": "14-2", "topic": "low-rank-approximation", "difficulty": 1, "type": "mc",
+      "prompt": "A $5\\times6$ matrix has singular values $3, 2, 0.1, 0.05, 0, 0$. A good low-rank approximation is",
+      "choices": [
+        { "text": "$3\\vec u_1\\vec v_1^T+2\\vec u_2\\vec v_2^T$" },
+        { "text": "$0.1\\vec u_3\\vec v_3^T+0.05\\vec u_4\\vec v_4^T$" },
+        { "text": "$3\\vec u_1\\vec v_1^T$ only, since the rest are all equal" }
+      ],
+      "answer": 0,
+      "explanation": "The $\\sigma$'s are in decreasing order; drop the terms with tiny ones. What counts as tiny depends on your tolerance for error.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "14-2-q007", "lecture": "14-2", "topic": "rank", "difficulty": 1, "type": "numeric",
+      "prompt": "A matrix has singular values $3, 2, 0.1, 0.05, 0, 0$. How many terms $\\sigma_i\\vec u_i\\vec v_i^T$ are in its exact SVD sum?",
+      "answer": "4",
+      "explanation": "One per positive singular value: $r=\\operatorname{rank}A=4$.",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "14-2-q008", "lecture": "14-2", "topic": "image-compression", "difficulty": 1, "type": "tf",
+      "prompt": "To store an image matrix in half the space, you can just delete half of its entries.",
+      "answer": false,
+      "why": "That colors half the pixels black and typically destroys the image. Keeping the terms with the largest singular values changes every pixel only a little.",
+      "explanation": "This is the idea behind SVD compression (and PCA).",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "14-2-q009", "lecture": "14-2", "topic": "svd", "difficulty": 1, "type": "tf",
+      "prompt": "Each term $\\sigma_i\\vec u_i\\vec v_i^T$ in the SVD sum of an $m\\times n$ matrix is an $m\\times n$ matrix.",
+      "answer": true,
+      "why": "(scalar)($m\\times1$)($1\\times n$) is $m\\times n$.",
+      "explanation": "So the sum makes sense, and each term has rank one.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "14-2-boss", "lecture": "14-2", "topic": "svd-applications", "difficulty": 3, "type": "multistep",
+      "prompt": "$A=\\begin{bmatrix}0&1&1\\\\1&1&0\\end{bmatrix}=U\\Sigma V^T$ with $\\sigma_1=\\sqrt3$, $\\sigma_2=1$, $\\vec u_1=\\tfrac1{\\sqrt2}(1,1)$, $\\vec u_2=\\tfrac1{\\sqrt2}(1,-1)$, $\\vec v_1=\\tfrac1{\\sqrt6}(1,2,1)$, $\\vec v_2=\\tfrac1{\\sqrt2}(-1,0,1)$. Write $A$ as a sum of rank-one matrices.",
+      "given": {
+        "A": [["0", "1", "1"], ["1", "1", "0"]],
+        "T1": [["1/2", "1", "1/2"], ["1/2", "1", "1/2"]], "T2": [["-1/2", "0", "1/2"], ["1/2", "0", "-1/2"]]
+      },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "How many terms ($r=\\operatorname{rank}A$)?", "type": "numeric",
+          "answer": "2", "task": { "op": "rank", "A": "$A" },
+          "explanation": "Two positive singular values.", "source": { "page": 3 }
+        },
+        {
+          "prompt": "$\\sigma_1\\vec u_1\\vec v_1^T$:", "type": "matrix",
+          "answer": [["1/2", "1", "1/2"], ["1/2", "1", "1/2"]],
+          "task": { "op": "outer", "c": "sqrt(3)", "u": ["1/sqrt(2)", "1/sqrt(2)"], "v": ["1/sqrt(6)", "2/sqrt(6)", "1/sqrt(6)"] },
+          "explanation": "$\\frac{\\sqrt3}{\\sqrt{12}}=\\frac12$ times $(1,1)^T(1,2,1)$.", "source": { "page": 3 }
+        },
+        {
+          "prompt": "$\\sigma_2\\vec u_2\\vec v_2^T$:", "type": "matrix",
+          "answer": [["-1/2", "0", "1/2"], ["1/2", "0", "-1/2"]],
+          "task": { "op": "outer", "c": "1", "u": ["1/sqrt(2)", "-1/sqrt(2)"], "v": ["-1/sqrt(2)", "0", "1/sqrt(2)"] },
+          "explanation": "$\\frac12(1,-1)^T(-1,0,1)$.", "source": { "page": 3 }
+        },
+        {
+          "prompt": "Check: their sum.", "type": "matrix",
+          "answer": [["0", "1", "1"], ["1", "1", "0"]], "task": { "op": "add", "A": "$T1", "B": "$T2" },
+          "explanation": "It's $A$ again. Each term's second row is a multiple of its first: rank one.", "source": { "page": 4 }
+        }
+      ],
+      "explanation": "The SVD splits $A$ into rank-one pieces, largest $\\sigma$ first: the basis of compression.",
+      "source": { "page": 2 }, "exam_style": true
+    }
+  ]
+}

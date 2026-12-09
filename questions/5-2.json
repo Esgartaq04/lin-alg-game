@@ -1,0 +1,142 @@
+{
+  "lecture": "5-2",
+  "boss": "5-2-boss",
+  "boss_name": "Triangular Twins",
+  "generators": [{ "id": "lu", "topic": "lu-factorization", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "5-2-q001", "lecture": "5-2", "topic": "triangular-matrices", "difficulty": 1, "type": "mc",
+      "prompt": "$\\begin{bmatrix}2&1&0\\\\0&0&0\\\\0&3&4\\end{bmatrix}$ is",
+      "choices": [
+        { "text": "neither upper nor lower triangular", "value": "neither" },
+        { "text": "upper triangular", "value": "upper" },
+        { "text": "lower triangular", "value": "lower" },
+        { "text": "both (diagonal)", "value": "both" }
+      ],
+      "answer": 0,
+      "task": { "op": "triangular", "A": [["2", "1", "0"], ["0", "0", "0"], ["0", "3", "4"]] },
+      "explanation": "There's a nonzero entry above the diagonal (the $1$) and one below it (the $3$).",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "5-2-q002", "lecture": "5-2", "topic": "triangular-matrices", "difficulty": 1, "type": "mc",
+      "prompt": "$\\begin{bmatrix}4&0\\\\0&6\\end{bmatrix}$ is",
+      "choices": [
+        { "text": "both upper and lower triangular (diagonal)", "value": "both" },
+        { "text": "upper triangular only", "value": "upper" },
+        { "text": "neither", "value": "neither" }
+      ],
+      "answer": 0,
+      "task": { "op": "triangular", "A": [["4", "0"], ["0", "6"]] },
+      "explanation": "Only $0$s below and above the diagonal: diagonal.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "5-2-q003", "lecture": "5-2", "topic": "lu-factorization", "difficulty": 1, "type": "tf",
+      "prompt": "In an LU factorization, $U$ must be the reduced echelon form of $A$.",
+      "answer": false,
+      "why": "$U$ is just an echelon form, almost never reduced. Its leading entries aren't scaled to 1.",
+      "explanation": "$L$ displays the work; $U$ displays the result of partial row reduction.",
+      "source": { "page": 4 }, "mistakes": ["lu-u-must-be-rref"]
+    },
+    {
+      "id": "5-2-q004", "lecture": "5-2", "topic": "lu-factorization", "difficulty": 1, "type": "tf",
+      "prompt": "To find an LU factorization you may scale a row to make its leading entry 1.",
+      "answer": false,
+      "why": "Only replacement operations are legal. A leading entry of $2$ just stays a $2$.",
+      "explanation": "No scaling, no swaps.",
+      "source": { "page": 6 }, "mistakes": ["lu-scale-rows"]
+    },
+    {
+      "id": "5-2-q005", "lecture": "5-2", "topic": "lu-factorization", "difficulty": 2, "type": "mc",
+      "prompt": "While reducing $A$ to $U$ you used $R_3\\to R_3-4R_1$. The $(3,1)$-entry of $L$ is",
+      "choices": [{ "text": "$4$" }, { "text": "$-4$", "mistake": "lu-l-sign" }, { "text": "$\\tfrac14$" }],
+      "answer": 0,
+      "explanation": "For $R_i+cR_j$ the $(i,j)$-entry of $L$ is $-c$. Here $c=-4$, so the entry is $4$.",
+      "source": { "page": 8 }
+    },
+    {
+      "id": "5-2-q006", "lecture": "5-2", "topic": "lu-factorization", "difficulty": 1, "type": "tf",
+      "prompt": "Every matrix has an LU factorization.",
+      "answer": false,
+      "why": "Only matrices that can be reduced to echelon form with replacement operations alone (no swaps).",
+      "explanation": "The next best thing, a permuted LU, isn't covered in Math 310.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "5-2-q007", "lecture": "5-2", "topic": "lu-factorization", "difficulty": 2, "type": "matrices",
+      "prompt": "Find an LU factorization of $A=\\begin{bmatrix}2&1\\\\6&5\\end{bmatrix}$.",
+      "answer": { "L": [["1", "0"], ["3", "1"]], "U": [["2", "1"], ["0", "2"]] },
+      "task": { "op": "lu", "A": [["2", "1"], ["6", "5"]] },
+      "explanation": "$R_2\\to R_2-3R_1$ gives $U$; the multiple was $-3$, so $L$'s $(2,1)$-entry is $3$. Check: $LU=A$.",
+      "source": { "page": 11 }, "mistakes": ["lu-l-sign"]
+    },
+    {
+      "id": "5-2-q008", "lecture": "5-2", "topic": "forward-substitution", "difficulty": 1, "type": "mc",
+      "prompt": "You know $A=LU$. To solve $A\\vec x=\\vec b$:",
+      "choices": [
+        { "text": "solve $L\\vec y=\\vec b$, then $U\\vec x=\\vec y$" },
+        { "text": "solve $U\\vec y=\\vec b$, then $L\\vec x=\\vec y$" },
+        { "text": "solve $L\\vec y=\\vec b$; $\\vec y$ is the answer", "mistake": "lu-y-is-answer" }
+      ],
+      "answer": 0,
+      "explanation": "Then $A\\vec x=LU\\vec x=L\\vec y=\\vec b$. One problem became two much easier ones.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "5-2-q009", "lecture": "5-2", "topic": "forward-substitution", "difficulty": 2, "type": "vector",
+      "prompt": "Solve $L\\vec y=\\vec b$ for $L=\\begin{bmatrix}1&0&0&0\\\\2&1&0&0\\\\4&3&1&0\\\\3&4&1&1\\end{bmatrix}$, $\\vec b=\\begin{bmatrix}1\\\\5\\\\15\\\\17\\end{bmatrix}$.",
+      "answer": ["1", "3", "2", "0"],
+      "task": { "op": "solve", "A": [["1", "0", "0", "0"], ["2", "1", "0", "0"], ["4", "3", "1", "0"], ["3", "4", "1", "1"]], "b": ["1", "5", "15", "17"] },
+      "explanation": "Forward substitution: $y_1=1$, $y_2=5-2=3$, $y_3=15-4-9=2$, $y_4=17-3-12-2=0$.",
+      "source": { "page": 14 }
+    },
+    {
+      "id": "5-2-q010", "lecture": "5-2", "topic": "back-substitution", "difficulty": 2, "type": "vector",
+      "prompt": "Solve $U\\vec x=\\vec y$ for $U=\\begin{bmatrix}2&1&1&0\\\\0&1&1&1\\\\0&0&2&2\\\\0&0&0&2\\end{bmatrix}$, $\\vec y=\\begin{bmatrix}1\\\\3\\\\2\\\\0\\end{bmatrix}$.",
+      "answer": ["-1", "2", "1", "0"],
+      "task": { "op": "solve", "A": [["2", "1", "1", "0"], ["0", "1", "1", "1"], ["0", "0", "2", "2"], ["0", "0", "0", "2"]], "b": ["1", "3", "2", "0"] },
+      "explanation": "Back substitution from the bottom: $x_4=0$, $x_3=1$, $x_2=3-1-0=2$, $x_1=\\tfrac12(1-2-1)=-1$.",
+      "source": { "page": 15 }
+    },
+    {
+      "id": "5-2-q011", "lecture": "5-2", "topic": "lu-factorization", "difficulty": 1, "type": "tf",
+      "prompt": "The vector $\\vec y$ found from $L\\vec y=\\vec b$ solves $A\\vec x=\\vec b$.",
+      "answer": false,
+      "why": "$\\vec y$ is an intermediate result: it goes into $U\\vec x=\\vec y$, whose solution is the answer.",
+      "explanation": "That's why the notes use a different letter for it.",
+      "source": { "page": 13 }, "mistakes": ["lu-y-is-answer"]
+    },
+    {
+      "id": "5-2-boss", "lecture": "5-2", "topic": "lu-factorization", "difficulty": 3, "type": "multistep",
+      "prompt": "Find an LU factorization of $A=\\begin{bmatrix}2&1&1&0\\\\4&3&3&1\\\\8&7&9&5\\\\6&7&9&8\\end{bmatrix}$ and use it to solve $A\\vec x=\\begin{bmatrix}1\\\\5\\\\15\\\\17\\end{bmatrix}$.",
+      "given": {
+        "A": [["2", "1", "1", "0"], ["4", "3", "3", "1"], ["8", "7", "9", "5"], ["6", "7", "9", "8"]],
+        "L": [["1", "0", "0", "0"], ["2", "1", "0", "0"], ["4", "3", "1", "0"], ["3", "4", "1", "1"]],
+        "U": [["2", "1", "1", "0"], ["0", "1", "1", "1"], ["0", "0", "2", "2"], ["0", "0", "0", "2"]],
+        "b": ["1", "5", "15", "17"], "y": ["1", "3", "2", "0"]
+      },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "$L$ and $U$:", "type": "matrices",
+          "answer": { "L": [["1", "0", "0", "0"], ["2", "1", "0", "0"], ["4", "3", "1", "0"], ["3", "4", "1", "1"]], "U": [["2", "1", "1", "0"], ["0", "1", "1", "1"], ["0", "0", "2", "2"], ["0", "0", "0", "2"]] },
+          "task": { "op": "lu", "A": "$A" },
+          "explanation": "$R_2-2R_1$, $R_3-4R_1$, $R_4-3R_1$; then $R_3-3R_2$, $R_4-4R_2$; then $R_4-R_3$. $L$ holds the negatives of the multiples: column 1 is $2,4,3$, column 2 is $3,4$, column 3 is $1$.", "source": { "page": 11 }
+        },
+        {
+          "prompt": "Step 1: solve $L\\vec y=\\vec b$.", "type": "vector",
+          "answer": ["1", "3", "2", "0"], "task": { "op": "solve", "A": "$L", "b": "$b" },
+          "explanation": "Forward substitution, top row first.", "source": { "page": 14 }
+        },
+        {
+          "prompt": "Step 2: solve $U\\vec x=\\vec y$.", "type": "vector",
+          "answer": ["-1", "2", "1", "0"], "task": { "op": "solve", "A": "$U", "b": "$y" },
+          "explanation": "Back substitution, starting with $x_4$. Plug it into $A\\vec x$ and see that you get $\\vec b$.", "source": { "page": 15 }
+        }
+      ],
+      "explanation": "Factor once, then every system with this $A$ is two quick substitutions.",
+      "source": { "page": 6 }, "exam_style": true
+    }
+  ]
+}

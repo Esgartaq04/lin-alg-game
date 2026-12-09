@@ -1,0 +1,148 @@
+{
+  "lecture": "7-2",
+  "boss": "7-2-boss",
+  "boss_name": "Magic-Number Mimic",
+  "generators": [{ "id": "indep", "topic": "linear-independence", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "7-2-q001", "lecture": "7-2", "topic": "subspaces", "difficulty": 1, "type": "tf",
+      "prompt": "The right half-plane $\\left\\{\\begin{bmatrix}x\\\\y\\end{bmatrix}:x\\ge0\\right\\}$ is a subspace of $\\mathbb R^2$.",
+      "answer": false,
+      "why": "$\\begin{bmatrix}1\\\\3\\end{bmatrix}$ is in it, but $(-2)\\begin{bmatrix}1\\\\3\\end{bmatrix}=\\begin{bmatrix}-2\\\\-6\\end{bmatrix}$ isn't: you can escape by scaling.",
+      "explanation": "It contains $\\vec 0$ and is closed under addition, but one failed property is enough.",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "7-2-q002", "lecture": "7-2", "topic": "subspaces", "difficulty": 1, "type": "mc",
+      "prompt": "Which is NOT one of the three subspace properties of $V$?",
+      "choices": [
+        { "text": "$V$ contains infinitely many vectors" },
+        { "text": "$\\vec 0\\in V$" },
+        { "text": "$\\vec u,\\vec v\\in V\\Rightarrow\\vec u+\\vec v\\in V$" },
+        { "text": "$\\vec u\\in V,\\ c\\in\\mathbb R\\Rightarrow c\\vec u\\in V$" }
+      ],
+      "answer": 0,
+      "explanation": "The definition is: contains $\\vec 0$, closed under addition, closed under scaling. ($\\{\\vec 0\\}$ is a subspace with just one vector.)",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "7-2-q003", "lecture": "7-2", "topic": "subspaces", "difficulty": 1, "type": "tf",
+      "prompt": "$\\operatorname{Span}\\{\\vec v_1,\\dots,\\vec v_p\\}$ is always a subspace of $\\mathbb R^n$.",
+      "answer": true,
+      "why": "All spans are subspaces: adding or scaling linear combinations gives linear combinations.",
+      "explanation": "So writing a set as a span is a fast way to show it's a subspace.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "7-2-q004", "lecture": "7-2", "topic": "subspaces", "difficulty": 1, "type": "tf",
+      "prompt": "The set of vectors $\\begin{bmatrix}2c\\\\3c\\end{bmatrix}$, $c\\in\\mathbb R$, is a subspace of $\\mathbb R^2$.",
+      "answer": true,
+      "why": "It's $\\operatorname{Span}\\left\\{\\begin{bmatrix}2\\\\3\\end{bmatrix}\\right\\}$, a line through the origin.",
+      "explanation": "Or check the three properties: $c=0$ gives $\\vec 0$, and sums and multiples stay on the line.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "7-2-q005", "lecture": "7-2", "topic": "subspaces", "difficulty": 1, "type": "tf",
+      "prompt": "$\\{\\vec 0\\}$ is a subspace of $\\mathbb R^n$.",
+      "answer": true,
+      "why": "It contains $\\vec 0$, and $\\vec 0+\\vec 0$ and $c\\vec 0$ are both $\\vec 0$.",
+      "explanation": "$\\{\\vec 0\\}$ and $\\mathbb R^n$ are the two \"boring\" subspaces.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "7-2-q006", "lecture": "7-2", "topic": "dimension", "difficulty": 1, "type": "mc",
+      "prompt": "A plane through the origin in $\\mathbb R^3$ has dimension",
+      "choices": [{ "text": "$2$" }, { "text": "$3$" }, { "text": "$1$" }],
+      "answer": 0,
+      "explanation": "It's the span of two linearly independent vectors. Subspaces of $\\mathbb R^3$: $\\{\\vec 0\\}$ (0), lines (1), planes (2), $\\mathbb R^3$ (3).",
+      "source": { "page": 13 }
+    },
+    {
+      "id": "7-2-q007", "lecture": "7-2", "topic": "basis", "difficulty": 2, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1\\\\-1\\\\2\\end{bmatrix},\\begin{bmatrix}0\\\\2\\\\1\\end{bmatrix},\\begin{bmatrix}1\\\\-5\\\\0\\end{bmatrix}$ form a basis for $\\mathbb R^3$.",
+      "answer": false,
+      "task": { "op": "is-basis-rn", "vs": [["1", "-1", "2"], ["0", "2", "1"], ["1", "-5", "0"]] },
+      "why": "Three is the right number, but the RREF has no pivot in column 3: they're dependent (vector 3 = vector 1 − 2·vector 2).",
+      "explanation": "Having $\\dim V$ vectors is necessary, not sufficient.",
+      "source": { "page": 12 }, "mistakes": ["right-count-means-basis"]
+    },
+    {
+      "id": "7-2-q008", "lecture": "7-2", "topic": "dimension", "difficulty": 1, "type": "mc",
+      "prompt": "$\\dim V=p$. A set of more than $p$ vectors in $V$",
+      "choices": [
+        { "text": "cannot be linearly independent" },
+        { "text": "cannot span $V$" },
+        { "text": "must be a basis" }
+      ],
+      "answer": 0,
+      "explanation": "The magic number: more than $p$ may or may not span but can't be independent; fewer than $p$ may or may not be independent but can't span.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "7-2-q009", "lecture": "7-2", "topic": "dimension", "difficulty": 1, "type": "mc",
+      "prompt": "$\\dim V=p$. A set of fewer than $p$ vectors in $V$",
+      "choices": [
+        { "text": "cannot span $V$" },
+        { "text": "cannot be linearly independent" },
+        { "text": "must be linearly independent" }
+      ],
+      "answer": 0,
+      "explanation": "Even one vector fewer than the magic number, and spanning has to fail.",
+      "source": { "page": 10 }
+    },
+    {
+      "id": "7-2-q010", "lecture": "7-2", "topic": "dimension", "difficulty": 2, "type": "numeric",
+      "prompt": "What is the dimension of $\\operatorname{Span}\\left\\{\\begin{bmatrix}1\\\\-1\\\\2\\end{bmatrix},\\begin{bmatrix}0\\\\2\\\\1\\end{bmatrix},\\begin{bmatrix}1\\\\-5\\\\0\\end{bmatrix}\\right\\}$?",
+      "answer": "2",
+      "task": { "op": "rank", "A": [["1", "0", "1"], ["-1", "2", "-5"], ["2", "1", "0"]] },
+      "explanation": "The third vector is redundant; the first two are independent, so they're a basis of the span: a plane.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "7-2-q011", "lecture": "7-2", "topic": "basis", "difficulty": 1, "type": "tf",
+      "prompt": "A basis for a nonzero subspace contains infinitely many vectors.",
+      "answer": false,
+      "why": "The basis is finite; the subspace it spans is infinite.",
+      "explanation": "\"Don't lose sight of this distinction.\"",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "7-2-q012", "lecture": "7-2", "topic": "basis", "difficulty": 1, "type": "tf",
+      "prompt": "Every basis of a subspace $V$ has the same number of vectors.",
+      "answer": true,
+      "why": "That's what makes the dimension, $\\dim V$, well defined.",
+      "explanation": "E.g. every basis of $\\mathbb R^n$ has $n$ vectors.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "7-2-boss", "lecture": "7-2", "topic": "basis", "difficulty": 3, "type": "multistep",
+      "prompt": "Do $\\vec v_1=\\begin{bmatrix}1\\\\-1\\\\2\\end{bmatrix}$, $\\vec v_2=\\begin{bmatrix}0\\\\2\\\\1\\end{bmatrix}$, $\\vec v_3=\\begin{bmatrix}1\\\\-5\\\\0\\end{bmatrix}$ form a basis for $\\mathbb R^3$?",
+      "given": { "vs": [["1", "-1", "2"], ["0", "2", "1"], ["1", "-5", "0"]], "M": [["1", "0", "1"], ["-1", "2", "-5"], ["2", "1", "0"]], "v12": [["1", "-1", "2"], ["0", "2", "1"]], "v3": ["1", "-5", "0"] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "The RREF of $[\\vec v_1\\ \\vec v_2\\ \\vec v_3]$:", "type": "matrix",
+          "answer": [["1", "0", "1"], ["0", "1", "-2"], ["0", "0", "0"]], "task": { "op": "rref", "A": "$M" },
+          "explanation": "Column 3 has no pivot.", "source": { "page": 12 }
+        },
+        {
+          "prompt": "Are they a basis for $\\mathbb R^3$?", "type": "tf",
+          "answer": false, "task": { "op": "is-basis-rn", "vs": "$vs" },
+          "explanation": "Three vectors in a 3-dimensional space: either a basis, or neither independent nor spanning. Here: neither.", "source": { "page": 11 }
+        },
+        {
+          "prompt": "$\\dim\\operatorname{Span}\\{\\vec v_1,\\vec v_2,\\vec v_3\\}$:", "type": "numeric",
+          "answer": "2", "task": { "op": "rank", "A": "$M" },
+          "explanation": "Two pivots: a plane through the origin.", "source": { "page": 13 }
+        },
+        {
+          "prompt": "Write $\\vec v_3=c_1\\vec v_1+c_2\\vec v_2$: enter $(c_1,c_2)$.", "type": "vector",
+          "answer": ["1", "-2"], "task": { "op": "span-coeffs", "vs": "$v12", "w": "$v3" },
+          "explanation": "Read from column 3 of the RREF: vector 3 = vector 1 − 2(vector 2).", "source": { "page": 12 }
+        }
+      ],
+      "explanation": "The right number of vectors is not enough; row reduce to check.",
+      "source": { "page": 12 }, "exam_style": true
+    }
+  ]
+}

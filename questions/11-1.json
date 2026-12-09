@@ -1,0 +1,149 @@
+{
+  "lecture": "11-1",
+  "boss": "11-1-boss",
+  "boss_name": "Shadow Caster",
+  "generators": [{ "id": "projline", "topic": "orthogonal-projection", "difficulty": 3 }],
+  "questions": [
+    {
+      "id": "11-1-q001", "lecture": "11-1", "topic": "transpose", "difficulty": 1, "type": "matrix",
+      "prompt": "Compute $\\begin{bmatrix}1&3&2\\\\-1&2&1\\end{bmatrix}^T$.",
+      "answer": [["1", "-1"], ["3", "2"], ["2", "1"]],
+      "task": { "op": "transpose", "A": [["1", "3", "2"], ["-1", "2", "1"]] },
+      "explanation": "The rows of $A^T$ are the columns of $A$: a $2\\times3$ becomes a $3\\times2$.",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "11-1-q002", "lecture": "11-1", "topic": "transpose", "difficulty": 1, "type": "tf",
+      "prompt": "$\\det A=\\det A^T$ only when $A$ is symmetric.",
+      "answer": false,
+      "why": "$\\det A=\\det A^T$ for every square matrix, symmetric or not.",
+      "explanation": "(For symmetric $A$ it's trivially true, since $A=A^T$.)",
+      "source": { "page": 2 }
+    },
+    {
+      "id": "11-1-q003", "lecture": "11-1", "topic": "norm", "difficulty": 1, "type": "numeric",
+      "prompt": "What is the length of $\\begin{bmatrix}2\\\\5\\end{bmatrix}$?",
+      "answer": "sqrt(29)",
+      "task": { "op": "norm", "v": ["2", "5"] },
+      "explanation": "Pythagoras: $\\sqrt{2^2+5^2}=\\sqrt{29}$. (Type it as sqrt(29).)",
+      "source": { "page": 3 }
+    },
+    {
+      "id": "11-1-q004", "lecture": "11-1", "topic": "distance", "difficulty": 2, "type": "numeric",
+      "prompt": "Find the distance from $P=(-2,1,3)$ to $Q=(1,5,-1)$.",
+      "answer": "sqrt(41)",
+      "task": { "op": "dist", "u": ["1", "5", "-1"], "v": ["-2", "1", "3"] },
+      "explanation": "The vector from $P$ to $Q$ is $(3,4,-4)$; its length is $\\sqrt{9+16+16}=\\sqrt{41}$.",
+      "source": { "page": 5 }
+    },
+    {
+      "id": "11-1-q005", "lecture": "11-1", "topic": "unit-vectors", "difficulty": 2, "type": "vector",
+      "prompt": "Normalize $\\vec v=\\begin{bmatrix}-2\\\\1\\\\3\\end{bmatrix}$.",
+      "answer": ["-2/sqrt(14)", "1/sqrt(14)", "3/sqrt(14)"],
+      "task": { "op": "normalize", "v": ["-2", "1", "3"] },
+      "check": { "kind": "unit-multiple" },
+      "explanation": "$\\|\\vec v\\|=\\sqrt{14}$, so $\\vec u=\\frac1{\\sqrt{14}}\\vec v$: length 1, same direction.",
+      "source": { "page": 6 }, "mistakes": ["forget-normalize"]
+    },
+    {
+      "id": "11-1-q006", "lecture": "11-1", "topic": "unit-vectors", "difficulty": 1, "type": "tf",
+      "prompt": "Every vector can be normalized.",
+      "answer": false,
+      "why": "$\\vec 0$ can't: $\\|\\vec 0\\|=0$ and you can't divide by it.",
+      "explanation": "Every nonzero vector can be normalized.",
+      "source": { "page": 6 }
+    },
+    {
+      "id": "11-1-q007", "lecture": "11-1", "topic": "dot-product", "difficulty": 1, "type": "numeric",
+      "prompt": "Compute $\\begin{bmatrix}-1\\\\2\\\\-3\\\\1\\end{bmatrix}\\cdot\\begin{bmatrix}2\\\\3\\\\4\\\\0\\end{bmatrix}$.",
+      "answer": "-8",
+      "task": { "op": "dot", "u": ["-1", "2", "-3", "1"], "v": ["2", "3", "4", "0"] },
+      "explanation": "Multiply corresponding entries and add: $-2+6-12+0=-8$.",
+      "source": { "page": 9 }
+    },
+    {
+      "id": "11-1-q008", "lecture": "11-1", "topic": "dot-product", "difficulty": 1, "type": "tf",
+      "prompt": "The dot product of two vectors in $\\mathbb R^n$ is a vector in $\\mathbb R^n$.",
+      "answer": false,
+      "why": "$\\vec u\\cdot\\vec v=\\vec u^T\\vec v$ is $1\\times1$: a single number.",
+      "explanation": "(The cross product, which gives a vector, is special to $\\mathbb R^3$ and not used in Math 310.)",
+      "source": { "page": 7 }
+    },
+    {
+      "id": "11-1-q009", "lecture": "11-1", "topic": "orthogonality", "difficulty": 1, "type": "tf",
+      "prompt": "$\\begin{bmatrix}1\\\\2\\end{bmatrix}$ and $\\begin{bmatrix}2\\\\-1\\end{bmatrix}$ are orthogonal.",
+      "answer": true,
+      "task": { "op": "is-orthogonal", "u": ["1", "2"], "v": ["2", "-1"] },
+      "why": "Their dot product is $2-2=0$.",
+      "explanation": "Orthogonal means $\\vec u\\cdot\\vec v=0$: the higher-dimensional definition of a right angle.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "11-1-q010", "lecture": "11-1", "topic": "orthogonality", "difficulty": 1, "type": "tf",
+      "prompt": "$\\vec 0$ is orthogonal to every vector.",
+      "answer": true,
+      "why": "$\\vec 0\\cdot\\vec v=0$ always.",
+      "explanation": "A special (silly) case.",
+      "source": { "page": 12 }
+    },
+    {
+      "id": "11-1-q011", "lecture": "11-1", "topic": "orthogonal-projection", "difficulty": 2, "type": "vector",
+      "prompt": "Project $\\vec y=\\begin{bmatrix}2\\\\3\\end{bmatrix}$ onto $L=\\operatorname{Span}\\left\\{\\begin{bmatrix}4\\\\-7\\end{bmatrix}\\right\\}$.",
+      "answer": ["-4/5", "7/5"],
+      "task": { "op": "proj", "y": ["2", "3"], "u": ["4", "-7"] },
+      "explanation": "$\\frac{\\vec y\\cdot\\vec u}{\\vec u\\cdot\\vec u}\\vec u=\\frac{8-21}{16+49}\\vec u=-\\frac15\\vec u$.",
+      "source": { "page": 18 }
+    },
+    {
+      "id": "11-1-q012", "lecture": "11-1", "topic": "orthogonal-projection", "difficulty": 2, "type": "mc",
+      "prompt": "The distance from $\\vec y=\\begin{bmatrix}2\\\\3\\end{bmatrix}$ to the line $L=\\operatorname{Span}\\left\\{\\begin{bmatrix}4\\\\-7\\end{bmatrix}\\right\\}$ is",
+      "choices": [
+        { "value": "2*sqrt(65)/5" },
+        { "value": "sqrt(104)", "mistake": "distance-to-line-vs-to-u" },
+        { "value": "sqrt(13)" }
+      ],
+      "answer": 0,
+      "task": { "op": "dist-to-line", "y": ["2", "3"], "u": ["4", "-7"] },
+      "explanation": "$\\|\\vec y-\\operatorname{proj}_L\\vec y\\|=\\left\\|\\begin{bmatrix}14/5\\\\8/5\\end{bmatrix}\\right\\|=\\frac{\\sqrt{260}}5$. $\\sqrt{104}$ is the distance to the point $\\vec u$, but other points of $L$ are closer.",
+      "source": { "page": 20 }
+    },
+    {
+      "id": "11-1-q013", "lecture": "11-1", "topic": "orthogonal-projection", "difficulty": 1, "type": "tf",
+      "prompt": "The leftover $\\vec y-\\operatorname{proj}_L\\vec y$ is always orthogonal to $L$.",
+      "answer": true,
+      "why": "That's what makes the projection the \"shadow\": $\\vec y$ = (piece in $L$) + (piece orthogonal to $L$).",
+      "explanation": "Check with a dot product against $\\vec u$.",
+      "source": { "page": 19 }
+    },
+    {
+      "id": "11-1-boss", "lecture": "11-1", "topic": "orthogonal-projection", "difficulty": 3, "type": "multistep",
+      "prompt": "$\\vec y=\\begin{bmatrix}2\\\\3\\end{bmatrix}$, $\\vec u=\\begin{bmatrix}4\\\\-7\\end{bmatrix}$, $L=\\operatorname{Span}\\{\\vec u\\}$.",
+      "given": { "y": ["2", "3"], "u": ["4", "-7"], "p": ["-4/5", "7/5"], "r": ["14/5", "8/5"] },
+      "answer": null,
+      "steps": [
+        {
+          "prompt": "(a) $\\operatorname{proj}_L\\vec y$:", "type": "vector",
+          "answer": ["-4/5", "7/5"], "task": { "op": "proj", "y": "$y", "u": "$u" },
+          "explanation": "$\\frac{-13}{65}\\vec u=-\\frac15\\vec u$.", "source": { "page": 18 }
+        },
+        {
+          "prompt": "(b) The piece of $\\vec y$ orthogonal to $L$, $\\vec y-\\operatorname{proj}_L\\vec y$:", "type": "vector",
+          "answer": ["14/5", "8/5"], "task": { "op": "lincomb", "vs": ["$y", "$p"], "cs": ["1", "-1"] },
+          "explanation": "$\\begin{bmatrix}2\\\\3\\end{bmatrix}-\\begin{bmatrix}-4/5\\\\7/5\\end{bmatrix}$.", "source": { "page": 19 }
+        },
+        {
+          "prompt": "Check: its dot product with $\\vec u$:", "type": "numeric",
+          "answer": "0", "task": { "op": "dot", "u": "$r", "v": "$u" },
+          "explanation": "$\\frac{56-56}{5}=0$: orthogonal to $L$. (The notes dot with $-\\operatorname{proj}_L\\vec y$ on p. 19; the conclusion is the same.)", "source": { "page": 19 }
+        },
+        {
+          "prompt": "(c) The distance from $\\vec y$ to $L$:", "type": "numeric",
+          "answer": "2*sqrt(65)/5", "task": { "op": "dist-to-line", "y": "$y", "u": "$u" },
+          "explanation": "$\\sqrt{(14/5)^2+(8/5)^2}=\\frac{\\sqrt{260}}5=\\frac{2\\sqrt{65}}5$.", "source": { "page": 20 }
+        }
+      ],
+      "explanation": "Projection, leftover, distance: the baby case of \"closest vector in a subspace\".",
+      "source": { "page": 17 }, "exam_style": true
+    }
+  ]
+}
