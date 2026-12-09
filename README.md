@@ -9,7 +9,14 @@ npm install
 npm run dev
 ```
 
-Open the printed URL. The world map lists every dungeon by region. Arrows/WASD move (on touch screens, an on-screen pad), **J** opens the journal (mastery, weakest topics, mistakes, codex), **M** returns to the map. `?lecture=13-1` in the URL jumps straight into a dungeon.
+Or with Docker (static build served by nginx):
+
+```
+docker build -t lin-alg-game .
+docker run --rm -p 8080:80 lin-alg-game
+```
+
+Open the printed URL (or localhost:8080 for Docker). The world map lists every dungeon by region. Arrows/WASD move (on touch screens, an on-screen pad), **J** opens the journal (mastery, weakest topics, mistakes, codex), **M** returns to the map. `?lecture=13-1` in the URL jumps straight into a dungeon.
 
 - After every answer you see the right answer, the reasoning, and the page of the notes it comes from.
 - A missed question comes back until you get it right twice, and every question you've seen comes back on later days (1, 2, 4, 8, 16 days).
